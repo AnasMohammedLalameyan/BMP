@@ -177,7 +177,7 @@ def test_parse_endpoint(admin):
     data = r.json()
     assert r.status_code == 200 and data["source"] == "BM.docx" and data["meeting_date"] == "2025-04-15"
     assert data["agenda"][0]["forms"] == ["ADT-1"]
-    bad = admin.http.post("/api/minutes/parse", data={"company_id": str(BRIGHT)}, files={"file": ("n.txt", b"hi")})
+    bad = admin.http.post("/api/minutes/parse", data={"company_id": str(BRIGHT)}, files={"file": ("n.zip", b"hi")})
     assert bad.status_code == 400
     import pymupdf
     d = pymupdf.open()

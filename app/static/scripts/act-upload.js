@@ -1,8 +1,11 @@
-/* Upload minutes to auto-fill. The parser only SUGGESTS: it fills the open draft and nothing is saved until the
-   person presses Save. Fields that were not found never blank an existing value. */
+/* Upload minutes to auto-fill. Nothing here saves: suggestions fill the open draft and nothing is saved until the
+   person presses Save. Fields that were not found never blank an existing value.
+   When AI is on, the file goes through the same engine as "Suggest from document" (act-ai.js). When AI is off or
+   unavailable, the offline rule-based reader (/minutes/parse) is used instead. */
 
 import * as minApi from "./act-api.js";
 import { matchRoster } from "./act-form.js";
+import * as ai from "./act-ai.js";
 import { $, toast, wireDropzone } from "./util.js";
 
 let host = null;
@@ -20,9 +23,12 @@ export function openUploadModal(h) {
     const pick = (files) => {
       const file = files && files[0];
       if (!file) return;
-      modal().hide();
-      onMinutesUpload(file);
-      input.value = "";
+      const go = () => { onMinutesUpload(file); input.value = ""; };
+      const el = $("#minutesModal");
+      if (el.classList.contains("show")) {                       // let this dialog finish closing before the next opens
+        el.addEventListener("hidden.bs.modal", go, { once: true });
+        modal().hide();
+      } else go();
     };
     const drop = $("#minutesDrop");
     wireDropzone(drop, pick);
@@ -38,6 +44,11 @@ const set = (draft, key, value) => { if (value) draft[key] = value; };
 export async function onMinutesUpload(file) {
   const status = () => $("#minutesStatus");
   if (!host || !host.draft()) return;
+  if (ai.enabled()) {
+    const outcome = await ai.suggestFromFile(host, file);
+    if (outcome !== "fallback") return;
+    toast("AI is unavailable right now, so the basic reader was used instead.");
+  }
   if (status()) status().textContent = "Reading…";
   host.capture();
   let res;

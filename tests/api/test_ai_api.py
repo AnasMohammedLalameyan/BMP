@@ -110,6 +110,45 @@ def test_suggest_access(app, admin, manager, client, owner, tmp_path):
         app.state.ai_settings = None
 
 
+def upload_suggest(sess, company, name, data):
+    return sess.http.post("/api/ai/suggest-upload", data={"company_id": str(company)}, files={"file": (name, data)})
+
+
+def test_suggest_upload_reads_a_file_and_writes_nothing(admin, owner, ai_on):
+    llm.set_runner(lambda p, s, u, sc: extraction())
+    before = counts(owner)
+    r = upload_suggest(admin, BRIGHT, "just_uploaded.docx", docx_bytes(MINUTES))
+    res = admin.ok(r)
+    keys = {f["key"]: f for f in res["fields"]}
+    assert res["document"] == "just_uploaded.docx"
+    assert keys["meeting_date"]["proposed"] == "2026-09-12" and keys["meeting_date"]["tier"] == "high"
+    assert res["agenda"][0]["forms"] == "ADT-1"                              # same engine and same shape as /ai/suggest
+    assert counts(owner) == before                                           # the file is read in memory: no document row, nothing saved
+
+
+def test_suggest_upload_access_and_input_checks(app, admin, client, tmp_path):
+    app.state.ai_settings = make_ai(tmp_path)
+    llm.set_runner(lambda p, s, u, sc: extraction())
+    try:
+        assert upload_suggest(client, NEXA, "m.docx", docx_bytes(MINUTES)).status_code == 403     # read-only
+        assert upload_suggest(client, BRIGHT, "m.docx", docx_bytes(MINUTES)).status_code == 404   # not theirs
+        assert upload_suggest(admin, BRIGHT, "m.zip", b"hello").status_code == 400                # a type that cannot be read
+        assert upload_suggest(admin, BRIGHT, "m.docx", b"").status_code == 422                    # empty (the app's validation status)
+        assert upload_suggest(admin, BRIGHT, "m.docx", b"not a zip file").status_code == 400      # unreadable Word file
+    finally:
+        llm.set_runner(None)
+        app.state.ai_settings = None
+
+
+def test_suggest_upload_is_unavailable_when_ai_is_off(app, admin, tmp_path):
+    app.state.ai_settings = make_ai(tmp_path, enabled=False)
+    try:
+        r = upload_suggest(admin, BRIGHT, "m.docx", docx_bytes(MINUTES))
+        assert r.status_code == 503 and r.json()["error"]["code"] == "ai_unavailable"     # the page then falls back to the basic reader
+    finally:
+        app.state.ai_settings = None
+
+
 def test_intake_pre_fills_and_creates_nothing(admin, client, owner, ai_on):
     llm.set_runner(lambda p, s, u, sc: Route(intent="intake") if sc is Route else IntakePlan(
         register_key="board", company="BrightMed", meeting_date="2026-06-12", mode="video conferencing", agenda=["Approve accounts"]))

@@ -107,7 +107,7 @@ def test_named_form_comes_first():
 
 def test_unsupported_and_scanned():
     with pytest.raises(ValueError):
-        parse_minutes("notes.txt", b"hello")
+        parse_minutes("notes.zip", b"hello")
     try:
         import pymupdf as fitz
     except ImportError:

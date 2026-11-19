@@ -3,6 +3,7 @@
    Hidden completely when the server says AI is off. Only plain labels are shown, never record ids or database names. */
 
 import * as api from "./api.js";
+import * as minApi from "./act-api.js";
 import { matchRoster } from "./act-form.js";
 import { canWriteCompany, state } from "./state.js";
 import { $, esc, toast } from "./util.js";
@@ -139,7 +140,31 @@ async function suggestRun(host) {
     res = await api.post("/ai/suggest", { company_id: state.companyId, document_id: Number($("#aiDoc").value),
       meeting_id: d.meeting_id || undefined });
   } catch (e) { out.innerHTML = `<div class="text-danger">${esc(e.status === 422 ? e.message : (e.status === 503 ? FRIENDLY : e.message))}</div>`; $("#aiRead").disabled = false; return; }
-  if (!res.fields.length && !res.agenda.length) { out.innerHTML = `<div class="text-muted">Nothing could be read with confidence from this document.</div>`; $("#aiRead").disabled = false; return; }
+  if (!renderSuggestions(host, res, out)) $("#aiRead").disabled = false;
+}
+
+/** "Upload minutes to auto-fill": the same engine as "Suggest from document", for a file picked from the computer.
+ *  Resolves "done", "error" or "fallback" (AI is off: the caller may use the basic reader instead). */
+export async function suggestFromFile(host, file) {
+  host.capture();
+  dialog("Suggest from uploaded minutes", `<div id="aiSuggestOut"><div class="text-muted">Reading ${esc(file.name)}… this can take a little while.</div></div>`,
+    `<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>`);
+  const out = $("#aiSuggestOut");
+  let res;
+  try { res = await minApi.suggestUpload(file, state.companyId); }
+  catch (e) {
+    if (e && (e.status === 503 || e.status === 0)) { closeDialog(); return "fallback"; }
+    out.innerHTML = `<div class="text-danger">${esc((e && e.message) || FRIENDLY)}</div>`;
+    return "error";
+  }
+  renderSuggestions(host, res, out, { replaceAgenda: true });
+  return "done";
+}
+
+/** The review table and "Apply selected": shared by both buttons. Returns false when nothing could be read. */
+function renderSuggestions(host, res, out, opts = {}) {
+  const d = host.draft();
+  if (!res.fields.length && !res.agenda.length) { out.innerHTML = `<div class="text-muted">Nothing could be read with confidence from this document.</div>`; return false; }
   const emptyAgenda = d.agenda.every((a) => !String(a.text || "").trim());
   const rows = res.fields.map((f, i) => {
     const [label, cls] = TIER[f.tier] || TIER.check;
@@ -148,14 +173,17 @@ async function suggestRun(host) {
       ${f.conflict ? `<div class="small text-danger">Different from what is recorded</div>` : ""}</td>
       <td><span class="badge-soft ${cls}">${label}</span></td><td class="small text-muted">“${esc(f.quote)}”, page ${f.page}</td></tr>`;
   }).join("");
-  const agenda = res.agenda.length ? `<div class="form-check my-2"><input type="checkbox" class="form-check-input" id="sfAgenda" ${emptyAgenda ? "checked" : ""}>
+  const agenda = res.agenda.length ? `<div class="form-check my-2"><input type="checkbox" class="form-check-input" id="sfAgenda" ${emptyAgenda || opts.replaceAgenda ? "checked" : ""}>
     <label class="form-check-label" for="sfAgenda">Replace the agenda with these ${res.agenda.length} item(s)</label></div>
     <ol class="small">${res.agenda.map((a) => `<li>${esc(a.text)} <span class="text-muted">(page ${a.page})</span></li>`).join("")}</ol>` : "";
-  out.innerHTML = `<table class="table table-sm align-middle"><thead><tr><th></th><th>Detail</th><th>Now</th><th>Suggested</th><th>Confidence</th><th>From the document</th></tr></thead>
+  const scan = (res.ocr_pages || []).length ? `<div class="alert alert-warning py-2 small">Page(s) ${res.ocr_pages.join(", ")} of this file are scanned images and were read by OCR, which can misread names, dates and numbers. Please check every suggestion against the document.</div>` : "";
+  out.innerHTML = `${scan}<table class="table table-sm align-middle"><thead><tr><th></th><th>Detail</th><th>Now</th><th>Suggested</th><th>Confidence</th><th>From the document</th></tr></thead>
     <tbody>${rows}</tbody></table>${agenda}
     <button type="button" class="btn btn-brand" id="aiApply">Apply selected to the form</button>`;
   $("#aiApply").onclick = async () => {
-    const picked = $("#aiSuggestOut").querySelectorAll("[data-sf]");
+    const d = host.draft();                                        // the open draft, in case the panel was redrawn meanwhile
+    if (!d) { closeDialog(); return; }
+    const picked = out.querySelectorAll("[data-sf]");
     let reload = false;
     picked.forEach((cb) => {
       if (!cb.checked) return;
@@ -165,21 +193,29 @@ async function suggestRun(host) {
       if (f.key === "meeting_date") reload = true;
     });
     if (reload) await host.reloadRoster();
+    let unmatched = [];
     picked.forEach((cb) => {
       const f = res.fields[Number(cb.dataset.sf)];
       if (cb.checked && f.key === "directors_present") {
-        matchRoster(f.proposed, host.roster()).matched.forEach((id) => d.ticked.add(id));
+        const m = matchRoster(f.proposed, host.roster());
+        m.matched.forEach((id) => d.ticked.add(id));
+        unmatched = m.unmatched || [];
         d._presentTouched = false;
       }
     });
     const ag = $("#sfAgenda");
-    if (ag && ag.checked) {
+    const replaced = !!(ag && ag.checked);
+    if (replaced) {
       d.agenda = res.agenda.map((a) => ({ id: null, text: a.text, reg30: "NA", forms: a.forms, docs: a.docs, comments: "" }));
     }
     closeDialog();
     host.redraw();
-    $("#aiNote").textContent = "Suggestions applied for you to review. Nothing is saved until you press Save.";
+    const note = "Suggestions applied for you to review. Nothing is saved until you press Save."
+      + (unmatched.length ? ` Not on the board that day, please verify: ${unmatched.join(", ")}.` : "");
+    if ($("#aiNote")) $("#aiNote").textContent = note;
+    if (opts.onApplied) opts.onApplied({ agenda: replaced ? res.agenda.length : 0, note });
   };
+  return true;
 }
 
 /* ---------------------------------------------------------------- draft and send a notice ---- */

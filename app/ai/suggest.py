@@ -6,6 +6,7 @@ saved here: the person reviews the suggestions and the existing Save does the wr
 """
 from __future__ import annotations
 
+import difflib
 import re
 from datetime import date
 from pathlib import Path
@@ -114,14 +115,34 @@ def _squash(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip().casefold()
 
 
-def verify_quote(quote: str, claimed_page: int, pages: list[str]) -> int | None:
-    """The page the quote really appears on (word for word, spacing and case ignored), or None: the claim is rejected."""
+def _alnum(s: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "", (s or "").casefold())
+
+
+def _fuzzy_in(quote: str, page: str, threshold: float = 0.8) -> bool:
+    """OCR misreads a letter here and there, so on a scanned page a quote only has to be nearly there, in one place."""
+    q, p = _alnum(quote), _alnum(page)
+    if len(q) < 8:
+        return False
+    if q in p:
+        return True
+    m = difflib.SequenceMatcher(None, p, q, autojunk=False).find_longest_match(0, len(p), 0, len(q))
+    if m.size < 6:
+        return False
+    start = max(0, m.a - m.b - 4)
+    window = p[start:start + len(q) + 8]
+    return difflib.SequenceMatcher(None, window, q, autojunk=False).ratio() >= threshold
+
+
+def verify_quote(quote: str, claimed_page: int, pages: list[str], loose: frozenset | set = frozenset()) -> int | None:
+    """The page the quote really appears on (word for word, spacing and case ignored), or None: the claim is rejected.
+    Pages in `loose` (1-based) were read by OCR and also accept a near match."""
     q = _squash(quote)
     if len(q) < 3:
         return None
     order = ([claimed_page - 1] if 1 <= claimed_page <= len(pages) else []) + list(range(len(pages)))
     for i in order:
-        if q in _squash(pages[i]):
+        if q in _squash(pages[i]) or ((i + 1) in loose and _fuzzy_in(quote, pages[i])):
             return i + 1
     return None
 
@@ -149,8 +170,10 @@ def _candidates(s: AiSettings, pages_masked: list[str], system: str, meta: dict)
             for piece in pieces(pages_masked, s.max_input_tokens)]
 
 
-def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = None, *, meta: dict | None = None) -> dict:
+def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = None, *, meta: dict | None = None,
+                       ocr_pages: set | None = None) -> dict:
     current = current or {}
+    ocr_pages = set(ocr_pages or ())             # pages read by OCR: matched loosely, and never shown as high confidence
     masked_pages, mapping = [], {}
     for p in pages:
         mp, mm = mask(p)
@@ -167,7 +190,7 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
                 f = getattr(ext, key)
                 if f is None:
                     continue
-                page = verify_quote(f.source_quote, f.page, masked_pages)
+                page = verify_quote(f.source_quote, f.page, masked_pages, ocr_pages)
                 value = normalize(kind, unmask(f.value, mapping))
                 if page is None or value is None:
                     continue                          # a quote that is not in the page, or a value the form would refuse
@@ -176,19 +199,19 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
         if not seen:
             continue
         value, hit = max(seen.items(), key=lambda kv: len(kv[1]["passes"]))
-        tier = "high" if len(hit["passes"]) == 2 else "check"
+        tier = "high" if len(hit["passes"]) == 2 and hit["page"] not in ocr_pages else "check"
         if kind == "text" and _squash(value) not in _squash(unmask(hit["quote"], mapping)):
             tier = "unverified"                       # the value is not literally in its quote
         cur = (current.get(key) or "").strip()
         fields.append({"key": key, "label": label, "proposed": value, "current": cur, "tier": tier,
-                       "quote": unmask(hit["quote"], mapping), "page": hit["page"],
+                       "quote": unmask(hit["quote"], mapping), "page": hit["page"], "ocr": hit["page"] in ocr_pages,
                        "conflict": bool(cur) and _squash(cur) != _squash(value)})
 
     agenda, seen_items = [], {}
     for pass_no, results in enumerate((pass1, pass2)):
         for ext in results:
             for item in ext.agenda:
-                page = verify_quote(item.source_quote, item.page, masked_pages)
+                page = verify_quote(item.source_quote, item.page, masked_pages, ocr_pages)
                 text = re.sub(r"\s+", " ", unmask(item.text, mapping)).strip()
                 if page is None or len(text) < 4:
                     continue
@@ -204,5 +227,6 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
         forms, _ = _forms_for(it["text"])            # forms and documents come from the rules, never from the model
         docs, _ = _docs_for(it["text"], "")
         out_agenda.append({"text": it["text"], "forms": ", ".join(forms), "docs": ", ".join(docs),
-                           "tier": "high" if len(it["passes"]) == 2 else "check", "quote": it["quote"], "page": it["page"]})
-    return {"fields": fields, "agenda": out_agenda}
+                           "tier": "high" if len(it["passes"]) == 2 and it["page"] not in ocr_pages else "check",
+                           "quote": it["quote"], "page": it["page"], "ocr": it["page"] in ocr_pages})
+    return {"fields": fields, "agenda": out_agenda, "ocr_pages": sorted(ocr_pages)}

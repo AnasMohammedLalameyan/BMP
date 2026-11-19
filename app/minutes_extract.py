@@ -1,7 +1,7 @@
 """Offline, rule-based reader for meeting minutes (.docx / .pdf).
 
 Everything returned is a SUGGESTION for the person to review; nothing here touches the database or the network.
-Word files are read with the standard library (zipfile + XML); PDFs with PyMuPDF. Scanned PDFs are not supported.
+Word files are read with the standard library (zipfile + XML); PDFs with PyMuPDF; scanned pages by OCR (Tesseract) when it is installed.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ class ScannedPdfError(ValueError):
 
 SCANNED_MSG = ("This looks like a scanned image PDF, which the reader can't read yet. Please upload a "
                "text-based PDF or a Word copy, or enter the agenda by hand.")
-UNSUPPORTED_MSG = "Please upload a Word (.docx) or PDF file."
+UNSUPPORTED_MSG = ("Please upload a Word (.docx), PDF, text, CSV, Excel (.xlsx) or picture (JPG, PNG, GIF, TIFF) file.")
 
 I = re.I
 
@@ -31,7 +31,7 @@ def _unescape(s: str) -> str:
     return s
 
 
-def _docx_lines(raw: bytes) -> list[str]:
+def _docx_text_lines(raw: bytes) -> list[str]:
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             xml = z.read("word/document.xml").decode("utf-8", "replace")
@@ -46,20 +46,31 @@ def _docx_lines(raw: bytes) -> list[str]:
     return out
 
 
+def _docx_lines_ocr(raw: bytes) -> tuple[list[str], bool]:
+    """Typed text of a Word file. Only when it has very little text (a scan pasted in as pictures) are its big pictures
+    also read by OCR; the second value says whether that happened."""
+    lines = _docx_text_lines(raw)
+    from . import ocr
+    if sum(len(x) for x in lines) < ocr.docx_min_chars():
+        extra = ocr.docx_image_lines(raw)
+        if extra:
+            return lines + extra, True
+    return lines, False
+
+
+def _docx_lines(raw: bytes) -> list[str]:
+    return _docx_lines_ocr(raw)[0]
+
+
 def _pdf_lines(raw: bytes) -> list[str]:
+    from . import ocr                                     # pages without a text layer are read by OCR when available
     try:
-        import pymupdf as fitz
-    except ImportError:                      # older PyMuPDF
-        import fitz
-    try:
-        doc = fitz.open(stream=raw, filetype="pdf")
-    except Exception:
-        raise ValueError("This PDF could not be read. Please upload a text-based PDF or a Word copy.")
-    lines, pages = [], doc.page_count
-    for page in doc:
-        lines += [ln.strip() for ln in page.get_text().splitlines() if ln.strip()]
-    if sum(len(x) for x in lines) < 40 * max(pages, 1):
-        raise ScannedPdfError(SCANNED_MSG)
+        t = ocr.pdf_text(raw)
+    except ocr.OcrError as e:
+        raise ScannedPdfError(str(e))
+    lines = [ln.strip() for page in t.pages for ln in page.splitlines() if ln.strip()]
+    if sum(len(x) for x in lines) < 40 * max(len(t.pages), 1):
+        raise ScannedPdfError(ocr.scanned_message(t) if t.ocr_tried else SCANNED_MSG)
     return lines
 
 
@@ -69,6 +80,10 @@ def extract_lines(filename: str, raw: bytes) -> list[str]:
         return _docx_lines(raw)
     if name.endswith(".pdf"):
         return _pdf_lines(raw)
+    from . import doc_formats                              # text, CSV, Excel and pictures (OCR)
+    other = doc_formats.read_other(raw, filename)
+    if other is not None:
+        return [ln.strip() for page in other.pages for ln in page.splitlines() if ln.strip()]
     raise ValueError(UNSUPPORTED_MSG)
 
 

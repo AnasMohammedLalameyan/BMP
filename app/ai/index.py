@@ -6,14 +6,19 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
+import threading
+import time
 from pathlib import Path
 from typing import Callable
 
+from .. import ocr
 from ..errors import ApiError
 from .reader import read_pages
 from .settings import AiSettings
 
 log = logging.getLogger("bmp.ai")
+INDEX_VERSION = "3"            # bump when the kinds of file that can be read change: forces one rebuild of every index
 
 _embedder: Callable[[list[str]], list[list[float]]] | None = None
 _model = None
@@ -25,24 +30,66 @@ def set_embedder(fn: Callable | None) -> None:
     _embedder = fn
 
 
-def _embed(s: AiSettings, texts: list[str]) -> list[list[float]]:
+_model_lock = threading.Lock()
+_clients: dict[str, object] = {}
+_clients_lock = threading.Lock()
+
+
+def _load_model(s: AiSettings):
+    """The embedding model, loaded once per process. Safe to call from several threads: the second caller waits for the
+    first instead of loading it again (a question can arrive while the start-up warm-up is still running)."""
     global _model
-    if _embedder is not None:
-        return _embedder(texts)
-    try:
+    with _model_lock:
         if _model is None:
             from sentence_transformers import SentenceTransformer
             _model = SentenceTransformer(s.embedding_model)
-        return _model.encode(texts, normalize_embeddings=True).tolist()
+        return _model
+
+
+def _embed(s: AiSettings, texts: list[str]) -> list[list[float]]:
+    if _embedder is not None:
+        return _embedder(texts)
+    try:
+        return _load_model(s).encode(texts, normalize_embeddings=True).tolist()
     except Exception as e:                                                      # noqa: BLE001
         log.warning("embedding model unavailable (%s)", type(e).__name__)
         raise ApiError(503, "ask_unavailable", "Questions are unavailable right now.")
 
 
 def _client(s: AiSettings):
-    import chromadb
-    s.index_dir.mkdir(parents=True, exist_ok=True)
-    return chromadb.PersistentClient(path=str(s.index_dir))
+    """One Chroma client per index folder, reused for every question. If the folder was emptied (to force a rebuild),
+    a new client is made."""
+    key = str(s.index_dir)
+    with _clients_lock:
+        client = _clients.get(key)
+        if client is not None and not (s.index_dir / "chroma.sqlite3").exists():
+            client = None
+        if client is None:
+            import chromadb
+            s.index_dir.mkdir(parents=True, exist_ok=True)
+            client = _clients[key] = chromadb.PersistentClient(path=key)
+        return client
+
+
+def _warm(s: AiSettings) -> None:
+    started = time.monotonic()
+    try:
+        _client(s)
+        _embed(s, ["warm up"])                                                  # loads the model and runs it once
+        log.info("ai warm-up done in %.1fs", time.monotonic() - started)
+    except Exception as e:                                                      # noqa: BLE001
+        log.warning("ai warm-up failed (%s); the first question will load the search model instead", type(e).__name__)
+
+
+def start_warm_up(s: AiSettings) -> threading.Thread | None:
+    """Load the search model and open the index in the background when the app starts, so the first question does not
+    pay for it. Does nothing when AI is off, with a test embedder, under pytest, or if AI_WARMUP=false."""
+    off = (os.environ.get("AI_WARMUP") or "true").split("#")[0].strip().lower() in {"0", "false", "no", "off"}
+    if off or os.environ.get("PYTEST_CURRENT_TEST") or _embedder is not None or not s.status()["enabled"]:
+        return None
+    t = threading.Thread(target=_warm, args=(s,), name="ai-warmup", daemon=True)
+    t.start()
+    return t
 
 
 def _split(text: str) -> list[str]:
@@ -72,7 +119,8 @@ def _add(s: AiSettings, col, rows: list[tuple[str, str, dict]]) -> None:
 def ensure_company(s: AiSettings, company_id: int, docs: list[dict], storage_dir: Path) -> int:
     """Index the company's documents (each {id, filename, storage_path, updated_at}); re-index when they change.
     Returns how many documents could not be read (scans, unsupported types)."""
-    sig = hashlib.sha256("|".join(sorted(f"{d['id']}:{d['updated_at']}" for d in docs)).encode()).hexdigest()
+    sig = hashlib.sha256((INDEX_VERSION + ("|ocr|" if ocr.available() else "|noocr|") +
+                         "|".join(sorted(f"{d['id']}:{d['updated_at']}" for d in docs))).encode()).hexdigest()
     col, rebuild = _fresh(_client(s), f"company_{company_id}", sig)
     skipped = 0
     if rebuild:
@@ -114,8 +162,21 @@ def ensure_library(s: AiSettings) -> bool:
     return True
 
 
-def query(s: AiSettings, company_id: int, question: str, k: int = 6) -> list[dict]:
-    """The best passages from THIS company's collection and the library. No other collection is ever opened."""
+def _dedupe(found: list[dict], k: int) -> list[dict]:
+    """Closest first, with identical passages (the same document stored twice) counted once, at most k."""
+    out, seen = [], set()
+    for f in sorted(found, key=lambda x: x["distance"]):
+        key = "".join(ch for ch in f["text"].casefold() if ch.isalnum())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(f)
+    return out[:k]
+
+
+def query(s: AiSettings, company_id: int, question: str, k: int = 10) -> list[dict]:
+    """The best passages from THIS company's collection and the library. No other collection is ever opened.
+    More candidates than k are fetched so that duplicates do not crowd out the other passages of a long list."""
     client = _client(s)
     vec = _embed(s, [question])
     found = []
@@ -126,8 +187,7 @@ def query(s: AiSettings, company_id: int, question: str, k: int = 6) -> list[dic
             continue
         if col.count() == 0:
             continue
-        res = col.query(query_embeddings=vec, n_results=min(k, col.count()))
+        res = col.query(query_embeddings=vec, n_results=min(k * 3, col.count()))
         for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
             found.append({"text": text, "meta": meta, "distance": dist})
-    found.sort(key=lambda x: x["distance"])
-    return found[:k]
+    return _dedupe(found, k)

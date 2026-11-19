@@ -55,3 +55,26 @@ Settings (all in `.env`, see `.env.example`; the app runs normally with `AI_ENAB
 PAN, DIN, phone numbers and email addresses are masked before any text goes to the model; Aadhaar numbers are removed and never
 sent or stored. Calls are logged without any document text. Use dummy data only until the Zero Data Retention, outside-India and
 email-system questions are answered. Tests: `pytest tests/ai tests/api/test_ai_api.py` (a fake model, no network).
+
+## OCR for scanned PDFs (optional)
+
+PDFs with no text layer (scans) are read by Tesseract, which runs on the server; page images never leave the machine.
+Install the program once (it is not a pip package):
+
+- Windows: install from https://github.com/UB-Mannheim/tesseract/wiki (default path is detected; otherwise set `OCR_TESSERACT_CMD`).
+- Ubuntu: `sudo apt-get install tesseract-ocr` (add `tesseract-ocr-hin` etc. for other languages and set `OCR_LANG=eng+hin`).
+
+Check `GET /api/ai/status` -> `ocr.available`. Without Tesseract, scanned PDFs are refused as before. Text read by OCR is
+matched loosely against the model's quotes, is never shown as "High" confidence, and is flagged for the reviewer.
+Handwriting, stamps and poor scans read badly: always check the values.
+
+Word files: normally only the typed text is read. If a `.docx` has very little text (under `OCR_DOCX_MIN_CHARS`, default 100),
+its large pictures (a scan pasted into Word) are also read by OCR and flagged like any scan. Small pictures such as logos and
+signatures are ignored; set `OCR_DOCX_IMAGES=off` to disable. EMF/WMF drawings cannot be read.
+
+## File types the AI features can read
+
+"Upload minutes to auto-fill", "Suggest from document" and Q&A read: Word (.docx), PDF, text (.txt), CSV, Excel (.xlsx) and
+pictures (JPG, PNG, GIF, TIFF). Spreadsheets are turned into text rows (first 2,000 rows, visible sheets, the cached values of
+formulas); pictures are read by OCR, so Tesseract must be installed, and are flagged for checking like a scan. Not read:
+old .xls, .doc, .rtf, .odt, .ods. Q&A rebuilds its index once after an upgrade so already-stored files are picked up.

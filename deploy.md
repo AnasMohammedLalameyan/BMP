@@ -767,3 +767,11 @@ N  verify, reboot test
 O  nightly backups (copy off the VM)
 P  update procedure for later releases
 ```
+
+## Optional: OCR for scanned PDFs
+
+Scanned PDFs are read with Tesseract, which runs on the VM. Install it once: `sudo apt-get install tesseract-ocr`
+(plus `tesseract-ocr-hin` or other language packs if needed, then set `OCR_LANG=eng+hin` in `.env`). Check: `tesseract --version`
+and `GET /api/ai/status` shows `"ocr": {"available": true}`. Allow for about 1 to 5 seconds per scanned page; if a reverse
+proxy sits in front of the app, make sure its read timeout is at least 120 seconds. Without Tesseract nothing breaks: scanned
+PDFs are refused with the "scanned" message as before. See the OCR_* settings in `.env.example`.

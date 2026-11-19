@@ -20,3 +20,11 @@ export function parse(file, companyId) {
   form.append("file", file);
   return api.upload("/minutes/parse", form);
 }
+
+/* Same reading as "Suggest from document", for a file uploaded now (read in memory, never stored). */
+export function suggestUpload(file, companyId) {
+  const form = new FormData();
+  form.append("company_id", String(companyId));
+  form.append("file", file);
+  return api.upload("/ai/suggest-upload", form);
+}

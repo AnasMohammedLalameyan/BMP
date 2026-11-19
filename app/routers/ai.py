@@ -8,12 +8,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import APIRouter, Body, Depends, Request
+from fastapi import APIRouter, Body, Depends, File, Form, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from ..access import UserCtx
+from .. import doc_formats, ocr
 from ..ai import graph, index, intake, notice, qa
-from ..ai.reader import read_pages
+from ..ai.reader import read_document, read_document_from_bytes, read_pages
 from ..ai.settings import AiSettings
 from ..ai.suggest import suggest_from_pages
 from ..deps import current_user, readable_company, session, writable_company
@@ -67,7 +68,7 @@ def _stored_path(request: Request, rel: str) -> Path:
 
 @router.get("/status")
 def status(request: Request, ctx: UserCtx = Depends(current_user)):
-    return ok(settings_of(request).status())
+    return ok({**settings_of(request).status(), "ocr": ocr.status()})
 
 
 @router.get("/documents")
@@ -102,10 +103,40 @@ def suggest(request: Request, body: dict = Body(...), ctx: UserCtx = Depends(cur
                                              "directors_present", "invitees_present", "leave_of_absence",
                                              "signing_date", "signing_place")}
     # the database transaction is closed before the (slow) model calls
-    pages = read_pages(_stored_path(request, doc["storage_path"]), doc["filename"])
+    read = read_document(_stored_path(request, doc["storage_path"]), doc["filename"])
     meta = {"company": company_id, "fields": "meeting"}
-    result = graph.run(s, "suggest", {"suggest": lambda: suggest_from_pages(s, pages, current, meta=meta)})["result"]
+    result = graph.run(s, "suggest", {"suggest": lambda: suggest_from_pages(
+        s, read.pages, current, meta=meta, ocr_pages=read.ocr_pages)})["result"]
     return ok({"document": doc["filename"], **result})
+
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
+
+@router.post("/suggest-upload")
+async def suggest_upload(request: Request, company_id: int = Form(...), file: UploadFile = File(...),
+                         ctx: UserCtx = Depends(current_user)):
+    """Same reading as /ai/suggest, for a file uploaded right now instead of a stored document. The file is read in
+    memory, never stored, and nothing is saved: the person reviews the suggestions and the normal Save does the writing."""
+    s = require_ai(request)
+    writable_company(ctx, company_id)
+    name = (file.filename or "").strip()
+    if not name.lower().endswith(doc_formats.UPLOAD_TYPES):
+        raise ApiError(400, "unsupported", f"Please upload {doc_formats.UPLOAD_HINT}.")
+    raw = await file.read(MAX_UPLOAD_BYTES + 1)
+    if not raw:
+        raise bad_request("The file is empty.", {"file": "Empty file"})
+    if len(raw) > MAX_UPLOAD_BYTES:
+        raise ApiError(413, "too_large", "The file is larger than 10 MB.")
+    meta = {"company": company_id, "fields": "meeting"}
+
+    def work():                                                    # OCR and the model calls are slow: off the event loop
+        read = read_document_from_bytes(raw, name)
+        return graph.run(s, "suggest", {"suggest": lambda: suggest_from_pages(
+            s, read.pages, {}, meta=meta, ocr_pages=read.ocr_pages)})["result"]
+
+    result = await run_in_threadpool(work)
+    return ok({"document": name, **result})
 
 
 @router.post("/intake")
@@ -201,7 +232,20 @@ def ask(register: str, request: Request, body: dict = Body(...), ctx: UserCtx = 
         skipped = index.ensure_company(s, company_id, docs, storage)
         has_library = index.ensure_library(s)
         passages = index.query(s, company_id, question)
-        res = qa.answer(s, question, passages, meta={"company": company_id})
+        # find the relevant document(s) and let the model read them in full; fall back to the matched passages alone
+        loaded = []
+        for d in qa.pick_documents(passages, docs):
+            try:
+                read = read_document(_stored_path(request, d["storage_path"]), d["filename"])
+            except Exception:                                                      # noqa: BLE001  unreadable: skip it
+                continue
+            loaded.append({"filename": d["filename"], "pages": read.pages,
+                           "hits": [p["text"] for p in passages if p["meta"].get("filename") == d["filename"]]})
+        if loaded:
+            library = [p for p in passages if p["meta"].get("source") == "library"][:4]
+            res = qa.answer_from_documents(s, question, loaded, library, meta={"company": company_id})
+        else:
+            res = qa.answer(s, question, passages, meta={"company": company_id})
         res["library"] = has_library
         res["unreadable_documents"] = skipped
         return res

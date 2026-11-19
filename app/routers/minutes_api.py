@@ -12,6 +12,7 @@ from fastapi import APIRouter, Body, Depends, File, Form, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
 from starlette.responses import Response
 
+from .. import doc_formats
 from .. import minutes_service as svc
 from ..access import UserCtx
 from ..deps import current_user, readable_company, session, writable_company
@@ -70,8 +71,8 @@ async def parse(request: Request, company_id: int = Form(...), file: UploadFile 
     """Reads an uploaded Word/PDF minutes file and returns suggestions. Saves nothing and keeps nothing."""
     writable_company(ctx, company_id)
     name = (file.filename or "").strip()
-    if not name.lower().endswith((".docx", ".pdf")):
-        raise ApiError(400, "unsupported", "Please upload a Word (.docx) or PDF file.")
+    if not name.lower().endswith(doc_formats.UPLOAD_TYPES):
+        raise ApiError(400, "unsupported", f"Please upload {doc_formats.UPLOAD_HINT}.")
     raw = await file.read(MAX_MINUTES_BYTES + 1)
     if not raw:
         raise bad_request("The file is empty.", {"file": "Empty file"})

@@ -59,6 +59,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.throttle = LoginThrottle(settings.login_max_failures, settings.login_window_seconds)
         settings.storage_dir.mkdir(parents=True, exist_ok=True)
         log.info("BMP Compliance Platform %s started (%s)", VERSION, settings.env)
+        try:                                                  # load the search model in the background (only if AI is on)
+            from .ai import index as ai_index
+            from .ai.settings import AiSettings
+            ai_index.start_warm_up(AiSettings.load())
+        except Exception:                                                              # noqa: BLE001
+            log.warning("AI warm-up was not started", exc_info=True)
         try:
             yield
         finally:
@@ -80,7 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         request_id = uuid.uuid4().hex[:12]
         length = request.headers.get("content-length")
         too_big = (length and length.isdigit() and int(length) > MAX_JSON_BYTES
-                   and not request.url.path.endswith(("/documents/upload", "/minutes/parse")))
+                   and not request.url.path.endswith(("/documents/upload", "/minutes/parse", "/ai/suggest-upload")))
         if too_big:
             return ApiResponse({"error": {"code": "too_large", "message": "The request is too large."}}, 413)
         response = await call_next(request)
