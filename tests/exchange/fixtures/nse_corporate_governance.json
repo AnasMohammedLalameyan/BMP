@@ -1,0 +1,17 @@
+{
+  "api_method": "cgHistoryIntegrated",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "broadcast_Date": "15-Jan-2020 10:00:00",
+      "qe_Date": "31-Mar-2020",
+      "ixbrl": "https://nse/cg.xhtml",
+      "pdf_attach": "https://nsearchives.nseindia.com/corporate/null",
+      "xbrl": "https://nse/cg.xml"
+    }
+  ],
+  "source_id": "nse_corporate_governance"
+}

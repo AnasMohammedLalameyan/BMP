@@ -1,0 +1,40 @@
+[
+  {
+    "document_url": "https://nse/fin.xhtml",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Financial Statements",
+    "metadata": {
+      "cash_flow_statement": "TRUE",
+      "consolidated": "TRUE",
+      "half_year": "2020-03-31T23:59:59+05:30",
+      "quarter": "2020-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "attFileSize": "1.20 MB",
+      "audited": "Audited",
+      "broadcast_Date": "15-Jan-2020 10:00:00",
+      "cmName": "Titan Company Limited",
+      "consolidated": "Consolidated",
+      "creation_Date": "15-Jan-2020 10:00:00",
+      "diff": "",
+      "ixbrl": "https://nse/fin.xhtml",
+      "ixbrlFileSize": "77.90 KB",
+      "pdf_attach": "https://nse/fin.pdf",
+      "qe_Date": "31-Mar-2020",
+      "revised_Date": "",
+      "revision_Remark": "",
+      "seq_Id": "1",
+      "smName": "TITAN",
+      "symbol": "TITAN",
+      "type": "Integrated Filing- Financials",
+      "type_Sub": "Financial Results",
+      "xbrl": "https://nse/fin.xml",
+      "xbrlFileSize": "147.83 KB"
+    },
+    "xbrl_probe_url": "https://nse/fin.xml",
+    "xbrl_probes": {
+      "cash_flow_statement": "in-capmkt:TypeOfCashFlowStatement"
+    }
+  }
+]

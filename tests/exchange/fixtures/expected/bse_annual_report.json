@@ -1,0 +1,18 @@
+[
+  {
+    "document_url": "/annual/report.pdf",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Annual Report",
+    "metadata": {
+      "year": "2019-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "Fld_AuthoriseDate": "2020-01-15T10:00:00",
+      "PDFDownload": "https://www.bseindia.com/annual/report.pdf",
+      "Year": "2019"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

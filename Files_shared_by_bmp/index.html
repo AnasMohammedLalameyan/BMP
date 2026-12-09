@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Board Meeting Management & Drafting System for BMP & Co, LLP" />
+  <title>Board Meeting Management System — BMP &amp; Co, LLP</title>
+  <!-- Fully self-contained: no external fonts, scripts, CDNs or runtime network calls.
+       Everything except this index.html lives in "supporting files/" (app.js, styles.css,
+       vendor/, the server script & data) to keep the folder tidy. Works offline from file://. -->
+  <link rel="stylesheet" href="supporting files/styles.css?v=20260916d" />
+</head>
+<body data-theme="light">
+
+  <!-- ============================ LOGIN SCREEN ============================ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">BMP</div>
+        <div>
+          <h1>BMP &amp; Co, LLP</h1>
+          <p>Board Meeting Management &amp; Drafting System</p>
+        </div>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <label>Email
+          <input type="email" id="loginEmail" placeholder="you@bmpandco.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </label>
+        <label class="remember">
+          <input type="checkbox" id="rememberMe" checked />
+          <span>Remember me on this device</span>
+        </label>
+        <div id="loginError" class="login-error" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <p class="login-hint">Sign in with your <b>@bmpandco.com</b> email and the firm password. First time? Your account is created automatically — no setup needed.</p>
+      <p class="login-foot">Internal firm tool · Shared on the office network</p>
+    </div>
+  </div>
+
+  <!-- ============================ APP SHELL ============================ -->
+  <div id="appShell" class="app-shell" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark sm">BMP</div>
+        <div class="sidebar-title">
+          <strong>BMP &amp; Co, LLP</strong>
+          <span>Board Meeting Suite</span>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-view="companies" title="Search and open a client, then work on their board meetings"><span class="nav-ico">▢</span> Clients</button>
+        <button class="nav-item" data-view="resolutions" title="Searchable library of model resolutions — import your own too"><span class="nav-ico">§</span> Resolution Master</button>
+        <button class="nav-item" data-view="reviewer" title="Check a finished document for clerical and SS-1 / Companies Act issues"><span class="nav-ico">🔍</span> Document Reviewer</button>
+        <button class="nav-item" data-view="calendar" title="Month calendar of board-meeting and minutes deadlines"><span class="nav-ico">📅</span> Compliance Calendar</button>
+        <button class="nav-item" data-view="templates" data-docperm="1" title="Edit the firm's standard document wording (Admin / Partner / Manager only)"><span class="nav-ico">✎</span> Document Templates</button>
+        <button class="nav-item" data-view="audit" data-audit="1" title="Append-only record of every action (Admin / Partner / Manager only)"><span class="nav-ico">❡</span> Audit Trail</button>
+        <button class="nav-item" data-view="users" data-admin="1" title="Firm members and the maker / checker hierarchy"><span class="nav-ico">☖</span> Users &amp; Roles</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="settingsBtn" title="Firm-wide document typography (letterhead is set per client)">⚙ Document settings</button>
+        <button class="btn btn-ghost btn-block" id="seedResetBtn" title="Clear everything and start fresh (Admin only)" style="margin-top:6px">↺ Reset all data</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuToggle" aria-label="Menu">☰</button>
+        <div class="topbar-title" id="viewTitle">Dashboard</div>
+        <div class="global-search">
+          <input type="search" id="globalSearch" placeholder="Search clients, meetings, agenda…" />
+        </div>
+        <div class="topbar-actions">
+          <span id="connStatus" class="conn-status" title="">●</span>
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+            🔔<span class="badge-count" id="notifCount" hidden>0</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark / light">☾</button>
+          <div class="user-chip" id="userChip">
+            <span class="avatar" id="userAvatar">--</span>
+            <div class="user-meta">
+              <strong id="userName">User</strong>
+              <span id="userRole">Role</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification drawer -->
+      <div class="notif-drawer" id="notifDrawer" hidden>
+        <div class="notif-head"><strong>Notification Center</strong><button class="icon-btn" id="notifClose">✕</button></div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+
+      <!-- View container -->
+      <main class="view-container" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <!-- Vendored libraries — shared with the sibling apps, bundled locally, run entirely
+       in-browser with no network at runtime. Used for real .docx export and (later phases)
+       Word/PDF/Excel extraction. -->
+  <script src="supporting files/vendor/html-docx.js"></script>
+  <script src="supporting files/vendor/xlsx.full.min.js"></script>
+  <script src="supporting files/vendor/mammoth.browser.min.js"></script>
+  <script src="supporting files/vendor/pdf.min.js"></script>
+  <script src="supporting files/vendor/tesseract/tesseract.min.js"></script>
+  <script src="supporting files/resolutions-master.js?v=20260916d"></script>
+  <script src="supporting files/app.js?v=20260916d"></script>
+</body>
+</html>

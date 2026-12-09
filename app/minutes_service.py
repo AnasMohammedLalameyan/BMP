@@ -11,6 +11,7 @@ from datetime import date, datetime
 
 from .access import UserCtx
 from .errors import ApiError, bad_request, conflict
+from .drafting.agenda_rules import routine_kind
 from .minutes_compliance import BY_KEY, REGISTERS, compute, standard_for
 
 MODES = ["Physical", "Video conferencing", "OAVM"]
@@ -18,6 +19,8 @@ MODE_TO_CODE = {"Physical": "PHYSICAL", "Video conferencing": "VC", "OAVM": "VC"
 CODE_TO_MODE = {"PHYSICAL": "Physical", "VC": "Video conferencing", "MIX": "Mix of both"}
 MINUTES_STATUSES = ["Not drafted", "Draft circulated", "Finalised", "Signed", "Entered in Minutes Book"]
 REG30 = ["NA", "Yes", "No"]
+ITEM_TYPES = ["Routine", "Special", "Pre-AGM"]
+DRAFT_TEXT_LIMIT = 20000
 
 # dashboard field -> core.meeting column (text/date/int columns that are stored as they are typed)
 MEETING_COLUMNS = {
@@ -27,10 +30,12 @@ MEETING_COLUMNS = {
     "entry_date": "entry_date", "signing_date": "signing_date", "signing_place": "signing_place",
     "signed_documents": "signed_documents", "comments": "remarks", "attendance_present": "attendance_present",
     "attendance_total": "attendance_total", "chairman": "chairperson_name",
+    # Board Meeting drafting (Activities Dashboard): what the documents need from the meeting form
+    "meeting_number": "meeting_number", "venue": "venue",
 }
 DATE_FIELDS = {"notice_date", "draft_circulated", "signed_circulated", "entry_date", "signing_date"}
 INT_FIELDS = {"attendance_present", "attendance_total"}
-TEXT_LIMIT = {"signing_place": 200, "chairman": 200, "attendance_sheet": 500, "leave_of_absence": 500,
+TEXT_LIMIT = {"meeting_number": 60, "venue": 500, "signing_place": 200, "chairman": 200, "attendance_sheet": 500, "leave_of_absence": 500,
               "invitees_present": 1000, "signed_documents": 1000, "comments": 4000}
 
 # which committee a register is: matched on the committee's name (companies word these differently)
@@ -118,7 +123,8 @@ def fetch_year(conn, company_id: int, fy: str) -> list[dict]:
     attend: dict = {}
     if ids:
         for a in conn.execute(
-                """SELECT id, meeting_id, item_no, text, reg30, forms, docs, bmp_comments FROM core.meeting_agenda_item
+                """SELECT id, meeting_id, item_no, text, reg30, forms, docs, bmp_comments, item_type, section_ref, resolution_id,
+                          notice_preamble, minutes_preamble, resolution_text, resolution_tables FROM core.meeting_agenda_item
                    WHERE meeting_id = ANY(%s::bigint[]) AND NOT is_archived ORDER BY item_no, id""", (ids,)):
             agenda.setdefault(a["meeting_id"], []).append(a)
         for a in conn.execute(
@@ -156,7 +162,13 @@ def _legacy(m: dict, agenda: list[dict], attendance: list[dict]) -> dict:
                        for a in attendance],
         "outside_directorship": outside,
         "agenda": [{"id": a["id"], "text": a["text"], "reg30": a["reg30"], "forms": a["forms"] or "",
-                    "docs": a["docs"] or "", "comments": a["bmp_comments"] or ""} for a in agenda],
+                    "docs": a["docs"] or "", "comments": a["bmp_comments"] or "", "item_type": a["item_type"] or "Routine",
+                    "section_ref": a["section_ref"] or "", "resolution_id": a["resolution_id"],
+                    "notice_preamble": a["notice_preamble"] or "", "minutes_preamble": a["minutes_preamble"] or "",
+                    "resolution_text": a["resolution_text"] or "", "resolution_tables": a["resolution_tables"] or []}
+                   for a in agenda],
+        "meeting_number": m["meeting_number"] or "", "venue": m["venue"] or "", "shorter_notice": bool(m["shorter_notice"]),
+        "committee_id": m["committee_id"],
         "comments": m["remarks"] or "", "updated_at": m["updated_at"],
     }
 
@@ -176,7 +188,19 @@ def list_register(conn, company_id: int, fy: str, register: str) -> dict:
         available = _committee_ids(conn, company_id, register) != []
     return {"meetings": meetings, "compliance": compute(register, meetings), "modes": MODES,
             "minutes_statuses": MINUTES_STATUSES, "committee_available": available,
-            "standard": standard_for(register)}
+            "standard": standard_for(register), "next_meeting_due": next_meeting_due(conn, company_id) if register == "board" else None}
+
+
+def next_meeting_due(conn, company_id: int) -> dict | None:
+    """Sec 173(1): the next Board meeting within 120 days of the last one; the firm keeps a 110-day target (bmDates)."""
+    row = conn.execute("""SELECT v.meeting_date, v.next_meeting_due, v.next_meeting_statutory_limit FROM core.v_meeting_deadlines v
+                          WHERE v.company_id = %s AND v.meeting_type_code = 'BOARD' AND v.status <> 'cancelled'
+                          ORDER BY v.meeting_date DESC LIMIT 1""", (company_id,)).fetchone()
+    if row is None:
+        return None
+    return {"last_meeting": row["meeting_date"].isoformat(), "due_by": row["next_meeting_due"].isoformat(),
+            "statutory_limit": row["next_meeting_statutory_limit"].isoformat(),
+            "days_left": (row["next_meeting_due"] - date.today()).days}
 
 
 def roster(conn, company_id: int, on: date) -> list[dict]:
@@ -278,6 +302,8 @@ def _meeting_values(body: dict, conn, company_id: int, on: date, errors: dict) -
         v["venue_mode_id"] = _lookup_id(conn, "MEETING_VENUE_MODE", MODE_TO_CODE[mode]) if mode in MODE_TO_CODE else None
     if "meeting_time" in body:
         v["start_time"], v["end_time"] = _times(body["meeting_time"], errors)
+    if "shorter_notice" in body:
+        v["shorter_notice"] = bool(body["shorter_notice"])
     return v
 
 
@@ -292,10 +318,31 @@ def _agenda_rows(body: dict, errors: dict) -> list[dict]:
         reg30 = a.get("reg30") or "NA"
         if reg30 not in REG30:
             errors[f"agenda.{i}.reg30"] = "Use NA, Yes or No"
+        item_type = a.get("item_type") or "Routine"
+        if item_type not in ITEM_TYPES:
+            errors[f"agenda.{i}.item_type"] = "Use Routine, Special or Pre-AGM"
+        tables = a.get("resolution_tables") or []
+        if not isinstance(tables, list) or not all(isinstance(t, str) for t in tables):
+            errors[f"agenda.{i}.resolution_tables"] = "A list of tables"
+            tables = []
+        rid = a.get("resolution_id")
+        try:
+            rid = int(rid) if rid not in (None, "") else None
+        except (TypeError, ValueError):
+            errors[f"agenda.{i}.resolution_id"] = "Not a library resolution"
+            rid = None
+        draft = {}
+        for k in ("notice_preamble", "minutes_preamble", "resolution_text", "section_ref"):
+            val = str(a.get(k) or "").strip() or None
+            if val and len(val) > DRAFT_TEXT_LIMIT:
+                errors[f"agenda.{i}.{k}"] = "Too long"
+            draft[k] = val
         rows.append({"id": a.get("id"), "text": text[:4000], "reg30": reg30,
                      "forms": (str(a.get("forms") or "").strip() or None),
                      "docs": (str(a.get("docs") or "").strip() or None),
-                     "bmp_comments": (str(a.get("comments") or "").strip() or None)})
+                     "bmp_comments": (str(a.get("comments") or "").strip() or None),
+                     "item_type": item_type, "routine_kind": routine_kind(text), "resolution_id": rid,
+                     "resolution_tables": tables, **draft})
     return rows
 
 
@@ -306,6 +353,10 @@ def _sync_agenda(conn, engine, ctx, meeting_id: int, rows: list[dict]) -> None:
     for n, r in enumerate(rows, 1):
         payload = {"item_no": n, "text": r["text"], "reg30": r["reg30"], "forms": r["forms"], "docs": r["docs"],
                    "bmp_comments": r["bmp_comments"]}
+        for k in ("item_type", "routine_kind", "section_ref", "resolution_id", "notice_preamble", "minutes_preamble",
+                  "resolution_text", "resolution_tables"):
+            if k in r:
+                payload[k] = r[k]
         if r["id"] in existing:
             engine.update(conn, "meeting_agenda_item", ctx, str(r["id"]), payload)
             keep.add(r["id"])

@@ -1,0 +1,32 @@
+{
+  "api_method": "financialResultsIntegrated",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "attFileSize": "1.20 MB",
+      "audited": "Audited",
+      "broadcast_Date": "15-Jan-2020 10:00:00",
+      "cmName": "Titan Company Limited",
+      "consolidated": "Consolidated",
+      "creation_Date": "15-Jan-2020 10:00:00",
+      "diff": "",
+      "ixbrl": "https://nse/fin.xhtml",
+      "ixbrlFileSize": "77.90 KB",
+      "pdf_attach": "https://nse/fin.pdf",
+      "qe_Date": "31-Mar-2020",
+      "revised_Date": "",
+      "revision_Remark": "",
+      "seq_Id": "1",
+      "smName": "TITAN",
+      "symbol": "TITAN",
+      "type": "Integrated Filing- Financials",
+      "type_Sub": "Financial Results",
+      "xbrl": "https://nse/fin.xml",
+      "xbrlFileSize": "147.83 KB"
+    }
+  ],
+  "source_id": "nse_financial_statements"
+}

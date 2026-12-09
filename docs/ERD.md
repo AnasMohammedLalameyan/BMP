@@ -814,3 +814,200 @@ erDiagram
     task_instance ||--o{ evidence_link : "task_instance_id"
     task_instance ||--o{ task_record_link : "task_instance_id"
 ```
+
+## Stock exchange (BSE / NSE) - schema `exchange` (migration 015)
+
+`listed_company` (the exchanges' own company lists) and `document_extraction` (documents already read, keyed by public URL)
+stand alone: they have no foreign keys. `obligation.evidence_filing_ids` is an array of `filing.id` (decision D-E4), so it is
+not drawn as a relationship.
+
+```mermaid
+erDiagram
+    company {
+        bigint id PK
+        text cin UK
+        text name
+        text isin "unique among active companies (014)"
+    }
+    app_user {
+        bigint id PK
+        text email UK
+    }
+    company_listing {
+        bigint id PK
+        bigint company_id FK
+        text exchange "BSE or NSE"
+        text identifier "scrip code / symbol"
+        date tracked_from
+    }
+    source_cursor {
+        bigint id PK
+        bigint company_id FK
+        bigint listing_id FK
+        text source_id
+        timestamptz cursor_at
+        timestamptz next_attempt_at
+    }
+    collection_run {
+        bigint id PK
+        bigint company_id FK
+        bigint listing_id FK
+        text source_id
+        text status
+    }
+    time_event_generation {
+        bigint id PK
+        bigint company_id FK
+        bigint listing_id FK
+    }
+    filing {
+        bigint id PK
+        bigint company_id FK
+        bigint listing_id FK
+        text filing_type
+        timestamptz disseminated_at
+        timestamptz submitted_at
+    }
+    event {
+        bigint id PK
+        bigint company_id FK
+        bigint listing_id FK
+        bigint source_filing_id FK
+        bigint created_by FK
+        text event_type
+        text origin "feed / time / auditor"
+    }
+    obligation {
+        bigint id PK
+        bigint company_id FK
+        bigint event_id FK
+        text obligation_type
+        timestamptz due_at
+        text status
+    }
+    refresh_job {
+        bigint id PK
+        bigint company_id FK
+        bigint requested_by FK
+        text status
+    }
+    company ||--o{ company_listing : "company_id"
+    company_listing ||--o{ source_cursor : "listing_id"
+    company_listing ||--o{ collection_run : "listing_id"
+    company_listing ||--o| time_event_generation : "listing_id"
+    company_listing ||--o{ filing : "listing_id"
+    company_listing ||--o{ event : "listing_id"
+    filing ||--o{ event : "source_filing_id"
+    event ||--o{ obligation : "event_id"
+    company ||--o{ refresh_job : "company_id"
+    app_user ||--o{ event : "created_by"
+    app_user ||--o{ refresh_job : "requested_by"
+```
+
+## Board Meeting drafting (migrations 016-018)
+
+The library, templates and settings belong to the firm (no company_id); letterheads, venues and meeting documents belong to
+a company and carry the row-level-security policy. Every document version is a `core.document` file plus one
+`core.meeting_document` row; maker-checker reviews are `ops.confirmation` rows with subject_type `meeting_document`.
+`core.v_meeting_deadlines` (view, security_invoker) adds the notice, draft-minutes, signing and next-meeting dates.
+
+```mermaid
+erDiagram
+    model_resolution {
+        bigint id PK
+        text title
+        text category
+        text kind "Resolution / Noting / Special"
+        text source "docket / builtin / firm / import / circular"
+        boolean is_builtin
+        bigint copied_from_id FK
+        bigint circular_resolution_id FK
+        tsvector search
+    }
+    meeting_agenda_item {
+        bigint id PK
+        bigint meeting_id FK
+        text item_type "Routine / Special / Pre-AGM"
+        text routine_kind
+        bigint resolution_id FK
+        text notice_preamble
+        text minutes_preamble
+        text resolution_text
+        jsonb resolution_tables
+    }
+    meeting {
+        bigint id PK
+        bigint company_id FK
+        boolean shorter_notice
+    }
+    doc_template {
+        bigint id PK
+        text doc_kind
+        text applies_to "board / committee"
+        int version
+        boolean is_active
+        text storage_path
+    }
+    doc_settings {
+        bigint id PK
+        text font
+        numeric font_size
+        text signing_place
+        jsonb wording
+    }
+    company_letterhead {
+        bigint id PK
+        bigint company_id FK
+        bigint header_document_id FK
+        bigint footer_document_id FK
+        bigint docx_document_id FK
+    }
+    company_venue {
+        bigint id PK
+        bigint company_id FK
+        text venue
+    }
+    meeting_document {
+        bigint id PK
+        bigint meeting_id FK
+        bigint company_id FK
+        text doc_kind
+        bigint directorship_id FK
+        bigint agenda_item_id FK
+        int version
+        text origin
+        bigint document_id FK
+        text status "Draft / Under review / Approved / Signed"
+        bigint template_id FK
+        jsonb review_findings
+    }
+    model_resolution ||--o{ model_resolution : "copied_from_id"
+    circular_resolution ||--o| model_resolution : "circular_resolution_id"
+    model_resolution ||--o{ meeting_agenda_item : "resolution_id"
+    meeting ||--o{ meeting_agenda_item : "meeting_id"
+    meeting ||--o{ meeting_document : "meeting_id"
+    company ||--o{ meeting_document : "company_id"
+    directorship ||--o{ meeting_document : "directorship_id (consent)"
+    meeting_agenda_item ||--o{ meeting_document : "agenda_item_id (CTC)"
+    document ||--o{ meeting_document : "document_id (the file)"
+    doc_template ||--o{ meeting_document : "template_id"
+    company ||--o| company_letterhead : "company_id"
+    document ||--o{ company_letterhead : "header / footer / docx"
+    company ||--o{ company_venue : "company_id"
+    notice_dispatch {
+        bigint id PK
+        bigint meeting_id FK
+        bigint meeting_document_id FK "the Notice version sent"
+        text batch
+        bigint directorship_id FK
+        text recipient_email
+        text status "sent / no_email / failed"
+        jsonb attachments
+        boolean sandbox
+    }
+    meeting ||--o{ notice_dispatch : "meeting_id"
+    meeting_document ||--o{ notice_dispatch : "meeting_document_id"
+    directorship ||--o{ notice_dispatch : "directorship_id"
+```
+
+Migration 019 adds `core.notice_dispatch`: proof of dispatch of a meeting notice, one row per recipient per send.

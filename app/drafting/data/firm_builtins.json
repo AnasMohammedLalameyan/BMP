@@ -1,0 +1,81 @@
+{
+ "source": "Files_shared_by_bmp/supporting files/app.js (RESOLUTION_MASTER_BUILTIN Routine items, CSR_COMMITTEE_ITEMS)",
+ "routine": [
+  {
+   "title": "Grant of Leave of Absence",
+   "cat": "Routine",
+   "type": "Noting",
+   "noticePreamble": "The Board shall consider and grant leave of absence to the Director(s) who has/have intimated the Board of their inability to attend the Meeting.",
+   "minutesPreamble": "",
+   "body": "Leave of absence was granted to the Director(s) who had expressed their inability to attend the Meeting, with the permission of the Board.",
+   "tables": []
+  },
+  {
+   "title": "Confirmation of Minutes of the previous Board Meeting",
+   "cat": "Routine",
+   "type": "Noting",
+   "noticePreamble": "The Minutes of the previous Meeting of the Board of Directors held on ____________, a copy of which was circulated to all the Directors along with the agenda, are placed before the Board for confirmation.",
+   "minutesPreamble": "",
+   "body": "The Minutes of the previous Meeting of the Board of Directors held on ____________ were tabled before the Board, reviewed and confirmed.",
+   "tables": []
+  },
+  {
+   "title": "Noting of Disclosure of Interest (MBP-1)",
+   "cat": "Routine",
+   "type": "Noting",
+   "noticePreamble": "Disclosures of interest under Section 184(1) of the Companies Act, 2013 read with Rule 9 of the Companies (Meetings of Board and its Powers) Rules, 2014, in Form MBP-1, received from the Directors, are placed before the Board. The Board may take note of the same.",
+   "minutesPreamble": "",
+   "body": "The Board took note of the disclosures of interest in Form MBP-1 received from the Directors under Section 184(1) of the Companies Act, 2013.",
+   "tables": []
+  }
+ ],
+ "csr_committee": [
+  {
+   "title": "To take note of CSR Expenditure in relation to Ongoing Projects",
+   "cat": "CSR Committee",
+   "type": "Resolution",
+   "noticePreamble": "The Chairman to inform the Committee that, during FY [●], the Company had approved a CSR activity for the “[Name of Project]”, falling within the scope of Schedule VII of the Companies Act, 2013. The activity is being implemented through [Name of Implementing Agency] (CSR Registration No. [●]) (“the Agency”). The project qualifies as an “ongoing project” and was proposed to be completed over a period of [●] months.\nThe Committee to be further informed that an amount of Rs. [●]/- ([Amount in words] Only), which was lying in the Unspent CSR Account, has been disbursed to the Agency on [date] towards the said ongoing project.\nThe Committee to take note of the same and pass the following resolution with or without modification(s):",
+   "minutesPreamble": "The Chairman informed the Committee that, during FY [●], the Company had approved a CSR activity for the “[Name of Project]”, falling within the scope of Schedule VII of the Companies Act, 2013. The activity is being implemented through [Name of Implementing Agency] (CSR Registration No. [●]) (“the Agency”). The project qualifies as an “ongoing project” and was proposed to be completed over a period of [●] months.\nThe Committee was further informed that an amount of Rs. [●]/- ([Amount in words] Only), which was lying in the Unspent CSR Account, has been disbursed to the Agency on [date] towards the said ongoing project.\nThe Committee took note of the same and passed the following resolution:",
+   "body": "“RESOLVED THAT pursuant to the provisions of Section 135 of the Companies Act, 2013 read with Schedule VII and the Companies (Corporate Social Responsibility Policy) Rules, 2014, the CSR Committee hereby takes note of the CSR expenditure amounting to Rs. [●]/- ([Amount in words] Only) incurred towards the ongoing project titled “[Name of Project]”, implemented through [Name of Implementing Agency] (CSR Registration No. [●]) (“the Agency”) for the FY [●].\nRESOLVED FURTHER THAT the Committee hereby notes that the aforesaid amount has been disbursed from the Unspent CSR Account on [date] and that the said project shall continue to be monitored as an ongoing project in accordance with the applicable provisions of the Companies Act, 2013 and the CSR Rules.”",
+   "tables": []
+  },
+  {
+   "title": "To approve and recommend the CSR budget of the Company for the FY [●]",
+   "cat": "CSR Committee",
+   "type": "Resolution",
+   "noticePreamble": "The Chairman to inform the Committee that pursuant to the provisions of Section 135 of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, every company to which CSR provisions are applicable is required to spend, in every financial year, at least two per cent (2%) of the average net profits of the Company made during the three immediately preceding financial years, towards Corporate Social Responsibility (“CSR”) activities.\nThe Members further note that the CSR provisions are applicable to the Company for the Financial Year [●].\nThe Chairman to place before the Committee the computation of average net profits of the Company for the three immediately preceding financial years and the corresponding CSR obligation for FY [●], as set out in the table below.\nThe Members to take note that the Company has earned an average net profit of Rs. [●]/- ([Amount in words] Only) during the three immediately preceding financial years and accordingly, the prescribed CSR amount to be spent for FY [●] works out to Rs. [●]/- ([Amount in words] Only).\nThe Committee to consider and approve the following resolution with or without modification(s):",
+   "minutesPreamble": "The Chairman informed the Committee that pursuant to the provisions of Section 135 of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, every company to which CSR provisions are applicable is required to spend, in every financial year, at least two per cent (2%) of the average net profits of the Company made during the three immediately preceding financial years, towards Corporate Social Responsibility (“CSR”) activities.\nThe Members were further informed that the CSR provisions are applicable to the Company for the Financial Year [●].\nThe Chairman placed before the Committee the computation of average net profits of the Company for the three immediately preceding financial years and the corresponding CSR obligation for FY [●], as set out in the table below.\nThe Members noted that the Company has earned an average net profit of Rs. [●]/- ([Amount in words] Only) during the three immediately preceding financial years and accordingly, the prescribed CSR amount to be spent for FY [●] works out to Rs. [●]/- ([Amount in words] Only).\nAfter due discussion and deliberation, the Committee unanimously approved the CSR Budget for FY [●] and recommended the same to the Board of Directors for its approval. The following resolution was passed unanimously:",
+   "body": "“RESOLVED THAT pursuant to the provisions of Section 135 of the Companies Act, 2013 read with Schedule VII thereto and the Companies (Corporate Social Responsibility Policy) Rules, 2014 (including any statutory modification(s), amendment(s) or re-enactment(s) thereof for the time being in force), the Corporate Social Responsibility Budget of the Company for the Financial Year [●], amounting to Rs. [●]/- ([Amount in words] Only), as placed before the Committee, be and is hereby approved.\nRESOLVED FURTHER THAT the aforesaid CSR Budget be and is hereby recommended to the Board of Directors of the Company for its consideration and approval.”",
+   "tables": [
+    "<table><tr><td><p>Particulars</p></td><td><p>Amount (in Rs.)</p></td></tr><tr><td><p>FY [●] (A)</p></td><td><p>[●]</p></td></tr><tr><td><p>FY [●] (B)</p></td><td><p>[●]</p></td></tr><tr><td><p>FY [●] (C)</p></td><td><p>[●]</p></td></tr><tr><td><p>Total (D=A+B+C)</p></td><td><p>[●]</p></td></tr><tr><td><p>Average Net profit for the last 3 years</p></td><td><p>[●]</p></td></tr><tr><td><p>CSR Budget for FY [●] (2% of the Average Net Profit) - (D×2%)</p></td><td><p>[●]</p></td></tr></table>"
+   ]
+  },
+  {
+   "title": "To approve and recommend the adoption of CSR Annual Action Plan",
+   "cat": "CSR Committee",
+   "type": "Resolution",
+   "noticePreamble": "The Chairperson to inform the Committee that pursuant to the provisions of Section 135 of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the Company is required to formulate a CSR Annual Action Plan for each financial year.\nThe draft CSR Annual Action Plan for the Financial Year [●] to be placed before the Committee for its consideration.\nThe Committee to consider the same and pass the following resolution with or without modification(s):",
+   "minutesPreamble": "The Chairman informed the Committee that pursuant to the provisions of Section 135 of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the Company is required to formulate a CSR Annual Action Plan for each financial year.\nThe draft CSR Annual Action Plan for the Financial Year [●], duly initialed by the Chairman for the purpose of identification, was placed before the Committee for its consideration.\nThe Committee reviewed the proposed plan and, after due deliberations, found the plan to be aligned with the CSR Policy and statutory requirements and recommended the same to the Board for its approval:",
+   "body": "“RESOLVED THAT pursuant to the provisions of Section 135 of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the CSR Committee do hereby recommend to the Board of Directors the CSR Annual Action Plan for the Financial Year [●], as placed before the Committee as follows for its approval:\n(a) List of CSR projects/programmes to be undertaken in areas specified under Schedule VII of the Act\n(b) Manner of execution of such projects/programmes\n(c) Modalities of utilisation of funds and implementation schedules\n(d) Monitoring and reporting mechanisms\n(e) Need and impact assessment, wherever applicable\nRESOLVED FURTHER THAT the CSR Committee shall, subject to approval of the Board, monitor the implementation of the CSR Annual Action Plan and may recommend modifications, if required, from time to time, within the overall framework of the CSR Policy.”",
+   "tables": []
+  },
+  {
+   "title": "To formulate and recommend the Corporate Social Responsibility (CSR) Policy to the Board",
+   "cat": "CSR Committee",
+   "type": "Resolution",
+   "noticePreamble": "The Chairman to inform the Committee that pursuant to Section 135(3)(a) of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the Committee is required to formulate and recommend to the Board a CSR Policy indicating the activities to be undertaken by the Company in the areas or subjects specified in Schedule VII to the Act.\nThe draft CSR Policy of the Company to be placed before the Committee for its consideration.\nThe Committee to consider the same and pass the following resolution with or without modification(s):",
+   "minutesPreamble": "The Chairman informed the Committee that pursuant to Section 135(3)(a) of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the Committee is required to formulate and recommend to the Board a CSR Policy indicating the activities to be undertaken by the Company in the areas or subjects specified in Schedule VII to the Act.\nThe draft CSR Policy, duly initialed by the Chairman for the purpose of identification, was placed before the Committee for its consideration.\nAfter due discussion, the Committee passed the following resolution unanimously:",
+   "body": "“RESOLVED THAT pursuant to the provisions of Section 135(3)(a) of the Companies Act, 2013 read with the Companies (Corporate Social Responsibility Policy) Rules, 2014, the draft Corporate Social Responsibility Policy of the Company, as placed before the meeting and initialled by the Chairman for the purpose of identification, be and is hereby approved and recommended to the Board of Directors of the Company for its adoption.\nRESOLVED FURTHER THAT the Chairman of the Committee and/or the Company Secretary, if appointed, be and is hereby severally authorised to place the recommendation of the Committee before the Board of Directors and to do all such acts, deeds and things as may be necessary to give effect to this resolution.”",
+   "tables": []
+  },
+  {
+   "title": "To note the unspent CSR amount for the financial year [●] and recommend its treatment to the Board",
+   "cat": "CSR Committee",
+   "type": "Resolution",
+   "noticePreamble": "The Chairman to inform the Committee that out of the CSR obligation of Rs. [●]/- for the financial year [●], an amount of Rs. [●]/- remains unspent.\nPursuant to Sections 135(5) and 135(6) of the Companies Act, 2013: (a) any unspent amount relating to an ongoing project is required to be transferred to a special account called the ‘Unspent Corporate Social Responsibility Account’ within thirty days from the end of the financial year, to be spent within three financial years; and (b) any other unspent amount is required to be transferred to a Fund specified in Schedule VII within six months of the expiry of the financial year.\nThe Committee to consider the same and pass the following resolution with or without modification(s):",
+   "minutesPreamble": "The Chairman informed the Committee that out of the CSR obligation of Rs. [●]/- for the financial year [●], an amount of Rs. [●]/- remained unspent, and apprised the Committee of the requirements of Sections 135(5) and 135(6) of the Companies Act, 2013 regarding the treatment of unspent CSR amounts.\nAfter due discussion, the Committee passed the following resolution unanimously:",
+   "body": "“RESOLVED THAT the unspent CSR amount of Rs. [●]/- for the financial year [●] be and is hereby noted, and the Committee hereby recommends to the Board of Directors that: (a) the amount of Rs. [●]/- relating to the ongoing project(s) [●] be transferred to the Unspent Corporate Social Responsibility Account within thirty days from the end of the financial year, in terms of Section 135(6) of the Companies Act, 2013; and/or (b) the amount of Rs. [●]/- not relating to any ongoing project be transferred to [name of the Fund specified in Schedule VII] within six months of the expiry of the financial year, in terms of the second proviso to Section 135(5) of the Act.\nRESOLVED FURTHER THAT the Chairman of the Committee and/or the Company Secretary, if appointed, be and is hereby severally authorised to place the recommendation of the Committee before the Board of Directors and to do all such acts, deeds and things as may be necessary to give effect to this resolution.”",
+   "tables": []
+  }
+ ]
+}

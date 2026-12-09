@@ -1,0 +1,18 @@
+[
+  {
+    "document_url": "/XBRLFILES/rpt.html",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Related Party Transactions",
+    "metadata": {
+      "half_year": "2019-12-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "filing_date_time": "2020-01-15T10:00:00",
+      "qtr": "Dec 2019",
+      "xbrlurl": "/XBRLFILES/rpt.html"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

@@ -61,6 +61,8 @@ class Factory:
             parent = col["fk"]
             if parent == "app_user":
                 return self.admin_id
+            if parent == table:                      # self-reference (model_resolution.copied_from_id)
+                return self.pick(table, company)
             if parent == "company":
                 return company if name == "company_id" else (2 if company != 2 else 3)
             return self.ensure(parent, company)
@@ -121,6 +123,7 @@ class Factory:
 
     def _fix_company(self, p, n, c):
         p["cin"] = f"U{n:020d}"
+        p["isin"] = f"INE{n % 10**6:06d}A0{n % 10}"          # migration 014: ISIN format, unique like the CIN
         p["status"] = "active"
         return p
 
@@ -130,6 +133,27 @@ class Factory:
         trs = dict(p, share_transfer_id=self.ensure("share_transfer", c), type_id=self.lookup("FOREIGN_INVESTMENT_TYPE", 1))
         trs.pop("allotment_id", None)
         return [gpr, trs]
+
+    # ---- Board Meeting drafting (migrations 016-017)
+    def _fix_model_resolution(self, p, n, c):
+        p["resolution_tables"] = [f"<table><tr><td>cell {n}</td></tr></table>"]
+        p["is_builtin"] = False
+        return p
+
+    def _fix_meeting_agenda_item(self, p, n, c):
+        p["resolution_tables"] = [f"<table><tr><td>cell {n}</td></tr></table>"]
+        p["routine_kind"] = "quorum"
+        return p
+
+    def _fix_notice_dispatch(self, p, n, c):
+        p["attachments"] = [{"doc_kind": "notice", "version": 1, "format": "pdf", "filename": f"notice_{n}.pdf"}]
+        p["status"] = "sent"
+        return p
+
+    def _fix_doc_template(self, p, n, c):
+        p["version"] = 100 + n
+        p["is_active"] = False
+        return p
 
     def _fix_directorship(self, p, n, c):
         # seeded stints are open-ended, so a new date range for an existing person would overlap; use a new person
@@ -243,7 +267,8 @@ class Factory:
 
 
 # tables the generic create endpoint deliberately refuses (a workflow creates them) or that are read-only
-WORKFLOW_CREATED = {"company", "activity_instance", "task_instance"}
+WORKFLOW_CREATED = {"company", "activity_instance", "task_instance",
+                    "doc_settings"}          # one firm row, created by migration 017
 READ_ONLY = {"entity_field_registry"}
 # columns of creatable tables that only a workflow action may set (proved in the workflow tests instead)
 WORKFLOW_COLUMNS = {"confirmation": {"requested_by", "confirmed_by", "confirmed_at", "status"}}

@@ -1,0 +1,14 @@
+{
+  "api_method": "insiderTrading",
+  "exchange": "BSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "Fld_LetterDate": "2020-01-15T10:00:00",
+      "xbrlurl": "/XBRLFILES/it.html"
+    }
+  ],
+  "source_id": "bse_insider_trading"
+}

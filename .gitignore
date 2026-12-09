@@ -12,3 +12,6 @@ tmp/
 
 # AI search index (rebuilt from the documents)
 data/ai_index/
+
+# Developer onboarding guide (shared directly, not committed)
+BMP_Project_Onboarding_Guide.pdf

@@ -1,0 +1,21 @@
+[
+  {
+    "document_url": "/XBRLFILES/shp.html",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Shareholding Pattern",
+    "metadata": {
+      "quarter": "2019-12-31T23:59:59+05:30",
+      "significant_beneficial_owner": "TRUE"
+    },
+    "raw_payload": {
+      "filing_date_time": "2020-01-15T10:00:00",
+      "qtr": "December 2019",
+      "xbrlurl": "/XBRLFILES/shp.html"
+    },
+    "xbrl_probe_url": "https://example.test/XBRLFILES/shp.html",
+    "xbrl_probes": {
+      "significant_beneficial_owner": "in-bse-shp:WhetherTheListedEntityHasAnySignificantBeneficialOwner"
+    }
+  }
+]

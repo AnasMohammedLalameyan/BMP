@@ -141,7 +141,7 @@ def overview(company_id: int, request: Request, fy: str | None = None, ctx: User
                               "detail": f"Valid until {d['dsc_valid_until']}", "view": "directors"})
         if tasks["overdue"]:
             attention.append({"level": "part", "title": f"{tasks['overdue']} task(s) past their due date",
-                              "detail": "Activities & Tasks", "view": "activities"})
+                              "detail": "Activities Dashboard", "view": "/activities-dashboard"})
         for m in upcoming:
             attention.append({"level": "prog", "title": f"Planned meeting {m['meeting_number'] or ''}".strip(),
                               "detail": f"On {m['meeting_date']}", "view": "meetings"})

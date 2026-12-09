@@ -1,0 +1,22 @@
+[
+  {
+    "document_url": "/XBRLFILES/fin.html",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Financial Statements",
+    "metadata": {
+      "cash_flow_statement": "TRUE",
+      "consolidated": "TRUE",
+      "quarter": "2019-12-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "Quarter_Name": "Consolidated-Dec-Qtr-2019",
+      "filing_date_time": "2020-01-15T10:00:00",
+      "xbrlurl": "/XBRLFILES/fin.html"
+    },
+    "xbrl_probe_url": "https://example.test/XBRLFILES/fin.html",
+    "xbrl_probes": {
+      "cash_flow_statement": "in-capmkt:TypeOfCashFlowStatement"
+    }
+  }
+]

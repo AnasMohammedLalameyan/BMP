@@ -1,0 +1,15 @@
+{
+  "api_method": "corporateAnnouncements",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "attchmntFile": "https://nse/ann.pdf",
+      "desc": "Copy of Newspaper Publication",
+      "dt": "15012020100000"
+    }
+  ],
+  "source_id": "nse_newspaper_publication"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "document_url": null,
+    "filing_dissemination_datetime": "2020-01-15T00:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T00:00:00+05:30",
+    "headline": "Dividends",
+    "metadata": {
+      "dividend_date": "2020-01-15T00:00:00+05:30",
+      "year": "2020-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "Ex_date": "15 Jan 2020"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

@@ -64,6 +64,8 @@ class Settings:
     login_max_failures: int
     login_window_seconds: int
     enforce_task_confirmation: bool
+    libreoffice_cmd: str | None = None       # Board Meeting drafting: Word -> PDF (LibreOffice headless)
+    pdf_timeout_s: int = 180
 
     @property
     def is_production(self) -> bool:
@@ -114,4 +116,6 @@ class Settings:
             login_max_failures=_int("LOGIN_MAX_FAILURES", 5),
             login_window_seconds=_int("LOGIN_WINDOW_SECONDS", 600),
             enforce_task_confirmation=_bool("ENFORCE_TASK_CONFIRMATION", True),
+            libreoffice_cmd=(os.environ.get("LIBREOFFICE_CMD") or "").strip() or None,
+            pdf_timeout_s=_int("PDF_TIMEOUT_S", 180),
         )

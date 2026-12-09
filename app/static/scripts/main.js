@@ -5,7 +5,7 @@
 
 import * as api from "./api.js";
 import { company, entityMeta, state } from "./state.js";
-import { $, $$, debounce, esc, toast } from "./util.js";
+import { $, $$, debounce, esc, openPage, toast } from "./util.js";
 import { buildSidebar, setActiveLink, updateChips } from "./sidebar.js";
 import { renderCompanies } from "./companies.js";
 import { renderOverview, updateOverallBadge } from "./overview.js";
@@ -14,9 +14,9 @@ import * as masterdata from "./masterdata.js";
 import * as directors from "./directors.js";
 import * as shareholders from "./shareholders.js";
 import * as foreign from "./foreign.js";
+import * as exchange from "./exchange.js";
 import * as meetings from "./meetings.js";
 import * as rules from "./rules.js";
-import * as activities from "./activities.js";
 import * as documents from "./documents.js";
 import * as trail from "./trail.js";
 import * as alldirectors from "./alldirectors.js";
@@ -143,7 +143,7 @@ function renderEntityBox() {
 
 /* ---------- routing ---------- */
 
-const COMPANY_VIEWS = new Set(["overview", "masterdata", "directors", "shareholders", "foreign", "meetings", "rules", "activities", "documents", "trail"]);
+const COMPANY_VIEWS = new Set(["overview", "masterdata", "directors", "shareholders", "foreign", "exchange", "meetings", "rules", "documents", "trail"]);
 const GLOBAL_HASH = { companies: "#/companies", "all-directors": "#/directors", notifications: "#/notifications" };
 const HASH_GLOBAL = { companies: "companies", directors: "all-directors", notifications: "notifications" };
 
@@ -257,9 +257,9 @@ function render() {
   else if (v === "directors") directors.render();
   else if (v === "shareholders") shareholders.render();
   else if (v === "foreign") foreign.render();
+  else if (v === "exchange") exchange.render();
   else if (v === "meetings") meetings.render();
   else if (v === "rules") rules.render(refreshAll);
-  else if (v === "activities") activities.render(refreshAll);
   else if (v === "documents") documents.render();
   else if (v === "trail") trail.render();
   else if (v.startsWith("entity:")) {
@@ -309,6 +309,13 @@ function wire() {
     if (!a || a.closest("#loginView")) return;
     e.preventDefault();
     navigate(a.dataset.view);
+  });
+  // data-href items (overview attention list) open another page, e.g. the Activities Dashboard, on the current company
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-href]");
+    if (!a || a.closest("#loginView")) return;
+    e.preventDefault();
+    openPage(a.dataset.href, state.companyId);
   });
   $("#btnExitCompany").addEventListener("click", () => navigate("companies"));
   window.addEventListener("hashchange", () => applyRoute());

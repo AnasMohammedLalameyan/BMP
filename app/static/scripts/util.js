@@ -173,6 +173,12 @@ export function pillClass(value) {
   return "pill-na";
 }
 
+/** Leave this dashboard for another page (e.g. "/activities-dashboard"), opening it on the given company. */
+export function openPage(href, companyId) {
+  try { if (companyId != null) sessionStorage.setItem("bmp_min_company", String(companyId)); } catch (e) { /* storage blocked: page picks its default */ }
+  location.href = href;
+}
+
 export function words(s) {
   return String(s == null ? "" : s).replace(/_/g, " ");
 }

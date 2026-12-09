@@ -1,0 +1,43 @@
+{
+  "api_method": "relatedPartyTransactions",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "TimeDifference": "0",
+      "TimeStamp": "15-Jan-2020 10:00:00",
+      "periodEndDate": "31-Mar-2020",
+      "recordType": "RPT",
+      "rptBseCode": "500114",
+      "rptCirculars": "",
+      "rptCompName": "Titan Company Limited",
+      "rptCompanyName": "Titan Company Limited",
+      "rptEndYr": "2020",
+      "rptFixedDeposit": "No",
+      "rptHalfyear": "H2",
+      "rptHasParty": "Yes",
+      "rptLatestDate": "15-Jan-2020",
+      "rptMseSymbol": "",
+      "rptReasonNonCmp": "",
+      "rptReg15": "Yes",
+      "rptReg23": "Yes",
+      "rptReportingPeriod": "31-Mar-2020",
+      "rptReportingPeriodSt": "01-Oct-2019",
+      "rptRevDate": "",
+      "rptRevRemark": "",
+      "rptStartYr": "2019",
+      "rptSubmissionType": "Original",
+      "rptSymbol": "TITAN",
+      "rptUpdatedPolicy": "Yes",
+      "rptWebsiteLink": "https://titan.example/rpt",
+      "rptroundinglvl": "Lakhs",
+      "seqNum": "1",
+      "submissionDate": "15-Jan-2020 10:00:00",
+      "xbrlFileSize": "12.30 KB",
+      "xbrlLink": "https://nse/rpt.xml"
+    }
+  ],
+  "source_id": "nse_related_party_transactions"
+}

@@ -251,6 +251,7 @@ Primary key: `id`  |  Unique: `cin`
 | `is_archived` | boolean | NO |  |
 | `archived_at` | timestamp with time zone | yes |  |
 | `archived_by` | bigint | yes |  |
+| `isin` | text | yes | ISIN of the company's equity (INE...); links it to its BSE/NSE listings (migration 014, unique among active companies). |
 
 ### `core.company_business_activity`
 
@@ -759,17 +760,17 @@ Primary key: `id`
 | Column | Type | Null? | Notes |
 |---|---|---|---|
 | `id` | bigint | NO |  |
-| `company_id` | bigint | NO |  |
-| `meeting_type_id` | bigint | NO |  |
-| `committee_id` | bigint | yes |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `meeting_type_id` | bigint | NO | FK -> `core.lookup_value` |
+| `committee_id` | bigint | yes | FK -> `core.committee` |
 | `financial_year` | text | NO |  |
 | `meeting_number` | text | yes | E.g. BM-1, AGM 1. Xlsx row 2. |
 | `meeting_date` | date | NO |  |
 | `start_time` | time without time zone | yes |  |
 | `end_time` | time without time zone | yes |  |
 | `venue` | text | yes |  |
-| `venue_mode_id` | bigint | yes |  |
-| `chairperson_directorship_id` | bigint | yes |  |
+| `venue_mode_id` | bigint | yes | FK -> `core.lookup_value` |
+| `chairperson_directorship_id` | bigint | yes | FK -> `core.directorship` |
 | `status` | text | NO |  |
 | `remarks` | text | yes |  |
 | `members_entitled` | integer | yes |  |
@@ -780,6 +781,21 @@ Primary key: `id`
 | `is_archived` | boolean | NO |  |
 | `archived_at` | timestamp with time zone | yes |  |
 | `archived_by` | bigint | yes |  |
+| `notice_date` | date | yes | Date the notice of the meeting was issued (not the AGM statutory due_date). |
+| `chairperson_name` | text | yes | Chairman as written in the minutes; chairperson_directorship_id is set only when the name matches a director. |
+| `invitees_present` | text | yes | Names of invitees present (comma separated). |
+| `leave_of_absence` | text | yes | Leave of absence as recorded in the minutes. |
+| `attendance_present` | integer | yes | Present count as typed; the tick count in meeting_attendance is preferred for checks. |
+| `attendance_total` | integer | yes | Board size / total members on the day, as typed. |
+| `attendance_sheet` | text | yes |  |
+| `minutes_status` | text | yes | Lifecycle of the minutes document. meeting.status (planned/held/cancelled) is a different concept. |
+| `draft_circulated_on` | date | yes | SS-1: draft minutes circulated within 15 days. |
+| `signed_circulated_on` | date | yes |  |
+| `entry_date` | date | yes |  |
+| `signing_date` | date | yes | SS-1: minutes signed within 30 days of the meeting. |
+| `signing_place` | text | yes |  |
+| `signed_documents` | text | yes |  |
+| `shorter_notice` | boolean | NO | Convened at shorter notice (Sec 173(3) proviso): the Notice reads SHORTER NOTICE and a consent is drafted for each director. |
 
 ### `core.meeting_agenda_item`
 
@@ -790,7 +806,7 @@ Primary key: `id`
 | Column | Type | Null? | Notes |
 |---|---|---|---|
 | `id` | bigint | NO |  |
-| `meeting_id` | bigint | NO |  |
+| `meeting_id` | bigint | NO | FK -> `core.meeting` |
 | `item_no` | integer | NO |  |
 | `text` | text | NO |  |
 | `created_at` | timestamp with time zone | NO |  |
@@ -798,6 +814,18 @@ Primary key: `id`
 | `is_archived` | boolean | NO |  |
 | `archived_at` | timestamp with time zone | yes |  |
 | `archived_by` | bigint | yes |  |
+| `reg30` | text | NO | SEBI LODR Reg 30 material-event flag (NA/Yes/No). |
+| `forms` | text | yes | ROC forms to be filed for this item, comma separated (e.g. MGT-14, DIR-12). |
+| `docs` | text | yes | Supporting documents to be checked, comma separated (not ROC filings). |
+| `bmp_comments` | text | yes | Reviewer comment on this item. |
+| `item_type` | text | NO | Routine (standard item, preamble only), Special (business with a resolution) or Pre-AGM (annual-accounts business). |
+| `routine_kind` | text | yes | Which standard item this is (chair, quorum, leave, minutes, cmtminutes, acknotice, circular, disclosure, anyother); worked out from the title, NULL for business items. |
+| `section_ref` | text | yes | Statutory reference shown with the item, e.g. Sec. 174, SS-1 4.1. |
+| `resolution_id` | bigint | yes | The library resolution the text was inserted from (the text itself is copied, see D-D3). FK -> `core.model_resolution` |
+| `notice_preamble` | text | yes | Preamble placed in the Notes to Agenda. |
+| `minutes_preamble` | text | yes | Preamble recorded in the Minutes. |
+| `resolution_text` | text | yes | The resolution (RESOLVED THAT ...) as it will appear in the Notice, Minutes and CTC. |
+| `resolution_tables` | jsonb | NO | Tables that belong to the resolution (JSON array of table HTML). |
 
 ### `core.meeting_attendance`
 
@@ -1485,6 +1513,396 @@ Primary key: `id`
 | `is_archived` | boolean | NO |  |
 | `archived_at` | timestamp with time zone | yes |  |
 | `archived_by` | bigint | yes |  |
+
+
+## Board Meeting drafting (migrations 016-018)
+
+Tables, columns and the view added for the Activities Dashboard's drafting features. `model_resolution`, `doc_template` and `doc_settings` are firm-wide (no company_id, no row-level security; the API lets staff read and administrators change them); the other three are company tables with the standard row-level-security policy. All six block DELETE / TRUNCATE and write every insert and update to `audit.log`.
+
+### `core.model_resolution`
+
+Firm-wide library of model resolutions (Resolution Master): the 98 docket items, the firm's built-ins, items added or imported by staff, and circular resolutions synced from clients.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `title` | text | NO |  |
+| `category` | text | NO |  |
+| `kind` | text | NO | Resolution (carries RESOLVED THAT text), Noting (preamble only) or Special. |
+| `notice_preamble` | text | yes | Text placed in the Notes to Agenda (notice) before the resolution. |
+| `minutes_preamble` | text | yes | Text recorded in the Minutes before the resolution. |
+| `body` | text | yes | The resolution itself (RESOLVED THAT ...). |
+| `resolution_tables` | jsonb | NO | Tables that belong to the resolution, as a JSON array of table HTML (kept in the original format). |
+| `source` | text | NO | docket (resolutions-master.js), builtin (app.js), firm (added by staff), import (read from a document), circular (synced from a circular resolution). |
+| `is_builtin` | boolean | NO |  |
+| `copied_from_id` | bigint | yes | Editing a built-in saves an editable copy that points back to it. FK -> `core.model_resolution` |
+| `circular_resolution_id` | bigint | yes | FK -> `core.circular_resolution` |
+| `title_key` | text | yes | Normalised title (lower case, punctuation removed): the duplicate check on import. |
+| `search` | tsvector | yes | Full-text search vector (title weighted highest). |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.doc_template`
+
+Firm Word templates uploaded to replace the built-in default for a document kind (board or committee). The active one is used on the next Generate.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `doc_kind` | text | NO |  |
+| `applies_to` | text | NO |  |
+| `version` | integer | NO |  |
+| `is_active` | boolean | NO |  |
+| `filename` | text | NO |  |
+| `storage_path` | text | NO | Path under STORAGE_DIR/_firm/templates (see D-D4). |
+| `sha256` | text | NO |  |
+| `note` | text | yes |  |
+| `uploaded_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.doc_settings`
+
+Firm-wide typography of generated documents and overrides of the standard wording (keys as DEFAULT_WORDING in the client app).
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `singleton` | boolean | NO |  |
+| `font` | text | NO |  |
+| `font_size` | numeric | NO |  |
+| `line_spacing` | numeric | NO |  |
+| `margin_mm` | numeric | NO |  |
+| `signing_place` | text | NO |  |
+| `wording` | jsonb | NO | Only the clauses that differ from the built-in wording, e.g. {"minutes.voteOfThanks": "..."}. |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.company_letterhead`
+
+A client's letterhead: header / footer images, or a Word file whose header and footer are copied (D-D7). Applied to the Notice, Agenda and Attendance Sheet only.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `header_document_id` | bigint | yes | FK -> `core.document` |
+| `footer_document_id` | bigint | yes | FK -> `core.document` |
+| `docx_document_id` | bigint | yes | FK -> `core.document` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.company_venue`
+
+Meeting venues used before for a client (the venue picker). The registered office is offered separately.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `venue` | text | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.meeting_document`
+
+Every version of every document drafted for a meeting (one row per version, D-D5): the stored file, status (maker-checker) and the physical copy.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `meeting_id` | bigint | NO | FK -> `core.meeting` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `doc_kind` | text | NO |  |
+| `directorship_id` | bigint | yes | The director / member a shorter-notice consent (or a per-member acknowledgement) is for. FK -> `core.directorship` |
+| `agenda_item_id` | bigint | yes | The resolution a Certified True Copy certifies (one CTC per resolution). FK -> `core.meeting_agenda_item` |
+| `version` | integer | NO |  |
+| `origin` | text | NO | generated (from the meeting), uploaded (edited in Word and uploaded back), template (made from a sample with Use as template). |
+| `document_id` | bigint | NO | FK -> `core.document` |
+| `status` | text | NO | Draft -> Under review (sent to a checker) -> Approved -> Signed; a returned document goes back to Draft. |
+| `physical_copy_held` | boolean | NO |  |
+| `physical_location` | text | yes |  |
+| `template_id` | bigint | yes | FK -> `core.doc_template` |
+| `review_findings` | jsonb | yes | The last Document Reviewer findings for this version. |
+| `review_note` | text | yes |  |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.notice_dispatch` (migration 019)
+
+Proof of dispatch of a meeting notice (SS-1 1.3): one row per recipient per send, with the Notice & Agenda version and the forms attached.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `meeting_id` | bigint | NO | FK -> `core.meeting` |
+| `meeting_document_id` | bigint | NO | The Notice & Agenda version that was sent (it must have been Approved or Signed). FK -> `core.meeting_document` |
+| `batch` | text | NO | All rows of one send share a batch id. |
+| `directorship_id` | bigint | yes | The director / member, when the recipient is one (their own shorter-notice consent is attached). FK -> `core.directorship` |
+| `recipient_name` | text | NO |  |
+| `recipient_email` | text | yes |  |
+| `recipient_role` | text | yes |  |
+| `status` | text | NO | sent; no_email (no address on record, nothing sent); failed (the mail server refused or was unreachable). |
+| `attachments` | jsonb | NO | What was attached: [{"doc_kind", "version", "format", "filename"}]. |
+| `sandbox` | boolean | NO | True when the message went to the local test mail server only (test mode). |
+| `sent_by` | bigint | NO | FK -> `core.app_user` |
+| `sent_at` | timestamp with time zone | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.v_meeting_deadlines` (view)
+
+Notice, draft-minutes, signing and next-meeting due dates for every live meeting (client rule bmDates). security_invoker: scoped by row-level security.
+
+| Column | Type |
+|---|---|
+| `meeting_id` | bigint |
+| `company_id` | bigint |
+| `company_name` | text |
+| `meeting_number` | text |
+| `meeting_date` | date |
+| `notice_date` | date |
+| `status` | text |
+| `meeting_type_code` | text |
+| `committee_id` | bigint |
+| `committee_name` | text |
+| `shorter_notice` | boolean |
+| `notice_due` | date |
+| `draft_minutes_due` | date |
+| `signing_due` | date |
+| `next_meeting_due` | date |
+| `next_meeting_statutory_limit` | date |
+| `draft_circulated_on` | date |
+| `signing_date` | date |
+
+## Schema `exchange`
+
+BSE / NSE data collection (migration 015). Company-scoped tables carry `company_id` and the same row-level-security policy as `core`; `listed_company` and `document_extraction` are public data. Deletes and truncates are blocked on every table; `company_listing` and `event` are also recorded in `audit.log`.
+
+
+### `exchange.collection_run`
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `listing_id` | bigint | NO |  |
+| `source_id` | text | NO |  |
+| `started_at` | timestamp with time zone | NO |  |
+| `status` | text | NO |  |
+| `record_count` | integer | NO |  |
+| `error` | text | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+
+### `exchange.company_listing`
+
+A client company's listing on BSE or NSE; the collection pipeline runs per listing.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `exchange` | text | NO |  |
+| `identifier` | text | NO |  |
+| `symbol` | text | NO |  |
+| `name` | text | yes |  |
+| `segment` | text | yes |  |
+| `tracked_from` | date | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `exchange.document_extraction`
+
+Primary key: `id`  |  Unique: `source_id, document_url, prompt_fingerprint`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `source_id` | text | NO |  |
+| `document_url` | text | NO |  |
+| `prompt_fingerprint` | text | NO |  |
+| `status` | text | NO |  |
+| `extracted_metadata` | jsonb | NO |  |
+| `extracted_at` | timestamp with time zone | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
+### `exchange.event`
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `listing_id` | bigint | NO |  |
+| `exchange` | text | NO |  |
+| `event_type` | text | NO |  |
+| `event_at` | timestamp with time zone | NO |  |
+| `source_filing_id` | bigint | yes |  |
+| `event_metadata` | jsonb | yes |  |
+| `origin` | text | NO |  |
+| `created_by` | bigint | yes |  |
+| `note` | text | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `exchange.filing`
+
+A filing published by BSE/NSE for a client company (public data, collected daily).
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `listing_id` | bigint | NO |  |
+| `exchange` | text | NO |  |
+| `filing_type` | text | NO |  |
+| `disseminated_at` | timestamp with time zone | NO |  |
+| `submitted_at` | timestamp with time zone | yes |  |
+| `headline` | text | yes |  |
+| `document_url` | text | yes |  |
+| `file_metadata` | jsonb | yes |  |
+| `raw_payload` | jsonb | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
+### `exchange.listed_company`
+
+The exchanges' own lists of listed companies (public data, refreshed daily).
+
+Primary key: `id`  |  Unique: `exchange, identifier`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `exchange` | text | NO |  |
+| `identifier` | text | NO |  |
+| `isin` | text | NO |  |
+| `symbol` | text | NO |  |
+| `name` | text | NO |  |
+| `segment` | text | yes |  |
+| `is_active` | boolean | NO |  |
+| `refreshed_at` | timestamp with time zone | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
+### `exchange.obligation`
+
+Primary key: `id`  |  Unique: `event_id, obligation_type`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `event_id` | bigint | NO |  |
+| `obligation_type` | text | NO |  |
+| `regulation_id` | text | NO |  |
+| `due_at` | timestamp with time zone | NO |  |
+| `status` | text | NO |  |
+| `evidence_filing_ids` | ARRAY | NO |  |
+| `checked_at` | timestamp with time zone | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `exchange.refresh_job`
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | yes |  |
+| `requested_by` | bigint | yes |  |
+| `requested_at` | timestamp with time zone | NO |  |
+| `status` | text | NO |  |
+| `started_at` | timestamp with time zone | yes |  |
+| `finished_at` | timestamp with time zone | yes |  |
+| `progress` | jsonb | NO |  |
+| `error` | text | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
+### `exchange.source_cursor`
+
+Primary key: `id`  |  Unique: `listing_id, source_id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `listing_id` | bigint | NO |  |
+| `source_id` | text | NO |  |
+| `cursor_at` | timestamp with time zone | NO |  |
+| `next_attempt_at` | timestamp with time zone | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
+### `exchange.time_event_generation`
+
+Primary key: `id`  |  Unique: `listing_id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO |  |
+| `listing_id` | bigint | NO |  |
+| `last_generated_at` | timestamp with time zone | NO |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+
 
 ## Schema `audit`
 

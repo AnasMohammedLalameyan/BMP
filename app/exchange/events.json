@@ -1,0 +1,652 @@
+
+  [
+    {
+      "id": ["quarter_1", "quarter_2", "quarter_3", "quarter_4"],
+      "code": ["q1", "q2", "q3", "q4"],
+      "name": ["Quarter 1", "Quarter 2", "Quarter 3", "Quarter 4"],
+      "evidence": {
+        "BSE": {
+          "source_id": "",
+          "result_key": ["quarter", "significant_beneficial_owner", "investor_complaints", "limited_review_report", "audit_report"],
+          "key": "quarter"
+        },
+        "NSE": {
+          "source_id": "",
+          "result_key": ["quarter", "significant_beneficial_owner"],
+          "key": "quarter"
+        }
+      },
+      "obligations": [
+        {
+          "id": "shareholding_pattern",
+          "deadlines": [21, 21, 21, 21],
+          "name": "Statement of Shareholding Pattern",
+          "regulation": "31(1)(b)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_shareholding_pattern",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_shareholding_pattern",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "corporate_governance",
+          "deadlines": [21, 21, 21, 21],
+          "name": "Corporate Governance",
+          "regulation": "27(2)(a) & (b)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_corporate_governance",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_corporate_governance",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "investor_complaints",
+          "deadlines": [21, 21, 21, 21],
+          "name": "Investor Complaints",
+          "regulation": "13(3)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_corporate_governance",
+              "result_key": ["quarter", "investor_complaints"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_investor_complaints",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "financial_statements",
+          "deadlines": [45, 45, 45, 60],
+          "name": "Financial Statements",
+          "regulation": "33(3)(a)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_statements",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_financial_statements",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "significant_beneficial_owner",
+          "deadlines": [21, 21, 21, 21],
+          "name": "Significant Beneficial Ownership",
+          "regulation": "SEBI Circular\nSEBI/HO/CFD/CMD1/CIR/P/2018/0000000149 dated December 7, 2018",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_shareholding_pattern",
+              "result_key": ["quarter", "significant_beneficial_owner"],
+              "key": "significant_beneficial_owner"
+            },
+            "NSE": {
+              "source_id": "nse_shareholding_pattern",
+              "result_key": ["quarter", "significant_beneficial_owner"],
+              "key": "significant_beneficial_owner"
+            }
+          }
+        },
+        {
+          "id": "limited_review",
+          "deadlines": [45, 45, 45, null],
+          "name": "Limited Review",
+          "regulation": "33(2)(c)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_results",
+              "result_key": ["quarter", "limited_review_report"],
+              "key": "limited_review_report"
+            },
+            "NSE": {
+              "source_id": "nse_financial_statements",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "annual_audit_report",
+          "deadlines": [null, null, null, 60],
+          "name": "Annual Audit Report",
+          "regulation": "33(2)(c)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_results",
+              "result_key": ["quarter", "audit_report"],
+              "key": "audit_report"
+            },
+            "NSE": {
+              "source_id": "nse_financial_statements",
+              "result_key": ["quarter"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "quarterly_certificate_sta",
+          "deadlines": [15, 15, 15, 15],
+          "name": "Quarterly Certificate from STA",
+          "regulation": "74(5) of f SEBI (Depositories and Participants) Regulations 2018",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "",
+              "result_key": [],
+              "key": ""
+            },
+            "NSE": {
+              "source_id": "",
+              "result_key": [],
+              "key": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": ["half_year_1", "half_year_2"],
+      "code": ["h1", "h2"],
+      "name": ["Half Year 1", "Half Year 2"],
+      "evidence": {
+        "BSE": {
+          "source_id": "",
+          "result_key": ["half_year", "cash_flow_statement"],
+          "key": "half_year"
+        },
+        "NSE": {
+          "source_id": "",
+          "result_key": ["half_year", "cash_flow_statement"],
+          "key": "half_year"
+        }
+      },
+      "obligations": [
+        {
+          "id": "related_party_transactions",
+          "deadlines": [15, 15],
+          "name": "Related Party Transactions",
+          "regulation": "23(9)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_related_party_transactions",
+              "result_key": ["half_year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_related_party_transactions",
+              "result_key": ["half_year"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "cash_flow_statements",
+          "deadlines": [45, 60],
+          "name": "Cash Flow Statements",
+          "regulation": "33(3)(g)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_statements",
+              "result_key": ["half_year", "cash_flow_statement"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_financial_statements",
+              "result_key": ["half_year", "cash_flow_statement"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "code": "yr",
+      "name": "End of Year",
+      "evidence": {
+        "BSE": {
+          "source_id": "",
+          "result_key": ["year", "auditors_report"],
+          "key": "year"
+        },
+        "NSE": {
+          "source_id": "",
+          "result_key": ["year", "auditors_report"],
+          "key": "year"
+        }
+      },
+      "obligations": [
+        {
+          "id": "ascr",
+          "deadlines": 60,
+          "name": "ASCR",
+          "regulation": "SEBI Circular\nCIR/CFD/CMD1/27/2019 dated\nFebruary 08, 2019",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_ascr",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_ascr",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "annual_secretarial_compliance",
+          "deadlines": 60,
+          "name": "Annual Secretarial Compliance",
+          "regulation": "24A",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_secretarial_audit_report",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "",
+              "result_key": [],
+              "key": ""
+            }
+          }
+        },
+        {
+          "id": "annual_auditors_report",
+          "deadlines": 60,
+          "name": "Audited annual accounts along with Auditors Report",
+          "regulation": "33(3)(d)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_annual_report",
+              "result_key": ["auditors_report"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_annual_report",
+              "result_key": ["auditors_report"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "annual_report",
+          "deadlines": 60,
+          "name": "Annual Report",
+          "regulation": "34(1)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_annual_report",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_annual_report",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "review_of_credit",
+          "deadlines": 0,
+          "name": "Review of Credit Rating",
+          "regulation": "55, 84",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_credit_rating",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_credit_rating",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "dividends",
+          "deadlines": -1,
+          "name": "Dividends",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_dividends",
+              "result_key": ["year"],
+              "key": "dividend_date"
+            },
+            "NSE": {
+              "source_id": "",
+              "result_key": [],
+              "key": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "agm",
+      "code": "agm",
+      "name": "Annual General Meeting",
+      "evidence": {
+        "BSE": {
+          "source_id": "bse_agm",
+          "result_key": ["agm_datetime", "agm_date", "year", "is_notice"],
+          "true_keys": ["agm_pre_dispatch", "agm_post_dispatch", "is_voting_results", "has_30_days_notice"],
+          "key": "agm_datetime"
+        },
+        "NSE": {
+          "source_id": "nse_postal_ballot",
+          "result_key": ["agm", "year", "is_notice", "agm_egm_date", "agm_egm_datetime"],
+          "true_keys": ["agm_pre_dispatch", "agm_post_dispatch", "is_voting_results", "has_30_days_notice"],
+          "key": "agm_egm_datetime"
+        }
+      },
+      "obligations": [
+        {
+          "id": "before_agm",
+          "deadlines": -21,
+          "name": "Annual Report to be sent 21 days before AGM to shareholders",
+          "regulation": "36(2)",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_annual_report",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_annual_report",
+              "result_key": ["year"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "newspaper_publication_pre",
+          "deadlines": 0,
+          "name": "Newspaper Publication for AGM Notice",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_newspaper_publication",
+              "result_key": ["agm_date", "agm_pre_dispatch"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_newspaper_publication",
+              "result_key": ["agm_egm_date", "agm_egm_pre_dispatch"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "newspaper_publication_post",
+          "deadlines": 0,
+          "name": "Newspaper Publication after Dispatch",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_newspaper_publication",
+              "result_key": ["agm_date", "agm_post_dispatch"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_newspaper_publication",
+              "result_key": ["agm_egm_date", "agm_egm_post_dispatch"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "agm_notice",
+          "deadlines": -25,
+          "name": "Filing of AGM Notice with Stock Exchanges",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_agm",
+              "result_key": ["agm_date", "is_notice"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_postal_ballot",
+              "result_key": ["agm", "agm_egm_datetime", "is_notice"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "e_voting_cutoff",
+          "deadlines": 0,
+          "name": "At least 30 days of e-voting",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_agm",
+              "result_key": ["agm_date", "is_notice", "has_30_days_notice"],
+              "key": "has_30_days_notice"
+            },
+            "NSE": {
+              "source_id": "nse_postal_ballot",
+              "result_key": ["agm", "has_30_days_notice", "is_notice", "agm_egm_datetime"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "voting_results",
+          "deadlines": 2,
+          "name": "Filing of Voting Results with Stock Exchanges",
+          "regulation": "",
+          "time_period": "D",
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_agm",
+              "result_key": ["agm_date", "is_voting_results"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_postal_ballot",
+              "result_key": ["agm", "agm_egm_datetime", "is_voting_results"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "board_meeting_financial_results",
+      "code": "bmfr",
+      "name": "Board Meeting with Financial Results",
+      "evidence": {
+        "BSE": {
+          "source_id": "bse_board_meeting_outcome",
+          "result_key": ["meeting_datetime", "meeting_date", "has_financial_results"],
+          "key": "meeting_datetime"
+        },
+        "NSE": {
+          "source_id": "nse_board_meeting",
+          "result_key": ["meeting_date", "meeting_datetime", "has_financial_results"],
+          "true_keys": ["intimation"],
+          "key": "meeting_datetime"
+        }
+      },
+      "obligations": [
+        {
+          "id": "prior_intimation_board_meeting",
+          "name": "Prior Intimation",
+          "regulation": "29(2)(a)",
+          "time_period": "D",
+          "deadlines": -7,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_board_meeting_intimation",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_board_meeting",
+              "result_key": ["intimation", "meeting_date"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "submit_financial_results_board_meeting",
+          "name": "Financial Results Submitted",
+          "regulation": "Stock Exchange circular",
+          "time_period": "H",
+          "deadlines": 24,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_results",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "financial_results_posted_board_meeting",
+          "name": "Financial Results Published",
+          "regulation": "47(3)",
+          "time_period": "H",
+          "deadlines": 48,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_financial_results",
+              "result_key": ["meeting_date"],
+              "key": "filing_dissemination_datetime"
+            },
+            "NSE": {
+              "source_id": "",
+              "result_key": ["meeting_date"],
+              "key": "filing_dissemination_datetime"
+            }
+          }
+        },
+        {
+          "id": "outcome_disclosed_board_meeting",
+          "name": "Outcome disclosed within 30 minutes",
+          "regulation": "30(6)",
+          "time_period": "M",
+          "deadlines": 30,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_board_meeting_outcome",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_board_meeting",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "board_meeting_no_financial_results",
+      "code": "bmnfr",
+      "name": "Board Meeting without Financial Results",
+      "evidence": {
+        "BSE": {
+          "source_id": "bse_board_meeting_outcome",
+          "result_key": ["meeting_datetime", "meeting_date", "no_financial_results"],
+          "key": "meeting_datetime"
+        },
+        "NSE": {
+          "source_id": "nse_board_meeting",
+          "result_key": ["meeting_date", "meeting_datetime", "no_financial_results"],
+          "key": "meeting_datetime"
+        }
+      },
+      "obligations": [
+        {
+          "id": "prior_intimation_board_meeting",
+          "name": "Prior Intimation",
+          "regulation": "29(2)(a)",
+          "time_period": "D",
+          "deadlines": -4,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_board_meeting_intimation",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_board_meeting",
+              "result_key": ["meeting_date", "intimation"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        },
+        {
+          "id": "outcome_disclosed_board_meeting",
+          "name": "Outcome disclosed within 30 minutes",
+          "regulation": "30(6)",
+          "time_period": "M",
+          "deadlines": 30,
+          "evidence": {
+            "BSE": {
+              "source_id": "bse_board_meeting_outcome",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            },
+            "NSE": {
+              "source_id": "nse_board_meeting",
+              "result_key": ["meeting_date"],
+              "key": "filing_submission_datetime"
+            }
+          }
+        }
+      ]
+    }
+  ]

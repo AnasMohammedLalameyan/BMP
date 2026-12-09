@@ -1,0 +1,13 @@
+{
+  "api_method": "dividends",
+  "exchange": "BSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "Ex_date": "15 Jan 2020"
+    }
+  ],
+  "source_id": "bse_dividends"
+}

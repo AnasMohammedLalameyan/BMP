@@ -1,0 +1,15 @@
+[
+  {
+    "document_url": "/XBRLFILES/it.html",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Insider Trading",
+    "metadata": {},
+    "raw_payload": {
+      "Fld_LetterDate": "2020-01-15T10:00:00",
+      "xbrlurl": "/XBRLFILES/it.html"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

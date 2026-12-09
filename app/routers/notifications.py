@@ -82,12 +82,12 @@ def notifications(request: Request, ctx: UserCtx = Depends(current_user)):
             "entity:government_filing")
     for k in tasks:
         if k["overdue"]:
-            add(k["company_id"], "overdue_tasks", "no", f"Task overdue: {k['title']}", f"{k['activity']} - due {k['due_date']}", "activities")
+            add(k["company_id"], "overdue_tasks", "no", f"Task overdue: {k['title']}", f"{k['activity']} - due {k['due_date']}", "/activities-dashboard")
         else:
-            add(k["company_id"], "due_soon_tasks", "part", f"Task due soon: {k['title']}", f"{k['activity']} - due {k['due_date']}", "activities")
+            add(k["company_id"], "due_soon_tasks", "part", f"Task due soon: {k['title']}", f"{k['activity']} - due {k['due_date']}", "/activities-dashboard")
     for c in confirmations:
         who = f" (asked by {c['requested_by_name']})" if c["requested_by_name"] else ""
-        add(c["company_id"], "pending_confirmations", "prog", f"Confirmation waiting: {c['title']}", f"A named person must confirm{who}", "activities")
+        add(c["company_id"], "pending_confirmations", "prog", f"Confirmation waiting: {c['title']}", f"A named person must confirm{who}", "/activities-dashboard")
     for r in rules:
         add(r["company_id"], "rules_action_required", "no", f"Rule needs action: {r['name']}", f"{r['code']} - evaluated for {r['financial_year']}", "rules")
 

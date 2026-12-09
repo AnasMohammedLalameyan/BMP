@@ -1,0 +1,15 @@
+{
+  "api_method": "shareholdingPattern",
+  "exchange": "BSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "filing_date_time": "2020-01-15T10:00:00",
+      "qtr": "December 2019",
+      "xbrlurl": "/XBRLFILES/shp.html"
+    }
+  ],
+  "source_id": "bse_shareholding_pattern"
+}

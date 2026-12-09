@@ -1,0 +1,21 @@
+[
+  {
+    "document_url": "https://nse/shp.xml",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Shareholding Pattern",
+    "metadata": {
+      "quarter": "2020-03-31T23:59:59+05:30",
+      "significant_beneficial_owner": "TRUE"
+    },
+    "raw_payload": {
+      "broadcastDate": "15-Jan-2020 10:00:00",
+      "date": "31-Mar-2020",
+      "xbrl": "https://nse/shp.xml"
+    },
+    "xbrl_probe_url": "https://nse/shp.xml",
+    "xbrl_probes": {
+      "significant_beneficial_owner": "in-bse-shp:WhetherTheListedEntityHasAnySignificantBeneficialOwner"
+    }
+  }
+]

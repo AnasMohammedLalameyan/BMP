@@ -56,6 +56,45 @@ PAN, DIN, phone numbers and email addresses are masked before any text goes to t
 sent or stored. Calls are logged without any document text. Use dummy data only until the Zero Data Retention, outside-India and
 email-system questions are answered. Tests: `pytest tests/ai tests/api/test_ai_api.py` (a fake model, no network).
 
+## BSE / NSE filings (listed companies)
+
+**Stock Exchange (BSE / NSE) -> BSE / NSE Filings** in the Database Dashboard shows what BSE and NSE published for a
+listed client company and whether each SEBI (LODR) filing was made on time: per event (quarter, half-year and year
+ends, board meetings, AGMs) the due date, the date filed, days late and a verdict. Ported from the previous Secretarial
+Audit tool (`app/exchange/`: 27 feeds declared in `sources.json`, obligations in `events.json`).
+
+- Link a company once (Listing tab: pick it from the exchange's own list). Collection is done by a separate worker:
+  `python -m app.exchange.refresh --watch` (daily run + the screen's Refresh requests). See the last section of `deploy.md`.
+- **"Could not verify" is never a finding**: it means the exchange could not be read (blocked, changed format, error).
+  The Data sources tab names the feed and the error. Only a feed that answered can produce "Not filed".
+- A meeting no filing disclosed can be put on record by hand; its obligations are checked at once.
+- The data is read from the exchanges' public websites, not an official data service: the exchanges can change or block
+  it, and NSE often blocks cloud servers (`EXCHANGE_SOURCES=BSE` collects BSE only).
+- Tests: `pytest tests/exchange tests/api/test_exchange_api.py` (fixtures and a scripted exchange; no network).
+  **All 29 fixtures that came with the previous tool are synthetic** (`"provenance": "synthetic"`): the parsers have not
+  yet been checked against today's real BSE/NSE answers. Record real ones once, from a machine the exchanges answer,
+  with `python -m app.exchange.tools.record_fixtures` (it overwrites `tests/exchange/fixtures/<source>.json`), review the
+  diff and rerun the tests. After that, `pytest tests/exchange --live` compares the live feeds with them before a release.
+
+## Board Meeting drafting (Activities Dashboard)
+
+The firm's meeting documents are drafted from the meeting record in the firm's own wording (ported from the client's
+working dashboard in `Files_shared_by_bmp/`): Notice & Agenda, Notes to Agenda, Attendance Sheet, Minutes, a
+Shorter-Notice Consent per director, a Certified True Copy per resolution, and for committee meetings three
+acknowledgements, as Word and PDF, plus a one-file Board Meeting pack. Editing happens in Word: download, edit, upload
+back as a new version. Also: the 98-resolution library with search and import, standard and pre-AGM agenda items,
+conflict warnings, circular-resolution import, letterheads, typography and standard wording, Word templates, "use as
+template", the Document Reviewer with maker-checker, versions with a word-level diff, Import from MCA, a compliance
+calendar and search. Everything is in the Activities Dashboard only and works with `AI_ENABLED=false`.
+
+* Code: `app/drafting/` (generators, tokens, Word building, rendering, library, rules), routers `drafting.py`,
+  `resolutions.py`, `doc_admin.py`; screens `app/static/scripts/act-*.js`.
+* Database: migrations `016`-`018`; load the library with `python scripts/import_resolution_docket.py`.
+* PDF needs LibreOffice (`LIBREOFFICE_CMD`, see `.env.example` and `deploy.md`).
+* What each document contains: `docs/notes/client_document_spec.md`. The port is checked against the client's own
+  generators: `node tests/drafting/tools/client_golden.js` writes `tests/drafting/fixtures/client_golden.json`, and
+  `tests/drafting/test_golden.py` compares the two.
+
 ## OCR for scanned PDFs (optional)
 
 PDFs with no text layer (scans) are read by Tesseract, which runs on the server; page images never leave the machine.

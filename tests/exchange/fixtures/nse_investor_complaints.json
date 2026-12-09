@@ -1,0 +1,15 @@
+{
+  "api_method": "investorComplaints",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "broadcastDate": "15-Jan-2020 10:00:00",
+      "date": "31-Mar-2020",
+      "xbrl": "https://nse/ic.xml"
+    }
+  ],
+  "source_id": "nse_investor_complaints"
+}

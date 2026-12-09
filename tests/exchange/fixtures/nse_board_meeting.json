@@ -1,0 +1,15 @@
+{
+  "api_method": "boardMeetings",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "attachment": "https://nse/attach.pdf",
+      "bm_date": "15-Jan-2020",
+      "bm_purpose": "Board Meeting intimation for financial results"
+    }
+  ],
+  "source_id": "nse_board_meeting"
+}

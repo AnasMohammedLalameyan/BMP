@@ -5,7 +5,13 @@ import * as minApi from "./act-api.js";
 import { canWriteCompany, company, state } from "./state.js";
 import { $, esc, fmtDate, toast } from "./util.js";
 import { complianceStrip } from "./act-compliance.js";
-import { blankAgenda, blankDraft, bodyFrom, captureDraft, draftFrom, panelHTML, presentNames, rosterHTML } from "./act-form.js";
+import { agendaPayload, blankAgenda, blankDraft, bodyFrom, captureDraft, conflictHTML, draftFrom, panelHTML, presentNames,
+  rosterHTML } from "./act-form.js";
+import * as D from "./act-drafting-api.js";
+import * as docs from "./act-documents.js";
+import { openCircularImport } from "./act-circular-import.js";
+import { openLetterhead } from "./act-letterhead.js";
+import { openNoticeSend } from "./act-notice-send.js";
 import { openUploadModal } from "./act-upload.js";
 import * as ai from "./act-ai.js";
 
@@ -15,6 +21,7 @@ let draft = null;          // the meeting being edited, or null while the list i
 let roster = [];           // directors on the board on the draft's meeting date
 let rosterOk = false;
 let onChange = () => {};   // called after a save/archive so the sidebar counts refresh
+let venueCfg = { venues: [], registered_office: "" };
 
 const chips = (csv) => String(csv || "").split(",").map((s) => s.trim()).filter(Boolean);
 
@@ -49,15 +56,15 @@ function agendaTable(m) {
 
 function card(m) {
   const canEdit = canWriteCompany();
-  const meta = [m.mode, m.meeting_time, `${m.attendance_present}/${m.attendance_total} present`, m.minutes_status]
+  const meta = [m.meeting_number, m.mode, m.meeting_time, m.shorter_notice ? "shorter notice" : "", `${m.attendance_present}/${m.attendance_total} present`, m.minutes_status]
     .filter(Boolean).join(" · ");
   return `<div class="tbl-card meet-card mb-3" data-meeting="${m.meeting_id}">
     <div class="meet-head"><div><span class="meet-date">${esc(fmtDate(m.meeting_date))}</span>
       <span class="meet-meta">${esc(meta)}</span></div>
-      <div class="meet-actions no-print">${canEdit ? `${ai.noticeButton()}<button class="btn btn-sm btn-link" type="button" data-meet-action="edit">Edit</button>
+      <div class="meet-actions no-print">${docs.button(m)}${canEdit ? `${ai.noticeButton(reg.key)}<button class="btn btn-sm btn-link" type="button" data-meet-action="edit">Edit</button>
         <button class="btn btn-sm btn-link text-danger" type="button" data-meet-action="archive">Archive</button>` : ""}</div></div>
     ${particulars(m)}${agendaTable(m)}
-    ${m.comments ? `<div class="meet-note">${esc(m.comments)}</div>` : ""}</div>`;
+    ${m.comments ? `<div class="meet-note">${esc(m.comments)}</div>` : ""}${docs.slot(m)}</div>`;
 }
 
 function actions() {
@@ -65,7 +72,12 @@ function actions() {
   if (draft) { host.innerHTML = ""; return; }
   const canAdd = canWriteCompany();
   const blocked = canAdd && data && !data.committee_available;
-  host.innerHTML = `<button class="btn btn-sm btn-outline-brand" type="button" data-meet-action="export">Download Excel</button>
+  const drafts = !["agm", "egm"].includes(reg.key);              // registers whose meetings have drafted documents
+  host.innerHTML = `${drafts ? `<button class="btn btn-sm btn-outline-brand" type="button" data-meet-action="letterhead"
+      title="This company's letterhead for the Notice, Agenda and Attendance Sheet">Letterhead</button>` : ""}
+    ${canAdd && reg.key === "board" ? `<button class="btn btn-sm btn-outline-brand" type="button" data-meet-action="import-circular"
+      title="Read circular resolutions from a document into this company's records and the resolution library">Import circular resolutions</button>` : ""}
+    <button class="btn btn-sm btn-outline-brand" type="button" data-meet-action="export">Download Excel</button>
     ${canAdd ? `<button class="btn btn-sm btn-brand" type="button" data-meet-action="add" ${blocked ? "disabled" : ""}
       ${blocked ? `title="This company has no ${esc(reg.name)} constituted. Add it in Master Data first."` : ""}>+ Add meeting</button>` : ""}`;
 }
@@ -75,15 +87,16 @@ function drawList() {
   const ms = data.meetings;
   const note = canWriteCompany() && !data.committee_available
     ? `<div class="alert alert-warning py-2 small">This company has no ${esc(reg.name)} constituted, so meetings cannot be added. Add the committee in Master Data first.</div>` : "";
-  $("#view").innerHTML = `<div id="aiAskSlot"></div>${complianceStrip(data.compliance, data.standard)}${note}
+  $("#view").innerHTML = `<div id="aiAskSlot"></div>${complianceStrip(data.compliance, data.standard, data.next_meeting_due)}${note}
     ${ms.length ? ms.map(card).join("") : `<div class="tbl-card p-5 text-center text-muted">No ${esc(reg.name)} recorded for FY ${esc(state.fy)} yet.</div>`}`;
   ai.mountAsk(reg.key);
+  docs.reopen();
 }
 
 /* ---------------------------------------------------------------- panel ---- */
 
 function cfg() {
-  return { modes: data.modes, statuses: data.minutes_statuses };
+  return { modes: data.modes, statuses: data.minutes_statuses, register: reg.key, ...venueCfg };
 }
 
 function drawPanel() {
@@ -117,6 +130,7 @@ function syncCounts() {
 async function openPanel(m) {
   draft = m ? draftFrom(m) : blankDraft();
   if (!m) draft.mode = data.modes[0];
+  try { venueCfg = await D.venues(state.companyId); } catch (e) { venueCfg = { venues: [], registered_office: "" }; }
   await loadRoster();
   drawPanel();
 }
@@ -144,12 +158,77 @@ async function save() {
     return;
   }
   toast("Meeting saved.");
+  if (body.venue) D.addVenue(state.companyId, body.venue).catch(() => {});        // remembered for the venue picker
   draft = null;
   await render();
   onChange();
 }
 
+/* ---------------------------------------------------------------- agenda drafting helpers ---- */
+
+function draftContext() {
+  return { company_id: state.companyId, register: reg.key, meeting_date: draft.meeting_date || null,
+    meeting_number: draft.meeting_number || "" };
+}
+
+async function agendaHelper(act) {
+  captureDraft($("#meetPanel"), draft);
+  const call = act === "std-items" ? D.standardItems : act === "pre-agm-items" ? D.preAgmItems : D.csrItems;
+  try {
+    const out = await call(draft.meeting_id, agendaPayload(draft), draftContext());
+    draft.agenda = out.agenda.map((a) => ({ ...blankAgenda(), ...a }));
+    if (!draft.agenda.length) draft.agenda.push(blankAgenda());
+    drawPanel();
+    const extra = out.first === false && act === "std-items" ? " (Not the first Board meeting of the year: no disclosure item.)" : "";
+    toast(out.added ? `${out.added} item(s) added.${extra}` : "Those items are already on the agenda.");
+    await showConflicts(false);
+  } catch (e) { toast(e.message); }
+}
+
+async function showConflicts(sayNone) {
+  const strip = $("#conflictStrip");
+  if (!strip || !draft) return;
+  captureDraft($("#meetPanel"), draft);
+  try {
+    const { warnings } = await D.conflicts(draft.meeting_id, agendaPayload(draft));
+    strip.innerHTML = conflictHTML(warnings);
+    if (sayNone && !warnings.length) toast("No conflicts found between the agenda items.");
+  } catch (e) { toast(e.message); }
+}
+
+let searchTimer = null;
+async function searchResolutions(input) {
+  const i = input.dataset.resQ;
+  const box = document.querySelector(`[data-res-for="${i}"]`);
+  const q = input.value.trim();
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+  try {
+    const { resolutions } = await D.resolutions({ q, limit: 8 });
+    box.innerHTML = resolutions.length ? resolutions.map((r) => `<button type="button" class="res-hit" data-meet-action="insert-res" data-i="${i}" data-rid="${r.id}">
+        <span>${esc(r.title)}</span><span class="small text-muted">${esc(r.category)} · ${esc(r.kind)}</span></button>`).join("")
+      : `<div class="small text-muted p-2">No resolution in the library matches every word.</div>`;
+    box.hidden = false;
+  } catch (e) { box.innerHTML = `<div class="small text-danger p-2">${esc(e.message)}</div>`; box.hidden = false; }
+}
+
+async function insertResolution(i, rid) {
+  captureDraft($("#meetPanel"), draft);
+  try {
+    const { item } = await D.resolutionItem(rid);
+    const row = draft.agenda[i] || blankAgenda();
+    const keepTitle = row.text && row.text.trim();
+    draft.agenda[i] = { ...row, text: keepTitle ? row.text : item.text, item_type: item.item_type,
+      resolution_id: item.resolution_id, notice_preamble: item.notice_preamble, minutes_preamble: item.minutes_preamble,
+      resolution_text: item.resolution_text, resolution_tables: item.resolution_tables };
+    draft._open.add(i);
+    drawPanel();
+    toast("Resolution inserted with its Notice and Minutes preambles.");
+    await showConflicts(false);
+  } catch (e) { toast(e.message); }
+}
+
 /* ---------------------------------------------------------------- events ---- */
+
 
 async function onClick(e) {
   const btn = e.target.closest("[data-meet-action]");
@@ -177,6 +256,17 @@ async function onClick(e) {
     refreshRoster();
   } else if (act === "tick-all") { roster.forEach((r) => draft.ticked.add(r.directorship_id)); refreshRoster(); }
   else if (act === "upload") openUploadModal(host);
+  else if (act === "import-circular") openCircularImport(state.companyId, () => render());
+  else if (act === "letterhead") openLetterhead(state.companyId);
+  else if (act === "send-notice") openNoticeSend(id, () => { render(); onChange(); });
+  else if (act === "toggle-draft") {
+    captureDraft($("#meetPanel"), draft);
+    const i = Number(btn.dataset.i);
+    if (draft._open.has(i)) draft._open.delete(i); else draft._open.add(i);
+    drawPanel();
+  } else if (["std-items", "pre-agm-items", "csr-items"].includes(act)) await agendaHelper(act);
+  else if (act === "conflicts") await showConflicts(true);
+  else if (act === "insert-res") await insertResolution(Number(btn.dataset.i), Number(btn.dataset.rid));
   else if (act.startsWith("ai-")) await ai.handle(act, btn, host);
 }
 
@@ -193,6 +283,12 @@ async function onChangeEvent(e) {
 
 function onInput(e) {
   if (!draft || !e.target.dataset) return;
+  if (e.target.dataset.resQ !== undefined) {
+    clearTimeout(searchTimer);
+    const input = e.target;
+    searchTimer = setTimeout(() => searchResolutions(input), 250);
+    return;
+  }
   if (e.target.dataset.f === "attendance_present") draft._presentTouched = true;
   if (e.target.dataset.f === "attendance_total") draft._totalTouched = true;
 }
@@ -220,6 +316,7 @@ export async function show(config, afterChange) {
     document.addEventListener("click", (e) => { if ($("#view") && ($("#view").contains(e.target) || $("#regActions").contains(e.target))) onClick(e); });
     document.addEventListener("change", onChangeEvent);
     document.addEventListener("input", onInput);
+    docs.wire();
   }
   $("#crumb").textContent = "Activities Dashboard";
   $("#pageTitle").textContent = reg.name;

@@ -3,7 +3,7 @@
    The bell in the top bar carries the total. The numbers come from the server and agree with the Overview page. */
 
 import * as api from "./api.js";
-import { $, esc } from "./util.js";
+import { $, esc, openPage } from "./util.js";
 
 const LABELS = [["overdue_filings", "overdue filing", "overdue filings"], ["overdue_tasks", "overdue task", "overdue tasks"],
   ["due_soon_tasks", "task due within 7 days", "tasks due within 7 days"], ["pending_confirmations", "confirmation waiting", "confirmations waiting"],
@@ -43,6 +43,8 @@ export async function render() {
     : `<div class="tbl-card p-5 text-center text-muted">You do not have access to any company yet.</div>`;
   $("#view").onclick = (e) => {
     const item = e.target.closest("[data-go]");
-    if (item) location.hash = `#/company/${item.dataset.company}/${item.dataset.go}`;
+    if (!item) return;
+    if (item.dataset.go.startsWith("/")) openPage(item.dataset.go, item.dataset.company);     // another page, e.g. the Activities Dashboard
+    else location.hash = `#/company/${item.dataset.company}/${item.dataset.go}`;
   };
 }

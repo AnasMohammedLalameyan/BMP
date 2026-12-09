@@ -1,0 +1,15 @@
+{
+  "api_method": "relatedPartyTransactions",
+  "exchange": "BSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "filing_date_time": "2020-01-15T10:00:00",
+      "qtr": "Dec 2019",
+      "xbrlurl": "/XBRLFILES/rpt.html"
+    }
+  ],
+  "source_id": "bse_related_party_transactions"
+}

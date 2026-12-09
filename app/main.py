@@ -86,7 +86,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         request_id = uuid.uuid4().hex[:12]
         length = request.headers.get("content-length")
         too_big = (length and length.isdigit() and int(length) > MAX_JSON_BYTES
-                   and not request.url.path.endswith(("/documents/upload", "/minutes/parse", "/ai/suggest-upload")))
+                   and not request.url.path.endswith(("/documents/upload", "/minutes/parse", "/ai/suggest-upload",
+                                                      # Board Meeting drafting uploads (each route checks its own limit)
+                                                      "/upload-version", "/apply-template", "/import", "/import-mca",
+                                                      "/letterhead", "/review", "/doc-templates")))
         if too_big:
             return ApiResponse({"error": {"code": "too_large", "message": "The request is too large."}}, 413)
         response = await call_next(request)
@@ -132,9 +135,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return ApiResponse({"error": {"code": "internal", "message": "Something went wrong. The error has been logged."}}, 500)
 
     # ---- routes ---------------------------------------------------------------------------
-    from .routers import activities, ai, audit, auth, companies, documents, entities, meetings, meta, minutes_api, notifications, people, views
+    from .routers import (activities, ai, audit, auth, companies, doc_admin, documents, drafting, entities, exchange, meetings, meta,
+                          minutes_api, notifications, people, resolutions, views)
 
-    for module in (auth, meta, entities, companies, people, notifications, meetings, views, activities, documents, audit, minutes_api, ai):
+    for module in (auth, meta, doc_admin, entities, companies, people, notifications, meetings, views, activities, documents, audit,
+                   minutes_api, ai, exchange, drafting, resolutions):
         app.include_router(module.router, prefix="/api")
 
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")

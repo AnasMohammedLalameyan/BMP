@@ -65,7 +65,7 @@ The old dashboard was built for a different job (a secretarial-audit checklist f
 | Master Data | **Master Data** | Company profile saves as you leave each field (same behaviour), plus every standing record: directors, share capital, financials, RTA, activities, group companies, auditors, holders. |
 | Applicability engine | **Applicability Rules** | The 39 client rules with evaluations per company and year. |
 | Calculators | **Calculated Values** | The 13 database views (ages, percentages, attendance, overdue days …) shown live. |
-| Transaction checklists | **Activities & Tasks** | The Board Meeting recipe, started per company, with a task board. |
+| Transaction checklists | **Activities Dashboard** (separate page) | No longer a tab in the Database Dashboard. Overdue / due-soon task and confirmation alerts (Needs attention, Notifications) open the Activities Dashboard on that company. |
 | Minutes & Meetings | **Minutes & Meetings** | Same card layout: particulars, agenda, attendance. |
 | Forms Filed | **Forms Filed** (Government Filings) | A generic table page with the overdue count on the sidebar chip. |
 | Activity Log | **Activity Log** | Backed by the database's tamper-proof audit trail. |
@@ -78,7 +78,7 @@ The old dashboard was built for a different job (a secretarial-audit checklist f
 
 | Sidebar group | What is there |
 |---|---|
-| **Working Papers** | Dashboard Overview · Master Data · Calculated Values · Applicability Rules · Activities & Tasks · Activity Log |
+| **Working Papers** | Dashboard Overview · Master Data · Calculated Values · Applicability Rules · Activity Log |
 | **Company** | Financials by year · Registrar & Transfer Agent · Business activities · Holding/subsidiary/associate |
 | **People & Roles** | **Directors & KMP Register** (a company's whole board over time) · Directors (people) · Board stints · Designation history · Independent-director terms · Declarations · DIR-3 KYC · Residency · Other directorships · Auditors |
 | **Capital & Members** | Share classes · Share capital summary · Capital events · Shareholders · Shareholdings · Allotments · Share transfers · Foreign investment (FC-GPR / FC-TRS) |
@@ -283,15 +283,12 @@ Sign in as **admin@bmpco.in**. (The seeded data is fictional.)
 | 7 | **Governance → Minutes & Meetings** | BM-1…BM-3 and the AGM: particulars, agenda, attendance. **Attendance** → tick directors on the board that day → Save. |
 | 8 | **Calculated Values** | Board attendance %, shareholding %, director ages. "Never typed — they cannot go stale." |
 | 9 | **Applicability Rules** | Filter **Action required**. Open "How it is decided". **Record evaluation** → a new dated record. |
-| 10 | Switch to **Nexatech** → **Activities & Tasks** | The seeded **Board Meeting**: steps 1–4 done, step 5 in progress, and "overdue" flags (the meeting date is in the past). Open it. |
-| 11 | Try to complete step 7 | Refused: *"Finish the earlier step(s) first"*. Complete step 5, then 6. |
-| 12 | **Start an activity** for BrightMed | Enter a meeting date → nine tasks appear with **due dates calculated** (notice 7 days before, minutes 15 and 30 days after). |
-| 13 | Complete steps 1–3, then try step 4 | Refused: *needs a named person's confirmation*. **Request confirmation**; sign in as the manager and **Confirm** (you cannot confirm your own request unless administrator). |
-| 14 | **Evidence → Documents & Evidence** | Drag a PDF in. It is fingerprinted and versioned (upload the same name again → version 2). **Download file** from its record. |
-| 15 | Any table, e.g. **Capital & Members → Share Transfers** | Search, sort, **Export CSV**, open a record, **Archive** it, tick **Show archived**, **Restore** it. "Nothing is ever deleted." |
-| 16 | **Activity Log** | Every change with person and time. Open any record's **History** for from → to values. |
-| 17 | **Data → Export Excel** | One workbook, a sheet per record type, for this company only. |
-| 18 | **Sign out**, sign in as **client@nexatech.co.in** | Only Nexatech; no "+ Add" buttons; no Administration group; directors/shareholders limited to Nexatech's own. "Row-level security plus the API's rules." |
+| 10 | Switch to **Nexatech** → **Dashboard Overview** | **Needs attention** shows "task(s) past their due date" (the seeded Board Meeting is overdue). Click it → the **Activities Dashboard** opens on Nexatech. The bell's task alerts go there too. |
+| 11 | **Evidence → Documents & Evidence** | Drag a PDF in. It is fingerprinted and versioned (upload the same name again → version 2). **Download file** from its record. |
+| 12 | Any table, e.g. **Capital & Members → Share Transfers** | Search, sort, **Export CSV**, open a record, **Archive** it, tick **Show archived**, **Restore** it. "Nothing is ever deleted." |
+| 13 | **Activity Log** | Every change with person and time. Open any record's **History** for from → to values. |
+| 14 | **Data → Export Excel** | One workbook, a sheet per record type, for this company only. |
+| 15 | **Sign out**, sign in as **client@nexatech.co.in** | Only Nexatech; no "+ Add" buttons; no Administration group; directors/shareholders limited to Nexatech's own. "Row-level security plus the API's rules." |
 
 ## 10. Configuration reference (`.env`)
 

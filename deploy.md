@@ -619,7 +619,7 @@ provider's security group / network rules.
 
 1. Health through Nginx:   curl -s https://<DOMAIN or VM_IP>/api/health   (add -k for a self-signed certificate)
 2. In your browser open https://<DOMAIN or VM_IP>/ , sign in as admin@bmpco.in with the password you set,
-   open a company, then Dashboard Overview, Directors & KMP Register, Activities & Tasks.
+   open a company, then Dashboard Overview and Directors & KMP Register; then open the Activities Dashboard from the launcher.
 3. Upload a small PDF in Documents & Evidence, then download it again (checks the storage folder permissions).
 4. Sign out, sign in as client@nexatech.co.in: only Nexatech is visible and there are no "+ Add" buttons.
 5. Reboot test:  sudo reboot  - wait a minute, reconnect, and confirm the site works without any manual start.
@@ -702,6 +702,7 @@ cd /opt/bmp
 sudo -u bmp ./venv/bin/pip install -r requirements.txt  # only matters if requirements.txt changed
 sudo -u bmp ./venv/bin/python scripts/setup_db.py       # applies any NEW migration files only; safe to repeat
 sudo systemctl start bmp
+sudo systemctl restart bmp-exchange                    # only if the BSE / NSE worker is installed (see the last section)
 curl -s http://127.0.0.1:8000/api/health
 ```
 
@@ -775,3 +776,154 @@ Scanned PDFs are read with Tesseract, which runs on the VM. Install it once: `su
 and `GET /api/ai/status` shows `"ocr": {"available": true}`. Allow for about 1 to 5 seconds per scanned page; if a reverse
 proxy sits in front of the app, make sure its read timeout is at least 120 seconds. Without Tesseract nothing breaks: scanned
 PDFs are refused with the "scanned" message as before. See the OCR_* settings in `.env.example`.
+
+---------------------------------------------------------------------------------------------------------
+## Optional: BSE / NSE filings (the exchange worker)
+
+The "BSE / NSE Filings" screen shows what the stock exchanges published for a listed client company and whether each
+SEBI filing was made on time. The collection itself runs in a second, small service, `bmp-exchange`, beside the web
+application: it reads the exchanges once a day, picks up the "Refresh from exchange" requests made on the screen
+(within about 10 seconds), and downloads the exchanges' company lists daily. Without it the screen still opens, but
+nothing is ever collected and every Refresh request stays "Waiting for the refresh worker".
+
+Migrations 014 and 015 (applied by `setup_db.py` like any other) create the tables. Nothing else in the database
+changes.
+
+**1. Check the VM can reach the exchanges (do this first).** NSE in particular often refuses requests from cloud /
+data-centre addresses. BSE is usually fine.
+
+```
+cd /opt/bmp
+sudo -u bmp ./venv/bin/python -m app.exchange.tools.record_fixtures --source bse_shareholding_pattern --shapes
+sudo -u bmp ./venv/bin/python -m app.exchange.tools.record_fixtures --source nse_shareholding_pattern --shapes
+```
+
+Check: each prints the field names of a few records. An error that mentions HTTP 401, 403 or 429 means the exchange
+refused this server. Also run `sudo -u bmp ./venv/bin/python -m app.exchange.tools.record_fixtures --shapes`
+once: it asks every feed and prints what came back. The tests shipped with the code use synthetic examples of the
+exchanges' answers, so this is the first check that the parsers match what the exchanges return today; send the output
+to the developer if any feed errors. If only NSE refuses, collect BSE alone: add `EXCHANGE_SOURCES=BSE` to `/opt/bmp/.env`.
+Outbound HTTPS (port 443) to www.bseindia.com, api.bseindia.com, www.nseindia.com and archives.nseindia.com must be
+allowed by any firewall in front of the VM (Part M only limits incoming traffic).
+
+**2. Settings** (in `/opt/bmp/.env`; all optional, see `.env.example`):
+
+```
+EXCHANGE_SOURCES=BSE,NSE        # or BSE
+EXCHANGE_DAILY_AT=2             # hour of the daily run, India time
+EXCHANGE_AI_ENABLED=false       # reading facts out of exchange PDFs with an AI model; off unless you set a key
+```
+
+The worker writes for every company, so it uses the owner login `DATABASE_URL` (already in the file from Part G). On
+its first run it creates an inactive user `exchange-feed@system.internal` that cannot sign in; the activity log shows
+its changes under that name.
+
+**3. Fill the company lists once by hand** (later the service does it daily):
+
+```
+sudo -u bmp ./venv/bin/python -m app.exchange.refresh --directory
+```
+
+Check: it prints how many companies each exchange listed (several thousand for BSE).
+
+**4. The service:**
+
+```
+sudo nano /etc/systemd/system/bmp-exchange.service
+```
+
+Paste:
+
+```
+[Unit]
+Description=BMP Compliance Platform - BSE/NSE exchange worker
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+User=bmp
+Group=bmp
+WorkingDirectory=/opt/bmp
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/bmp/venv/bin/python -m app.exchange.refresh --watch
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable --now bmp-exchange
+sudo systemctl status bmp-exchange --no-pager
+sudo journalctl -u bmp-exchange -f        # "exchange worker started (exchanges=BSE,NSE, ai=False)"
+```
+
+Run ONE copy of this service only: the per-exchange request limits are kept inside the process, and two copies would
+send twice the traffic (which is what gets a server blocked).
+
+**5. Use it:** sign in, open a listed company, **Stock Exchange (BSE / NSE) -> BSE / NSE Filings -> Listing**, search
+the company on the exchange's list, choose the date collection should start from and click it. The first collection
+is queued at once; follow it on the screen. Then check **Data sources**: "Read" / "Read: nothing filed" are verified;
+"Blocked by the exchange" means step 1's problem.
+
+Everyday commands:
+
+```
+sudo systemctl restart bmp-exchange
+sudo journalctl -u bmp-exchange --since "1 day ago"
+sudo -u bmp ./venv/bin/python -m app.exchange.refresh --company <ID> --force    # one company now, by hand
+```
+
+"Could not verify" on the screen is never a finding: it means a feed could not be read. The Data sources tab names the
+feed and the error.
+
+
+## Optional: Board Meeting drafting (Activities Dashboard)
+
+The drafting features (Notice, Agenda, Attendance, Minutes, consents, CTCs, committee acknowledgements, the Board Meeting
+pack, resolution library, reviewer and calendar) need three things on the VM besides the application.
+
+1. **LibreOffice and the Microsoft core fonts** (Word -> PDF; Times New Roman so the PDF matches Word):
+
+   ```bash
+   sudo apt install -y libreoffice-writer fonts-liberation
+   sudo apt install -y ttf-mscorefonts-installer      # accept the licence prompt (Times New Roman, Arial)
+   sudo fc-cache -f
+   soffice --version
+   ```
+
+   In `/opt/bmp/app/.env` set `LIBREOFFICE_CMD=soffice` (and optionally `PDF_TIMEOUT_S=180`). The first PDF after a restart
+   sets up LibreOffice's profile and can take a minute or two; later ones take seconds. The `.docx` stays the master file.
+   On the Windows development PC install LibreOffice and set
+   `LIBREOFFICE_CMD=C:\Program Files\LibreOffice\program\soffice.exe` (the app runs `soffice.com` beside it).
+
+2. **The migrations and the resolution library** (once, after the migrations are approved):
+
+   ```bash
+   cd /opt/bmp/app && source venv/bin/activate
+   pip install -r requirements.txt                    # python-docx, docxtpl, docxcompose, mammoth
+   python scripts/setup_db.py                         # applies 016_resolution_library, 017_document_drafting, 018_meeting_deadlines_view, 019_notice_dispatch
+   python scripts/import_resolution_docket.py         # 98 docket resolutions + 8 firm built-ins; safe to re-run (adds nothing)
+   sudo systemctl restart bmp
+   ```
+
+   `import_resolution_docket.py` reads `Files_shared_by_bmp/supporting files/resolutions-master.js`; copy that one file to
+   the VM if the folder is not deployed (nothing else in the client's folder is used).
+
+3. **Storage**: generated documents are stored under `STORAGE_DIR` like every other document (company folders), firm
+   templates under `STORAGE_DIR/_firm/templates`. Both are covered by the existing storage backup (Part O).
+
+Check: open the Activities Dashboard, add a Board meeting, open **Documents** on its card, Generate the Notice, then
+download it as .docx and as PDF.
+
+**Sending notices ("Draft notice" on a meeting card).** E-mails use the same mail settings as the AI notice feature:
+`AI_SMTP_HOST`, `AI_SMTP_PORT`, `AI_SMTP_FROM`. They go only to the local test mail server (`localhost:AI_SMTP_PORT`)
+until `AI_SMTP_SANDBOX=false` **and** `AI_DATA_MODE=real`; AI itself does not need to be on. Each send is recorded in
+`core.notice_dispatch` (migration 019). PDF attachments use LibreOffice, as the PDF download does.
+

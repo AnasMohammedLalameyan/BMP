@@ -55,7 +55,7 @@ export function renderOverview() {
 
   const attention = `<div class="tbl-card mb-4"><div class="p-3 pb-2 fw-bold text-brand">Needs attention
       <span class="text-muted fw-normal">(${o.attention.length})</span></div>
-    ${o.attention.length ? o.attention.map((a) => `<div class="att-item" data-view="${esc(a.view)}" role="button">
+    ${o.attention.length ? o.attention.map((a) => `<div class="att-item" ${a.view.startsWith("/") ? "data-href" : "data-view"}="${esc(a.view)}" role="button">
         <span class="att-dot att-${esc(a.level)}"></span>
         <div><div class="fw-semibold">${esc(a.title)}</div><div class="text-muted" style="font-size:.76rem">${esc(a.detail)}</div></div></div>`).join("")
       : `<div class="px-3 pb-3 text-muted">Nothing needs attention right now.</div>`}</div>`;

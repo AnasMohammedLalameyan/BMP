@@ -1,0 +1,33 @@
+[
+  {
+    "document_url": "https://nse/rating.pdf",
+    "filing_dissemination_datetime": "2020-01-15T10:05:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Credit Rating",
+    "metadata": {
+      "year": "2020-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "amount": "",
+      "brieFDetails": "Rating reaffirmed",
+      "broadcastDateTime": "15-Jan-2020 10:00:00",
+      "classOfAction": "Reaffirmed",
+      "companyName": "Titan Company Limited",
+      "creditAgencyName": "CRISIL",
+      "creditRating": "CRISIL AAA",
+      "currentAction": "Reaffirmed",
+      "dateOfCurrentCredit": "15-Jan-2020",
+      "detailsOfRatingLink": "https://nse/rating.pdf",
+      "disseminationDate": "15-Jan-2020 10:05:00",
+      "isin": "INE280A01028",
+      "outlook": "Stable",
+      "ratingAssigned": "CRISIL AAA",
+      "remarks": "",
+      "symbol": "TITAN",
+      "timeTaken": "00:05:00",
+      "typeOfRating": "Long Term"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

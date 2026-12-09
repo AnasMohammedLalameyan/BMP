@@ -1,0 +1,20 @@
+[
+  {
+    "document_url": "https://nse/cg.xhtml",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Corporate Governance",
+    "metadata": {
+      "quarter": "2020-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "broadcast_Date": "15-Jan-2020 10:00:00",
+      "ixbrl": "https://nse/cg.xhtml",
+      "pdf_attach": "https://nsearchives.nseindia.com/corporate/null",
+      "qe_Date": "31-Mar-2020",
+      "xbrl": "https://nse/cg.xml"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

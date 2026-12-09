@@ -21,3 +21,10 @@ sentence-transformers>=6.0
 faiss-cpu>=1.15
 chromadb>=1.5
 typesense>=2.0
+# BSE / NSE collection (app/exchange): the HTTP client the exchange clients use
+requests>=2.32
+# Board Meeting drafting (app/drafting): Word documents, Word templates with fill-in tags, Word -> HTML preview
+python-docx>=1.1
+docxtpl>=0.18
+docxcompose>=1.4         # docxtpl's block tags (sub-documents)
+mammoth>=1.8

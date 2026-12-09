@@ -1,0 +1,3079 @@
+{
+  "groups": [
+    {
+      "id": "ca",
+      "title": "Companies Act, 2013",
+      "icon": "ca",
+      "sections": [
+        {
+          "id": "ca_inc",
+          "title": "Incorporation of Company",
+          "items": [
+            {
+              "id": "ca_inc_1",
+              "ref": "Sec 12",
+              "desc": "Registered office maintained at all times; verification filed in INC-22 (within 30 days of incorporation / on change).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_2",
+              "ref": "Sec 12(3)",
+              "desc": "Name, address, CIN, phone/e-mail and website printed on business letters, billheads, notices and publications.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_3",
+              "ref": "Sec 10A",
+              "desc": "Declaration of commencement of business filed in INC-20A within 180 days (companies with share capital incorporated on/after 02-Nov-2018).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_4",
+              "ref": "Sec 4 & 13",
+              "desc": "Memorandum in the prescribed form; alteration of MOA by special resolution and MGT-14 filed where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_5",
+              "ref": "Sec 5 & 14",
+              "desc": "Articles in the prescribed form; alteration by special resolution + MGT-14; entrenchment provisions per s.5(3) (if any).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_6",
+              "ref": "Sec 13(4)",
+              "desc": "Shifting of registered office from one State to another approved by Central Government (INC-23); order filed in INC-28 with both ROCs.",
+              "note": "Within 30 days of receipt of the certified order.",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_7",
+              "ref": "Sec 13(2)",
+              "desc": "Change of name approved by special resolution and Central Government; fresh certificate of incorporation in INC-25.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_8",
+              "ref": "Sec 16",
+              "desc": "Rectification of name on direction of the Central Government (if any) complied with.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_9",
+              "ref": "Sec 18 / INC-6",
+              "desc": "Conversion of company (private ⇄ public / OPC) — application in INC-6 / INC-27 and consequential changes carried out.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_inc_10",
+              "ref": "Sec 7",
+              "desc": "Incorporation documents, subscriber declarations and first directors' particulars maintained on record.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_pros",
+          "title": "Prospectus & Allotment of Securities",
+          "items": [
+            {
+              "id": "ca_pros_1",
+              "ref": "Sec 26",
+              "desc": "Prospectus contains the matters & reports specified; dated and registered/filed with ROC before issue.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_2",
+              "ref": "Sec 42",
+              "desc": "Private placement only to identified persons (≤200 in a FY per security kind); offer-cum-application in PAS-4; special resolution passed.",
+              "note": "One yearly resolution suffices for NCDs.",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_3",
+              "ref": "Sec 42 / PAS-3",
+              "desc": "Subscription money received only through banking channels into a separate bank account; allotment within 60 days; PAS-3 filed within 15 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_4",
+              "ref": "Sec 62(1)(a)",
+              "desc": "Rights issue — letter of offer dispatched ≥3 days before opening; offer open 15–30 days; right of renunciation honoured.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_5",
+              "ref": "Sec 62(1)(c)",
+              "desc": "Preferential allotment (cash / other than cash) priced per a registered valuer's report; special resolution passed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_6",
+              "ref": "Sec 39 / PAS-3",
+              "desc": "Return of allotment filed in PAS-3 within 30 days of allotment, with the list of allottees.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_7",
+              "ref": "Sec 40",
+              "desc": "Application money kept in a separate bank account; minimum subscription received before allotment.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_8",
+              "ref": "Sec 27",
+              "desc": "Variation in terms of contract / objects stated in the prospectus by special resolution (with exit to dissenters where applicable).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_pros_9",
+              "ref": "Sec 28-31",
+              "desc": "Offer for sale / shelf / red-herring prospectus requirements complied with (where applicable).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_share",
+          "title": "Share Capital & Debentures",
+          "items": [
+            {
+              "id": "ca_share_1",
+              "ref": "Sec 46 & 56(4)",
+              "desc": "Share certificates issued under Board authority and delivered within the prescribed time (2 months of allotment / 1 month of transfer).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_2",
+              "ref": "Sec 61/64 / SH-7",
+              "desc": "Alteration of share capital authorised by the Articles; notice of alteration filed in SH-7 within 30 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_3",
+              "ref": "Sec 54 / SH-3",
+              "desc": "Sweat equity shares — special resolution; valuation by registered valuer; within limits; Register in SH-3 maintained.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_4",
+              "ref": "Sec 55",
+              "desc": "Redeemable preference shares (≤20 years; infra up to 30); redeemed only out of profits / fresh issue and when fully paid.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_5",
+              "ref": "Sec 56 / SH-4",
+              "desc": "Transfer (SH-4) / transmission effected within 1 month of receipt of instrument; entries in registers; partly-paid notice in SH-5.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_6",
+              "ref": "Sec 62(1)(b) / SH-6",
+              "desc": "ESOP (unlisted) — special resolution; MGT-14; Register of ESOP in SH-6; independent directors not granted options.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_7",
+              "ref": "Sec 63 / PAS-3",
+              "desc": "Bonus shares out of free reserves / securities premium / CRR (not revaluation reserve); not in lieu of dividend; PAS-3 filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_8",
+              "ref": "Sec 68 / SH-8/9/11",
+              "desc": "Buy-back ≤25% of paid-up capital & free reserves; SH-8 letter of offer; SH-9 solvency declaration; shares extinguished; SH-11 return.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_9",
+              "ref": "Sec 71 / SH-12",
+              "desc": "Debentures — special resolution + MGT-14; no voting rights; DRR created; debenture trustee & trust deed (SH-12).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_10",
+              "ref": "Sec 43 / R.4",
+              "desc": "Shares with differential rights ≤26% of post-issue paid-up equity; ordinary resolution; eligibility conditions satisfied.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_11",
+              "ref": "Sec 52",
+              "desc": "Securities Premium Account applied only for permitted purposes (bonus, preliminary expenses, premium on redemption, buy-back).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_share_12",
+              "ref": "Sec 179(3) / MGT-14",
+              "desc": "Calls on shares made by Board resolution; MGT-14 filed (public company).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_dep",
+          "title": "Acceptance of Deposits",
+          "items": [
+            {
+              "id": "ca_dep_1",
+              "ref": "Sec 73 & 74",
+              "desc": "Deposits accepted only after members' resolution and circular in DPT-1; tenure between 6 and 36 months.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_2",
+              "ref": "Sec 76",
+              "desc": "Eligible companies issued advertisement in DPT-1 and obtained credit rating at least once a year.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_3",
+              "ref": "Rule 16 / DPT-3",
+              "desc": "Return of deposits & particulars of exempt deposits filed in DPT-3 on or before 30 June each year.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_4",
+              "ref": "DPT-2",
+              "desc": "Deposit trust deed executed in DPT-2 at least seven days before issuing the circular/advertisement.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_5",
+              "ref": "Sec 73(2)(c)",
+              "desc": "Deposit Repayment Reserve Account (≥20% of deposits maturing) maintained in liquid form.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_6",
+              "ref": "Rule 4/5",
+              "desc": "Depositor's declaration that deposit is not from borrowed money; register of deposits maintained.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dep_7",
+              "ref": "Sec 73",
+              "desc": "Money received from directors disclosed in the financial statements (companies other than private companies).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_charge",
+          "title": "Registration of Charges",
+          "items": [
+            {
+              "id": "ca_charge_1",
+              "ref": "Sec 77 / CHG-1/9",
+              "desc": "Creation or modification of charge registered within 30 days in CHG-1 (CHG-9 for debentures).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_charge_2",
+              "ref": "Sec 82 / CHG-4",
+              "desc": "Satisfaction of charge intimated within 30 days in CHG-4; memorandum of satisfaction (CHG-5) obtained.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_charge_3",
+              "ref": "Sec 84 / CHG-6",
+              "desc": "Appointment or cessation of a receiver / manager filed with ROC in CHG-6.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_charge_4",
+              "ref": "Sec 85 / CHG-7",
+              "desc": "Register of charges maintained permanently in CHG-7 at the registered office, open to inspection.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_charge_5",
+              "ref": "Sec 87 / CHG-8",
+              "desc": "Application for condonation of delay filed with the Central Government in CHG-8; order filed in INC-28.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_charge_6",
+              "ref": "Sec 180(1)(c)",
+              "desc": "Board authorised for borrowings within limits; special resolution where borrowings exceed paid-up capital + free reserves.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_mgmt",
+          "title": "Management & Administration",
+          "items": [
+            {
+              "id": "ca_mgmt_1",
+              "ref": "Sec 88 / MGT-1/2",
+              "desc": "Registers of members & debenture-holders maintained (MGT-1/MGT-2); index maintained where members ≥ 50.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_2",
+              "ref": "Sec 92 / MGT-7",
+              "desc": "Annual Return filed in MGT-7/7A within 60 days of AGM; MGT-8 certification where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_3",
+              "ref": "Sec 89/90 / MGT-6 / BEN-2",
+              "desc": "Declarations of beneficial interest (MGT-4/5/6) and significant beneficial owners (BEN-1/2) recorded and filed within 30 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_4",
+              "ref": "Sec 94",
+              "desc": "Registers / returns kept at the registered office (or other place by special resolution + MGT-14).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_5",
+              "ref": "Sec 96",
+              "desc": "AGM held within time (first within 9 months; thereafter within 6 months of FY end and 15 months of last AGM).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_6",
+              "ref": "Sec 101 & 102",
+              "desc": "Notice of general meeting given ≥21 clear days; explanatory statement for special business; attendance slip, proxy form, route map annexed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_7",
+              "ref": "Sec 103",
+              "desc": "Requisite quorum present at the general meeting; chairman duly appointed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_8",
+              "ref": "Sec 108 & 110",
+              "desc": "E-voting (Rule 20) and postal ballot (s.110 / Rule 22) conducted in compliance where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_9",
+              "ref": "Sec 118 / SS-2",
+              "desc": "Minutes of general meetings recorded, paginated and signed within 30 days; Secretarial Standard SS-2 observed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_10",
+              "ref": "Sec 91",
+              "desc": "Closure of register of members ≤45 days/year (max 30 days at a time) with 7 days' prior notice.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_mgmt_11",
+              "ref": "Sec 121 / MGT-15",
+              "desc": "Report on AGM filed in MGT-15 by listed public companies within 30 days of conclusion.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_div",
+          "title": "Declaration & Payment of Dividend",
+          "items": [
+            {
+              "id": "ca_div_1",
+              "ref": "Sec 123",
+              "desc": "Dividend declared only out of profits / free reserves after providing depreciation and setting off past losses.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_2",
+              "ref": "Sec 123(4)",
+              "desc": "Dividend amount deposited in a separate bank account within 5 days of declaration.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_3",
+              "ref": "Sec 124(1)",
+              "desc": "Unpaid / unclaimed dividend transferred to the Unpaid Dividend Account within 7 days of expiry of the 30-day payment period.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_4",
+              "ref": "Sec 124(2)",
+              "desc": "Statement of unpaid / unclaimed dividend uploaded on the company website within 90 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_5",
+              "ref": "Sec 124(5) & 125",
+              "desc": "Amounts (and underlying shares) unpaid for 7 years transferred to IEPF; IEPF-1/2/4/7 filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_6",
+              "ref": "Sec 127",
+              "desc": "Dividend paid / warrants posted within 30 days of declaration; interest paid for any default.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_div_7",
+              "ref": "SS-3",
+              "desc": "Secretarial Standard on Dividend (SS-3) observed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_acc",
+          "title": "Accounts & Audit",
+          "items": [
+            {
+              "id": "ca_acc_1",
+              "ref": "Sec 128",
+              "desc": "Books of account and relevant records kept at the registered office (or other place intimated to ROC in AOC-5).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_2",
+              "ref": "Sec 129",
+              "desc": "Financial statements give a true & fair view and comply with applicable accounting standards; consolidated FS where subsidiaries/associates/JVs.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_3",
+              "ref": "Sec 134",
+              "desc": "Board's Report contains all prescribed disclosures and is signed; financial statements signed and approved by the Board.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_4",
+              "ref": "Sec 137 / AOC-4",
+              "desc": "Financial statements filed with ROC in AOC-4 / AOC-4 XBRL within 30 days of AGM; AOC-4 CFS for consolidated.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_5",
+              "ref": "Sec 135 / CSR-2",
+              "desc": "CSR Committee constituted; ≥2% of average net profits spent (or reasons disclosed); unspent amounts transferred; CSR-2 filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_6",
+              "ref": "Sec 139 / ADT-1",
+              "desc": "Auditor appointed; rotation limits observed (individual 1 term of 5 yrs, firm 2 terms); ADT-1 filed within 15 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_7",
+              "ref": "Sec 143",
+              "desc": "Auditor's report addresses the prescribed matters; reporting of fraud under s.143(12) in ADT-4 (if any).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_8",
+              "ref": "Sec 138",
+              "desc": "Internal audit conducted by the prescribed class of companies.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_9",
+              "ref": "Sec 148 / CRA-2/4",
+              "desc": "Cost records maintained and cost audit conducted where applicable; CRA-2 (appointment) and CRA-4 (report) filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_acc_10",
+              "ref": "Sec 129(3) / AOC-1",
+              "desc": "Statement of salient features of subsidiaries / associates / JVs in AOC-1 attached to the financial statements.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_dir",
+          "title": "Directors",
+          "items": [
+            {
+              "id": "ca_dir_1",
+              "ref": "Sec 149",
+              "desc": "Minimum / maximum number of directors maintained; woman director and resident director (≥182 days) appointed where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_2",
+              "ref": "Sec 152 / DIR-12",
+              "desc": "Directors appointed with valid DIN and DIR-2 consent; DIR-12 filed within 30 days of appointment.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_3",
+              "ref": "Sec 153 / DIR-3 KYC",
+              "desc": "DIN obtained; annual DIR-3 KYC filed by every director on or before 30 September.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_4",
+              "ref": "Sec 164 / DIR-8",
+              "desc": "Directors not disqualified; DIR-8 declaration obtained from each director.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_5",
+              "ref": "Sec 165",
+              "desc": "Directorship limits not exceeded (max 20 companies; of which max 10 public companies).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_6",
+              "ref": "Sec 168 / DIR-11",
+              "desc": "Resignations recorded; DIR-11 (by the director) and DIR-12 (by the company) filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_7",
+              "ref": "Sec 184 / MBP-1",
+              "desc": "Disclosure of interest in MBP-1 obtained at the first Board meeting of the FY and on any change.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_8",
+              "ref": "Sec 161",
+              "desc": "Additional / alternate / nominee directors appointed in accordance with the Articles.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_dir_9",
+              "ref": "Sec 162",
+              "desc": "Appointment of directors at a general meeting voted on individually (not by a single resolution).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_board",
+          "title": "Board Meetings & Powers of Board",
+          "items": [
+            {
+              "id": "ca_board_1",
+              "ref": "Sec 173 / SS-1",
+              "desc": "At least 4 Board meetings held per year with a gap of not more than 120 days; proper notice (≥7 days); SS-1 observed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_2",
+              "ref": "Sec 174",
+              "desc": "Quorum (⅓ of total or 2 directors, whichever higher) present; participation through VC / OAVM permitted and recorded.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_3",
+              "ref": "Sec 179(3) / MGT-14",
+              "desc": "Specified powers exercised only by Board resolution at a meeting; MGT-14 filed (public company) for s.179(3) matters.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_4",
+              "ref": "Sec 175",
+              "desc": "Resolutions passed by circulation noted at the next Board meeting; not used for matters required to be decided at a meeting.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_5",
+              "ref": "Sec 180",
+              "desc": "Restrictions on Board powers respected — special resolution for s.180(1)(a) (disposal of undertaking) and (c) (borrowings).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_6",
+              "ref": "Sec 185",
+              "desc": "Loans / guarantees / securities to directors and interested entities within the s.185 framework.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_7",
+              "ref": "Sec 186 / MBP-2",
+              "desc": "Loans, investments, guarantees within limits; Register of investments (MBP-2); MGT-14 / special resolution where required.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_8",
+              "ref": "Sec 188 / MBP-4",
+              "desc": "Related Party Transactions approved by Board / Audit Committee; members' approval beyond thresholds; entries in MBP-4.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_9",
+              "ref": "Sec 177",
+              "desc": "Audit Committee constituted with the prescribed composition; terms of reference; meetings held.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_board_10",
+              "ref": "Sec 178",
+              "desc": "Nomination & Remuneration Committee and Stakeholders' Relationship Committee constituted where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_kmp",
+          "title": "Appointment & Remuneration of Managerial Personnel",
+          "items": [
+            {
+              "id": "ca_kmp_1",
+              "ref": "Sec 196",
+              "desc": "MD / WTD / Manager appointed (not for >5 years at a time; not MD of more than one company); age conditions / approvals met.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_2",
+              "ref": "Sec 197",
+              "desc": "Total managerial remuneration ≤11% of net profits (s.198); individual limits respected; members' approval where exceeded.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_3",
+              "ref": "Sec 197(5)",
+              "desc": "Sitting fees within ₹1 lakh per meeting; not lower for woman / independent directors.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_4",
+              "ref": "Sec 203 / DIR-12",
+              "desc": "Whole-time KMP (MD/CEO, CS, CFO) appointed by Board resolution; DIR-12 filed within 30 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_5",
+              "ref": "Sec 196 / MR-1",
+              "desc": "Return of appointment of MD / WTD / Manager filed in MR-1 within 60 days of appointment.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_6",
+              "ref": "Schedule V",
+              "desc": "Where profits are inadequate / absent, managerial remuneration is within Schedule V limits or requisite approvals obtained.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_kmp_7",
+              "ref": "Sec 203(4)",
+              "desc": "Any vacancy in the office of a KMP filled by the Board within 6 months.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_id",
+          "title": "Independent Directors",
+          "items": [
+            {
+              "id": "ca_id_1",
+              "ref": "Sec 149(6)",
+              "desc": "Independent directors meet all the independence criteria prescribed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_2",
+              "ref": "Sec 149(7)",
+              "desc": "Declaration of independence obtained at the first Board meeting, at the first meeting of each FY, and on any change in circumstances.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_3",
+              "ref": "Schedule IV",
+              "desc": "Code for Independent Directors (Schedule IV) — duties, manner of appointment and evaluation — complied with.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_4",
+              "ref": "Sec 149(8) / Sch IV",
+              "desc": "At least one separate meeting of independent directors held during the year (without non-independent directors and management).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_5",
+              "ref": "Sec 150",
+              "desc": "Independent directors included in the IICA data bank; online proficiency self-assessment cleared / exemption available.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_6",
+              "ref": "Sec 149(10)-(11)",
+              "desc": "Tenure limited to two consecutive terms of up to 5 years; cooling-off of 3 years observed before re-appointment.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_7",
+              "ref": "Sec 178(2)",
+              "desc": "Performance evaluation of independent directors carried out by the Board / NRC.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_id_8",
+              "ref": "Sec 197(7)",
+              "desc": "Independent directors not granted stock options; remunerated only by sitting fees and profit-related commission.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca_misc",
+          "title": "Miscellaneous",
+          "items": [
+            {
+              "id": "ca_misc_1",
+              "ref": "Sec 117 / MGT-14",
+              "desc": "Special resolutions and specified Board resolutions filed with ROC in MGT-14 within 30 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_2",
+              "ref": "Sec 118 / SS-1 & SS-2",
+              "desc": "Minutes books of Board and general meetings maintained, paginated and signed; Secretarial Standards SS-1 & SS-2 observed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_3",
+              "ref": "Sec 204 / MR-3",
+              "desc": "Secretarial audit (Form MR-3) obtained where applicable and annexed to the Board's Report.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_4",
+              "ref": "Sec 206-208",
+              "desc": "Records of inspection / inquiry by the Registrar and the company's responses maintained (if any).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_5",
+              "ref": "Sec 247",
+              "desc": "Valuations carried out by a registered valuer wherever required under the Act.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_6",
+              "ref": "Sec 230-232",
+              "desc": "Compromise / arrangement / amalgamation — NCLT process, notices and filings carried out (if any).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_7",
+              "ref": "Sec 248 / 455",
+              "desc": "Striking off (STK-2) or dormant status (MSC-1/3) related filings completed (if applicable).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_8",
+              "ref": "Sec 22 & 46",
+              "desc": "Execution of documents / use of common seal (if any) carried out as authorised by the Articles.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_9",
+              "ref": "Sec 143(12) / ADT-4",
+              "desc": "Fraud reported by the auditor to the Central Government / Audit Committee (if any).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "ca_misc_10",
+              "ref": "Sec 177(9)",
+              "desc": "Vigil mechanism / whistle-blower mechanism established and disclosed where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sebi",
+      "title": "SEBI Checklist",
+      "icon": "sebi",
+      "sections": [
+        {
+          "id": "sebi_q",
+          "title": "Quarterly Compliance",
+          "items": [
+            {
+              "id": "sebi_q_1",
+              "ref": "Reg 13(3)",
+              "desc": "Statement of investor complaints filed with the stock exchange(s) within 21 days of the end of the quarter.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "investor_complaints"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "investor_complaints"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_q_2",
+              "ref": "Reg 27(2)",
+              "desc": "Corporate Governance compliance report filed with the stock exchange(s) within 21 days of the end of the quarter.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "corporate_governance"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "corporate_governance"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_q_3",
+              "ref": "Reg 31(1)",
+              "desc": "Shareholding pattern filed with the stock exchange(s) within 21 days of the end of the quarter.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "shareholding_pattern"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "shareholding_pattern"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_q_4",
+              "ref": "Reg 32(1)",
+              "desc": "Statement of deviation / variation in the use of issue proceeds submitted (with the quarterly results) to the Audit Committee and stock exchange.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_q_5",
+              "ref": "Reg 33",
+              "desc": "Quarterly / year-to-date standalone & consolidated financial results submitted within 45 days (audited annual within 60 days).",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "financial_statements"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "financial_statements"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_q_6",
+              "ref": "Reg 33(2)",
+              "desc": "Results accompanied by limited-review / audit report and CEO/CFO authentication as applicable.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [
+                    "limited_review",
+                    "annual_audit_report"
+                  ],
+                  "caveat": "Limited review / audit report filing tracked on both exchanges; CEO/CFO authentication itself is not verified"
+                },
+                "NSE": {
+                  "level": "partial",
+                  "obligations": [
+                    "limited_review",
+                    "annual_audit_report"
+                  ],
+                  "caveat": "Limited review / audit report filing tracked on both exchanges; CEO/CFO authentication itself is not verified"
+                }
+              }
+            },
+            {
+              "id": "sebi_q_7",
+              "ref": "Reg 47",
+              "desc": "Financial results published in newspapers (one English national daily and one regional) within 48 hours.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "newspaper_publication_pre",
+                    "newspaper_publication_post"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "newspaper_publication_pre",
+                    "newspaper_publication_post"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_q_8",
+              "ref": "Reg 76 (D&P)",
+              "desc": "Reconciliation of Share Capital Audit Report (PCS) submitted within 30 days of the end of the quarter.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [
+                    "quarterly_certificate_sta"
+                  ],
+                  "caveat": "'quarterly_certificate_sta' obligation defined (reg 74(5) D&P) but BSE and NSE source_id are both empty - no adapter fetches evidence on either side"
+                },
+                "NSE": {
+                  "level": "partial",
+                  "obligations": [
+                    "quarterly_certificate_sta"
+                  ],
+                  "caveat": "'quarterly_certificate_sta' obligation defined (reg 74(5) D&P) but BSE and NSE source_id are both empty - no adapter fetches evidence on either side"
+                }
+              }
+            },
+            {
+              "id": "sebi_q_9",
+              "ref": "Reg 13(3)",
+              "desc": "Statement on redressal status of investor grievances reconciled with the SCORES portal.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "Investor complaint counts tracked on both exchanges; explicit SCORES portal reconciliation is not"
+                },
+                "NSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "Investor complaint counts tracked on both exchanges; explicit SCORES portal reconciliation is not"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "sebi_h",
+          "title": "Half-Yearly Compliance",
+          "items": [
+            {
+              "id": "sebi_h_1",
+              "ref": "Reg 23(9)",
+              "desc": "Disclosure of Related Party Transactions to the stock exchange on the date of publication of half-yearly / annual results.",
+              "note": null,
+              "periodicity": "half_yearly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "related_party_transactions"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "related_party_transactions"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_h_2",
+              "ref": "Reg 7(3)",
+              "desc": "Compliance certificate (jointly by the company and the RTA) on share-transfer activities submitted within 30 days of the half-year end.",
+              "note": null,
+              "periodicity": "half_yearly",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_h_3",
+              "ref": "Reg 40(9)",
+              "desc": "PCS certificate on issue of certificates / transfer / transmission / sub-division etc. submitted within one month of the half-year end.",
+              "note": null,
+              "periodicity": "half_yearly",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_h_4",
+              "ref": "Reg 33",
+              "desc": "Statement of cash flows / half-yearly results published where applicable.",
+              "note": null,
+              "periodicity": "half_yearly",
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "cash_flow_statements"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "cash_flow_statements"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_h_5",
+              "ref": "PIT Reg 9A(4)",
+              "desc": "Half-yearly internal review of the Structured Digital Database and PIT controls (good practice / where adopted).",
+              "note": null,
+              "periodicity": "half_yearly",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "sebi_a",
+          "title": "Annual Compliance",
+          "items": [
+            {
+              "id": "sebi_a_1",
+              "ref": "Reg 34",
+              "desc": "Annual Report submitted to the stock exchange and sent to shareholders; BRSR included (top 1000 listed entities by market cap).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "annual_report"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "annual_report"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_a_2",
+              "ref": "Reg 36",
+              "desc": "Annual report and notice of AGM dispatched within the prescribed time; AGM held within statutory timelines.",
+              "note": null,
+              "periodicity": "per_event",
+              "events": [
+                "agm"
+              ],
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "before_agm"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "before_agm"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_a_3",
+              "ref": "Reg 14",
+              "desc": "Annual listing fees and other charges paid to the stock exchange(s) within the prescribed time.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_4",
+              "ref": "Reg 24A",
+              "desc": "Annual Secretarial Compliance Report (by a PCS) submitted to the stock exchange within 60 days of the financial year end.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "ascr"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "ascr"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_a_5",
+              "ref": "Reg 24A / MR-3",
+              "desc": "Secretarial Audit Report (Form MR-3) of the entity (and material unlisted subsidiaries) annexed to the Annual Report.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "annual_secretarial_compliance"
+                  ]
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_6",
+              "ref": "Reg 25(7)",
+              "desc": "Familiarisation programme for independent directors conducted and details disclosed on the website.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_7",
+              "ref": "Reg 27(2)",
+              "desc": "Annual compliance with corporate governance provisions and the auditor's / PCS certificate on corporate governance.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "Corporate governance filing tracked quarterly on both exchanges; the specific annual auditor/PCS certificate is not"
+                },
+                "NSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "Corporate governance filing tracked quarterly on both exchanges; the specific annual auditor/PCS certificate is not"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_8",
+              "ref": "Reg 43A",
+              "desc": "Dividend Distribution Policy disclosed in the annual report and on the website (top 1000 by market cap).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_9",
+              "ref": "Reg 17(8) / Sch II",
+              "desc": "CEO / CFO compliance certificate placed before the Board (annual).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_a_10",
+              "ref": "Reg 36(5)",
+              "desc": "Where auditors are appointed / re-appointed, the required disclosures and credentials provided in the AGM notice.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "sebi_pol",
+          "title": "Policies & Codes",
+          "items": [
+            {
+              "id": "sebi_pol_1",
+              "ref": "Reg 9",
+              "desc": "Policy for preservation of documents and an archival policy for website disclosures in place.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_2",
+              "ref": "Reg 30(4)",
+              "desc": "Policy for determination of materiality of events / information, with KMP authorised for disclosure.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_3",
+              "ref": "Reg 23(1)",
+              "desc": "Policy on materiality of, and dealing with, Related Party Transactions.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_4",
+              "ref": "Reg 43A",
+              "desc": "Dividend Distribution Policy (top 1000 listed entities by market cap).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_5",
+              "ref": "Reg 17(5) / Sch II",
+              "desc": "Code of Conduct for the Board of directors and senior management; annual affirmation of compliance.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_6",
+              "ref": "PIT Reg 8 & 9",
+              "desc": "Code of Practices & Procedures for Fair Disclosure of UPSI and Code of Conduct to regulate insider trading.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_7",
+              "ref": "Reg 22 / Sec 177(9)",
+              "desc": "Vigil mechanism / whistle-blower policy and direct access to the Audit Committee chair.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_8",
+              "ref": "Reg 19 / 178",
+              "desc": "Board diversity policy and Nomination & Remuneration policy in place.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_9",
+              "ref": "Reg 21",
+              "desc": "Risk Management policy and Risk Management Committee (top 1000 by market cap).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_10",
+              "ref": "Sec 135",
+              "desc": "Corporate Social Responsibility policy approved and disclosed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_pol_11",
+              "ref": "Reg 16-27",
+              "desc": "Other governance policies (succession, related-party, materiality of subsidiaries) maintained as applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "sebi_event",
+          "title": "Event-Based Compliance",
+          "items": [
+            {
+              "id": "sebi_event_1",
+              "ref": "Reg 30",
+              "desc": "Disclosure of material events / information to the stock exchange within the prescribed timelines (30 minutes / 12 hours / 24 hours).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "All Reg 30 disclosures are fetched and listed here for review. Whether each was made within its deadline (30 minutes / 12 hours / 24 hours) depends on when the event occurred or the Board decided — which the exchange feed does not record — so the timeliness of a general material event is a manual check. The 30-minute board-meeting-outcome rule (Reg 30(6)) is checked automatically in the row below.",
+                  "filings": [
+                    "bse_reg30"
+                  ]
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_2",
+              "ref": "Reg 29",
+              "desc": "Prior intimation of Board meetings to the stock exchange (≥2 / 5 / 11 working days as applicable).",
+              "note": null,
+              "periodicity": "per_event",
+              "events": [
+                "board_meeting_financial_results",
+                "board_meeting_no_financial_results"
+              ],
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "prior_intimation_board_meeting"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "prior_intimation_board_meeting"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_event_3",
+              "ref": "Reg 30(6) read with Sch III",
+              "desc": "Outcome of Board meetings disclosed within 30 minutes of the conclusion of the meeting.",
+              "note": null,
+              "periodicity": "per_event",
+              "events": [
+                "board_meeting_financial_results",
+                "board_meeting_no_financial_results"
+              ],
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "outcome_disclosed_board_meeting"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "outcome_disclosed_board_meeting"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_event_4",
+              "ref": "Reg 31A",
+              "desc": "Reclassification of promoter / promoter group carried out following the prescribed procedure and approvals.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_5",
+              "ref": "Reg 7",
+              "desc": "Appointment / change of Registrar & Share Transfer Agent intimated; agreement in place.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_6",
+              "ref": "Reg 28",
+              "desc": "In-principle approval obtained from the stock exchange before issuing securities.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_7",
+              "ref": "Reg 37",
+              "desc": "Draft scheme of arrangement filed with the stock exchange for NOC before approaching the NCLT.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_8",
+              "ref": "Reg 39(3)",
+              "desc": "Loss of share certificates and issue of duplicates intimated to the stock exchange within 2 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_9",
+              "ref": "Reg 44(3)",
+              "desc": "Voting results and the scrutiniser's report submitted to the stock exchange within 2 working days of the general meeting.",
+              "note": null,
+              "periodicity": "per_event",
+              "events": [
+                "agm"
+              ],
+              "coverage": {
+                "BSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "voting_results"
+                  ]
+                },
+                "NSE": {
+                  "level": "yes",
+                  "obligations": [
+                    "voting_results"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sebi_event_10",
+              "ref": "Reg 31(1)",
+              "desc": "Pre-listing / one-time shareholding and holding-of-specified-securities disclosures made as applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "sebi_event_11",
+              "ref": "Reg 30 / Sch III-A",
+              "desc": "Disclosure of agreements binding the listed entity, and of UPSI / price-sensitive decisions, as required.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oth",
+      "title": "Other Corporate Acts",
+      "icon": "oth",
+      "sections": [
+        {
+          "id": "oth_fema",
+          "title": "FEMA / RBI",
+          "items": [
+            {
+              "id": "oth_fema_1",
+              "ref": "FC-GPR",
+              "desc": "Reporting of foreign direct investment (issue of shares to a non-resident) in Form FC-GPR via the FIRMS / SMF portal within 30 days of allotment.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_fema_2",
+              "ref": "FC-TRS",
+              "desc": "Transfer of shares between a resident and a non-resident reported in Form FC-TRS within 60 days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_fema_3",
+              "ref": "FLA Return",
+              "desc": "Annual Foreign Liabilities & Assets (FLA) return filed with the RBI by 15 July.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_fema_4",
+              "ref": "ODI / APR",
+              "desc": "Overseas direct investment reported in Form FC; Annual Performance Report (APR) filed by 31 December.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_fema_5",
+              "ref": "ECB-2",
+              "desc": "External commercial borrowings — Loan Registration Number obtained and monthly ECB-2 returns filed by the 7th.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_fema_6",
+              "ref": "Form DI",
+              "desc": "Downstream investment reported in Form DI within 30 days where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "oth_tax",
+          "title": "Income-tax & GST",
+          "items": [
+            {
+              "id": "oth_tax_1",
+              "ref": "TDS / TCS",
+              "desc": "TDS / TCS deducted, deposited monthly (by the 7th), quarterly returns (24Q/26Q/27Q/27EQ) filed, and certificates (Form 16/16A) issued.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_tax_2",
+              "ref": "Advance Tax",
+              "desc": "Advance tax instalments paid (15 June / 15 Sept / 15 Dec / 15 March).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_tax_3",
+              "ref": "ITR / Tax Audit",
+              "desc": "Income-tax return (ITR-6) filed; tax audit report (3CA/3CD) obtained and filed where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_tax_4",
+              "ref": "GST Returns",
+              "desc": "GSTR-1 and GSTR-3B (monthly / QRMP) filed; annual return GSTR-9 and reconciliation GSTR-9C where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_tax_5",
+              "ref": "Form 61A (SFT)",
+              "desc": "Statement of Financial Transactions (Form 61A) filed by 31 May where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_tax_6",
+              "ref": "TDS on specifics",
+              "desc": "TDS / equalisation levy on specified transactions (e.g., s.194Q, s.194R) complied with where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "oth_lab",
+          "title": "Labour, POSH & IEPF",
+          "items": [
+            {
+              "id": "oth_lab_1",
+              "ref": "EPF / ESI",
+              "desc": "Provident Fund (ECR) and ESI contributions deposited and returns filed by the 15th of each month.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_2",
+              "ref": "Professional Tax",
+              "desc": "State Professional Tax deducted, deposited and returns filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_3",
+              "ref": "POSH Act",
+              "desc": "Internal Committee constituted; annual report filed with the District Officer; disclosure in the Board's Report.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_4",
+              "ref": "S&E / Factories",
+              "desc": "Shops & Establishment / Factories Act registration maintained and statutory returns filed (state-specific).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_5",
+              "ref": "Bonus / Gratuity / Wages",
+              "desc": "Payment of Bonus (Form D), Gratuity and Minimum Wages compliances met.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_6",
+              "ref": "IEPF",
+              "desc": "Transfer of unpaid amounts / shares to IEPF and related statements (IEPF-1/2/4/7) filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_lab_7",
+              "ref": "CLRA",
+              "desc": "Contract Labour (Regulation & Abolition) registration / licences and registers maintained where applicable.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "oth_scra",
+          "title": "SCRA, Depositories & Takeover",
+          "items": [
+            {
+              "id": "oth_scra_1",
+              "ref": "SCRA s.21 / R.19A",
+              "desc": "Continuous listing conditions met and minimum public shareholding (≥25%) maintained (Rule 19A of SCRR).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_scra_2",
+              "ref": "Depositories Act s.29",
+              "desc": "Agreements with NSDL / CDSL in place; securities available for dematerialisation; ISIN active.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_scra_3",
+              "ref": "Reg 76 (D&P)",
+              "desc": "Reconciliation of Share Capital Audit Report filed within 30 days of the end of each quarter.",
+              "note": null,
+              "periodicity": "quarterly",
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_scra_4",
+              "ref": "SAST Reg 29",
+              "desc": "Disclosures of acquisition / disposal crossing the prescribed thresholds (5% and every 2% change) made to the company and stock exchange.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_scra_5",
+              "ref": "SAST Reg 3/4",
+              "desc": "Open offer obligations (public announcement, escrow, letter of offer, IDs' recommendation) discharged where triggered.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_scra_6",
+              "ref": "ICDR / Delisting / Buy-back",
+              "desc": "SEBI ICDR / Delisting / Buy-back Regulations complied with for the relevant corporate action (where applicable).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "oth_pit",
+          "title": "SEBI (PIT) — Insider Trading",
+          "items": [
+            {
+              "id": "oth_pit_1",
+              "ref": "PIT Reg 8 & 9",
+              "desc": "Board-approved Code of Fair Disclosure and Code of Conduct in place; Compliance Officer designated.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_pit_2",
+              "ref": "PIT Reg 3(5)",
+              "desc": "Structured Digital Database (SDD) maintained internally with names / PAN, time-stamping and audit trails (non-tamperable).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_pit_3",
+              "ref": "PIT Reg 7 / CoC",
+              "desc": "Trading window closures intimated; pre-clearance and disclosures by designated persons obtained; continual disclosures filed.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_pit_4",
+              "ref": "PIT Reg 9A",
+              "desc": "Internal controls in place; Audit Committee reviews compliance annually; leak-of-UPSI inquiry policy and whistle-blower mechanism exist.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_pit_5",
+              "ref": "PIT Reg 7(2)",
+              "desc": "Company notifies the stock exchange of trades by promoters / designated persons / directors within 2 trading days.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "partial",
+                  "obligations": [],
+                  "caveat": "A 'bse_insider_trading' adapter exists (specs.py, insiderTrading API) but is not wired to any obligation; no NSE insider-trading adapter exists at all",
+                  "filings": [
+                    "bse_insider_trading"
+                  ]
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "oth_esop",
+          "title": "SEBI (SBEB) — ESOP",
+          "items": [
+            {
+              "id": "oth_esop_1",
+              "ref": "SBEB Reg 3(1)",
+              "desc": "Scheme implemented via the direct or trust route; trust deed compliant with Part A of Schedule I and filed with the stock exchange.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_esop_2",
+              "ref": "SBEB Reg 6",
+              "desc": "Scheme approved by shareholders through special resolution; explanatory statement contains Part C of Schedule I disclosures; separate SR for secondary acquisition.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_esop_3",
+              "ref": "SBEB Reg 5",
+              "desc": "Compensation Committee / NRC constituted to administer the scheme.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_esop_4",
+              "ref": "SBEB Reg 3(10)-(11)",
+              "desc": "Trust limits respected (secondary acquisition ≤2% per year and overall caps); trust shareholding shown as non-promoter, non-public.",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            },
+            {
+              "id": "oth_esop_5",
+              "ref": "SBEB Reg 10/12/14",
+              "desc": "In-principle approval (Reg 12(3)); exercise intimations to the stock exchange (Reg 10(c)); Part F of Schedule I disclosures in the Director's Report (Reg 14).",
+              "note": null,
+              "coverage": {
+                "BSE": {
+                  "level": "no"
+                },
+                "NSE": {
+                  "level": "no"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bmp-exchange-demo",
+      "runtimeExecutable": "C:/Users/91953/Documents/bmp_deploy/venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-W",
+        "ignore",
+        "C:/Users/91953/AppData/Local/Temp/claude/634ec242cb9775d4/2b91df70-5670-47cd-87ef-0615fbd6f889/scratchpad/run_demo.py"
+      ],
+      "port": 8011
+    },
+    {
+      "name": "bmp-drafting-demo",
+      "runtimeExecutable": "C:/Users/91953/Documents/bmp_deploy/venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-W",
+        "ignore",
+        "C:/Users/91953/AppData/Local/Temp/claude/634ec242cb9775d4/19ac57d8-1fbb-4f93-9309-7c04d7d92609/scratchpad/drafting_demo.py"
+      ],
+      "port": 8012
+    }
+  ]
+}

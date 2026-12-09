@@ -1,0 +1,15 @@
+{
+  "api_method": "annualReport",
+  "exchange": "BSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "Fld_AuthoriseDate": "2020-01-15T10:00:00",
+      "PDFDownload": "https://www.bseindia.com/annual/report.pdf",
+      "Year": "2019"
+    }
+  ],
+  "source_id": "bse_annual_report"
+}

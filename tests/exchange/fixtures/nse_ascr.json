@@ -1,0 +1,17 @@
+{
+  "api_method": "ascr",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "announcementDateTime": "2020-01-15T10:00:00",
+      "scBroadcastDate": "15-Jan-2020 10:00",
+      "scToDate": "31-Mar-2020",
+      "scAttachment": "https://nse/ascr.pdf",
+      "scXbrl": "https://nse/ascr.xml"
+    }
+  ],
+  "source_id": "nse_ascr"
+}

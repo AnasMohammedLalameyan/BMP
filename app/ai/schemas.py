@@ -30,6 +30,8 @@ class MeetingExtraction(BaseModel):
     leave_of_absence: Optional[Found] = None
     signing_date: Optional[Found] = None
     signing_place: Optional[Found] = None
+    meeting_number: Optional[Found] = None
+    entry_date: Optional[Found] = None
     agenda: list[AgendaFound] = Field(default_factory=list)
 
 

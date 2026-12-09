@@ -25,7 +25,7 @@ def creatable(meta):
 
 def test_the_list_of_tables_covered_is_complete(meta):
     covered = set(creatable(meta)) | WORKFLOW_CREATED | READ_ONLY
-    assert covered == set(meta["entities"]) and len(covered) == 65
+    assert covered == set(meta["entities"]) and len(covered) == 72
 
 
 @pytest.mark.parametrize("table", sorted(set(__import__("app.registry", fromlist=["ENTITIES"]).ENTITIES) - WORKFLOW_CREATED - READ_ONLY))

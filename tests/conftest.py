@@ -54,3 +54,25 @@ def app_cur(app_conn):
     cur = app_conn.cursor(row_factory=dict_row)
     yield cur
     app_conn.rollback()
+
+
+# ---- exchange (BSE/NSE) tests, ported from the previous implementation -------------------------------------------
+def pytest_addoption(parser):
+    parser.addoption("--live", action="store_true", default=False,
+                     help="re-fetch every exchange source from the real BSE/NSE sites and diff the record key sets "
+                          "against the recorded fixtures (run by hand before a release)")
+    parser.addoption("--update-golden", action="store_true", default=False,
+                     help="rewrite tests/exchange/fixtures/expected/*.json from the current parser output")
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "live: hits the real BSE/NSE sites; only runs under --live")
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption("--live"):
+        return
+    skip_live = pytest.mark.skip(reason="needs --live (hits the real exchanges)")
+    for item in items:
+        if "live" in item.keywords:
+            item.add_marker(skip_live)

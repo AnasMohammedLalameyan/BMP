@@ -56,8 +56,15 @@ export function mountPanel(host, isNew) {
       <span class="small text-muted ms-2" id="aiNote"></span></div></div>`;
 }
 
-export const noticeButton = () => (enabled() && canWriteCompany()
-  ? `<button class="btn btn-sm btn-link" type="button" data-meet-action="ai-notice">Draft notice</button>` : "");
+/** "Draft notice" on a meeting card. Board and committee meetings send the firm's own approved Notice & Agenda
+    (act-notice-send.js; works with AI off). AGM / EGM keep the AI plain-text notice, shown only when AI is on. */
+export function noticeButton(register) {
+  if (!canWriteCompany()) return "";
+  if (register && !["agm", "egm"].includes(register)) {
+    return `<button class="btn btn-sm btn-link" type="button" data-meet-action="send-notice">Draft notice</button>`;
+  }
+  return enabled() ? `<button class="btn btn-sm btn-link" type="button" data-meet-action="ai-notice">Draft notice</button>` : "";
+}
 
 /** On a register's list: the Ask box. */
 export function mountAsk(reg) {

@@ -1,0 +1,19 @@
+[
+  {
+    "document_url": "https://nse/annual.pdf",
+    "filing_dissemination_datetime": "2020-01-15T10:05:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Annual Report",
+    "metadata": {
+      "year": "2020-03-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "broadcast_dttm": "2020-01-15T10:00:00",
+      "disseminationDateTime": "2020-01-15T10:05:00",
+      "fileName": "https://nse/annual.pdf",
+      "toYr": "2020"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

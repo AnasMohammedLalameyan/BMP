@@ -1,0 +1,20 @@
+[
+  {
+    "document_url": "https://nse/attach.pdf",
+    "filing_dissemination_datetime": "2020-01-15T00:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T00:00:00+05:30",
+    "headline": "Board Meeting",
+    "metadata": {
+      "has_financial_results": "TRUE",
+      "intimation": "TRUE",
+      "meeting_date": "2020-01-15T00:00:00+05:30"
+    },
+    "raw_payload": {
+      "attachment": "https://nse/attach.pdf",
+      "bm_date": "15-Jan-2020",
+      "bm_purpose": "Board Meeting intimation for financial results"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

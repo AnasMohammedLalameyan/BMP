@@ -1,0 +1,22 @@
+[
+  {
+    "document_url": "https://nse/ballot.pdf",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Postal Ballot",
+    "metadata": {
+      "agm": "TRUE",
+      "agm_egm_date": "2020-03-31",
+      "egm": "FALSE",
+      "meeting_date": "2020-03-31T00:00:00+05:30"
+    },
+    "raw_payload": {
+      "attachment": "https://nse/ballot.pdf",
+      "bdt": "31-Mar-2020",
+      "date": "15-Jan-2020 10:00:00",
+      "type": "AGM"
+    },
+    "xbrl_probe_url": null,
+    "xbrl_probes": {}
+  }
+]

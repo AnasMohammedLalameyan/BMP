@@ -22,10 +22,12 @@ PROMPTS = Path(__file__).parent / "prompts"
 # key -> (label shown in words, kind)
 FIELDS = {
     "meeting_date": ("Date of meeting", "date"), "notice_date": ("Date of notice", "date"),
+    "meeting_number": ("Meeting number", "meeting_no"),
     "meeting_time": ("Time", "time"), "mode": ("Mode", "mode"), "chairman": ("Chairman", "text"),
     "directors_present": ("Directors present", "text"), "invitees_present": ("Invitees present", "text"),
     "leave_of_absence": ("Leave of absence", "text"), "signing_date": ("Date of signing", "date"),
     "signing_place": ("Place of signing", "text"),
+    "entry_date": ("Date of entry", "date"), 
 }
 
 _MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
@@ -63,6 +65,16 @@ def normalize_date(text: str) -> str | None:
         return _iso(int(m[2]), _MONTHS.index(m[1][:3].lower()) + 1, int(m[3]))
     return None
 
+def normalize_meeting_no(text: str) -> str | None:
+    """'01/2025-26', '1 / 2025 – 26' and '(01/2025-2026)' all become 01/2025-26. The year pair must be consecutive."""
+    t = re.sub(r"(?<![A-Za-z])[Oo](?=\d)", "0", text or "")          # OCR reads 0 as O now and then
+    m = re.search(r"(\d{1,3})\s*/\s*(\d{4})\s*[-–—]\s*(\d{2,4})", t)
+    if not m:
+        return None
+    n, y1, y2 = int(m[1]), int(m[2]), int(m[3][-2:])
+    if (y1 + 1) % 100 != y2:
+        return None                                                   # not a financial-year pair: reject
+    return f"{n:02d}/{y1}-{y2:02d}"
 
 def _one_time(tok: str) -> str | None:
     m = re.fullmatch(r"\s*(\d{1,2})(?:[:.](\d{2}))?\s*([AaPp])\.?\s?[Mm]\.?\s*", tok)
@@ -106,6 +118,8 @@ def normalize(kind: str, value: str) -> str | None:
         return normalize_time(value)
     if kind == "mode":
         return normalize_mode(value)
+    if kind == "meeting_no":
+        return normalize_meeting_no(value)
     return re.sub(r"\s+", " ", value)[:1000]
 
 
@@ -201,7 +215,9 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
         value, hit = max(seen.items(), key=lambda kv: len(kv[1]["passes"]))
         tier = "high" if len(hit["passes"]) == 2 and hit["page"] not in ocr_pages else "check"
         if kind == "text" and _squash(value) not in _squash(unmask(hit["quote"], mapping)):
-            tier = "unverified"                       # the value is not literally in its quote
+            tier = "unverified"  
+        if kind == "meeting_no" and normalize_meeting_no(unmask(hit["quote"], mapping)) != value:
+            tier = "unverified"                     # the value is not literally in its quote
         cur = (current.get(key) or "").strip()
         fields.append({"key": key, "label": label, "proposed": value, "current": cur, "tier": tier,
                        "quote": unmask(hit["quote"], mapping), "page": hit["page"], "ocr": hit["page"] in ocr_pages,

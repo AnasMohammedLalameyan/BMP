@@ -1,0 +1,24 @@
+[
+  {
+    "document_url": "/XBRLFILES/cg.html",
+    "filing_dissemination_datetime": "2020-01-15T10:00:00+05:30",
+    "filing_submission_datetime": "2020-01-15T10:00:00+05:30",
+    "headline": "Corporate Governance",
+    "metadata": {
+      "investor_complaints": "TRUE",
+      "quarter": "2019-12-31T23:59:59+05:30"
+    },
+    "raw_payload": {
+      "filing_date_time": "2020-01-15T10:00:00",
+      "qtr": "December 2019",
+      "qtrid": 100.0,
+      "status": "New",
+      "xbrlurl": "/XBRLFILES/cg.html",
+      "yr": "2019 - 2020"
+    },
+    "xbrl_probe_url": "https://example.test/XBRLFILES/cg.html",
+    "xbrl_probes": {
+      "investor_complaints": "in-capmkt:NoOfInvestorComplaints"
+    }
+  }
+]

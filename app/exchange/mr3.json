@@ -1,0 +1,46 @@
+{
+  "laws": [
+    "The Companies Act, 2013 (the Act) and the rules made thereunder;",
+    "The Securities Contracts (Regulation) Act, 1956 ('SCRA') and the rules made thereunder;",
+    "The Depositories Act, 1996 and the Regulations and Bye-laws framed thereunder;",
+    "Foreign Exchange Management Act, 1999 and the rules and regulations made thereunder to the extent of Foreign Direct Investment, Overseas Direct Investment and External Commercial Borrowings;",
+    "The following Regulations and Guidelines prescribed under the SEBI Act, 1992: (a) SEBI (SAST) Regulations, 2011; (b) SEBI (PIT) Regulations, 2015; (c) SEBI (ICDR) Regulations, 2018; (d) SEBI (Share Based Employee Benefits) Regulations, 2021; (e) SEBI (Issue and Listing of Non-Convertible Securities) Regulations, 2021; (f) SEBI (Registrars to an Issue and Share Transfer Agents) Regulations, 1993; (g) SEBI (Delisting of Equity Shares) Regulations, 2021; (h) SEBI (Buyback of Securities) Regulations, 2018; and (i) SEBI (LODR) Regulations, 2015;",
+    "Secretarial Standards SS-1 and SS-2 issued by the Institute of Company Secretaries of India;",
+    "Such other laws as are specifically applicable to the Company based on its sector / business."
+  ],
+  "verification_points": [
+    { "id": "m01", "text": "Verify correct company name, CIN, registered office address, and financial year-end date." },
+    { "id": "m02", "text": "Confirm place and date of signing are accurate (must match the date of the Board meeting approving the Board's Report)." },
+    { "id": "m03", "text": "UDIN generated and inserted correctly." },
+    { "id": "m04", "text": "Version control — file name includes date/version; only the final approved version labelled “FINAL”." },
+    { "id": "m05", "text": "Formatting — numbering, font and alignment consistent." },
+    { "id": "m06", "text": "Confirm all applicable Acts and Rules (Companies Act, SEBI, FEMA, sector-specific) correctly listed; verify applicability & compliance status." },
+    { "id": "m07", "text": "The Companies Act, 2013 and the rules made thereunder." },
+    { "id": "m08", "text": "The Securities Contracts (Regulation) Act, 1956 and the rules made thereunder." },
+    { "id": "m09", "text": "The Depositories Act, 1996 and the Regulations and Bye-laws framed thereunder." },
+    { "id": "m10", "text": "FEMA, 1999 and rules/regulations to the extent of FDI, ODI and ECB." },
+    { "id": "m11", "text": "SEBI Act regulations — SAST, PIT, ICDR, SBEB, ILDS, RTA, Delisting, Buyback (state reasons where not applicable)." },
+    { "id": "m12", "text": "Verify details of company-specific laws — obtain confirmation of applicability from the client." },
+    { "id": "m13", "text": "Secretarial Standards (SS-1, SS-2)." },
+    { "id": "m14", "text": "Listing Agreement / SEBI (LODR) clauses (if listed)." },
+    { "id": "m15", "text": "Board composition — verify Executive, Non-Executive, Independent and Women Directors; details factually correct." },
+    { "id": "m16", "text": "Changes in Board composition during the review period — verify compliance; if none, confirm accordingly." },
+    { "id": "m17", "text": "Adequate notice for Board Meetings — agenda & notes sent ≥7 days in advance; note shorter-notice cases." },
+    { "id": "m18", "text": "Majority decision-making — dissenting members' views recorded in minutes." },
+    { "id": "m19", "text": "Report any non-compliances as finalised with the client." },
+    { "id": "m20", "text": "Confirm no notice for demand, claims, penalties etc. from statutory/regulatory authorities during the FY (as informed)." },
+    { "id": "m21", "text": "Give details of specific events/actions with major bearing (issues, buy-back, §180 decisions, M&A, foreign collaborations)." },
+    { "id": "m22", "text": "Prepare an MRL wherever confirmations are required from management during the audit." },
+    { "id": "m23", "text": "Verify factual accuracy against supporting documents." },
+    { "id": "m24", "text": "Annexure-1 attached." },
+    { "id": "m25", "text": "Disclaimers as per ICSI guidelines included." },
+    { "id": "m26", "text": "Self-review completed." },
+    { "id": "m27", "text": "Second reviewer confirms accuracy of all data." },
+    { "id": "m28", "text": "All changes post-review tracked and approved." }
+  ],
+  "roles": [
+    { "key": "preparer", "label": "Preparer", "hint": "Maker — drafts the report" },
+    { "key": "reviewer", "label": "Reviewer", "hint": "Checker — verifies working papers" },
+    { "key": "partner", "label": "Partner", "hint": "Signs & issues the MR-3" }
+  ]
+}

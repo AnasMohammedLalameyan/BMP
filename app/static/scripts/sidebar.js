@@ -92,6 +92,5 @@ export function updateChips() {
   if (!o) return;
   chip("directors", o.tiles.directors, "");
   chip("entity:government_filing", o.tiles.overdue_filings, "cnt-warn");
-  chip("activities", o.tiles.open_tasks, o.tiles.overdue_tasks ? "cnt-warn" : "");
   chip("rules", o.rules.action_required, "cnt-warn");
 }

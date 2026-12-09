@@ -21,7 +21,6 @@ NAV = [
         {"view": "overview", "label": "Dashboard Overview"},
         {"view": "masterdata", "label": "Master Data"},
         {"view": "rules", "label": "Applicability Rules"},
-        {"view": "activities", "label": "Activities & Tasks"},
         {"view": "trail", "label": "Activity Log"},
     ]},
     {"id": "company", "title": "Company", "icon": "building", "items": [
@@ -38,6 +37,9 @@ NAV = [
         {"view": "meetings", "label": "Minutes & Meetings"},
         {"entity": "circular_resolution"}, {"entity": "circular_resolution_response"},
         {"entity": "postal_ballot"},
+    ]},
+    {"id": "exchange", "title": "Stock Exchange (BSE / NSE)", "icon": "gov", "items": [
+        {"view": "exchange", "label": "BSE / NSE Filings"},
     ]},
     {"id": "fin", "title": "Financial & Legal", "icon": "fin", "items": [
         {"entity": "government_filing"}, {"entity": "loan_deposit"}, {"entity": "remuneration"},
@@ -363,6 +365,29 @@ ENTITIES: dict[str, dict] = {
     "confirmation": dict(label="Confirmations", singular="Confirmation", write="user",
         list=["subject_type", "subject_id", "requested_by", "confirmed_by", "confirmed_at", "status"],
         search=["subject_type"], label_sql="p.subject_type || ' #' || p.subject_id", order="-id"),
+
+    # ---- Board Meeting drafting (migrations 016-017). Screens live in the Activities Dashboard only, so these
+    #      tables are not in NAV; the generic API still describes and serves them like every other table.
+    "model_resolution": dict(label="Resolution Library", singular="Model resolution", write="admin",
+        list=["title", "category", "kind", "source", "is_builtin"], search=["title", "category", "body"],
+        label_sql="p.title", order="title"),
+    "doc_template": dict(label="Document Templates", singular="Document template", write="admin",
+        list=["doc_kind", "applies_to", "version", "is_active", "filename"], search=["doc_kind", "filename"],
+        label_sql="p.doc_kind || ' v' || p.version", order="doc_kind"),
+    "doc_settings": dict(label="Document Settings", singular="Document settings", write="admin",
+        list=["font", "font_size", "line_spacing", "margin_mm", "signing_place"], search=["font"],
+        label_sql="'Document settings'", order="id"),
+    "company_letterhead": dict(label="Company Letterheads", singular="Letterhead", write="company",
+        list=["company_id", "header_document_id", "footer_document_id", "docx_document_id"], search=[],
+        label_sql="'Letterhead #' || p.id", order="company_id"),
+    "company_venue": dict(label="Saved Venues", singular="Venue", write="company",
+        list=["company_id", "venue"], search=["venue"], label_sql="p.venue", order="venue"),
+    "notice_dispatch": dict(label="Notice Dispatch Records", singular="Notice dispatch", write="company",
+        list=["meeting_id", "recipient_name", "recipient_email", "status", "sent_at", "sandbox"],
+        search=["recipient_name", "recipient_email", "status"], label_sql="p.recipient_name || ' ' || p.status", order="-sent_at"),
+    "meeting_document": dict(label="Meeting Documents", singular="Meeting document", write="company",
+        list=["meeting_id", "doc_kind", "version", "status", "origin", "document_id"], search=["doc_kind", "status"],
+        label_sql="p.doc_kind || ' v' || p.version", order="-id"),
 }
 
 # ---- who sees which rows when the table has no company_id --------------------------------
@@ -401,7 +426,8 @@ SCOPE: dict[str, dict] = {
     **{t: {"type": "global"} for t in (
         "lookup_list", "lookup_value", "document_type", "rule_definition", "role", "permission",
         "role_permission", "activity_template", "step_template", "step_dependency",
-        "step_data_binding", "step_evidence_requirement", "entity_field_registry")},
+        "step_data_binding", "step_evidence_requirement", "entity_field_registry",
+        "model_resolution", "doc_template", "doc_settings")},
 }
 
 # Calculated views the UI exposes, with the label and how a row is scoped to a company.

@@ -12,7 +12,12 @@ DEDICATED = {"company": "Companies page / Master Data", "meeting": "Minutes & Me
              "share_class": "Master Data (capital)", "capital_snapshot": "Master Data (capital)", "capital_event": "Master Data (capital)",
              # one "ODI / ECB / DI / Foreign Investments" tab (test_ui_foreign.py checks the view lists them)
              "odi": "ODI / ECB / DI / Foreign Investments", "ecb": "ODI / ECB / DI / Foreign Investments",
-             "foreign_investment": "ODI / ECB / DI / Foreign Investments"}
+             "foreign_investment": "ODI / ECB / DI / Foreign Investments",
+             # Board Meeting drafting: dedicated screens in the Activities Dashboard (tests/api/test_minutes_drafting_api.py)
+             "model_resolution": "Activities > Resolution Master", "doc_template": "Activities > Document Templates",
+             "doc_settings": "Activities > Document settings", "company_letterhead": "Activities > Letterhead",
+             "company_venue": "Activities > meeting form venue picker", "meeting_document": "Activities > Documents panel",
+             "notice_dispatch": "Activities > Draft notice (send record)"}
 
 
 def db_columns(owner):
@@ -30,7 +35,7 @@ def test_every_database_table_has_a_registry_entry(owner):
     tables = {r["table_name"] for r in owner.execute(
         "SELECT table_name FROM information_schema.tables WHERE table_schema IN ('core','activity','ops') AND table_type = 'BASE TABLE'")}
     assert tables == set(ENTITIES), f"missing: {tables - set(ENTITIES)}, extra: {set(ENTITIES) - tables}"
-    assert len(tables) == 65
+    assert len(tables) == 72
 
 
 def test_meta_lists_every_column_of_every_table_for_an_admin(admin, owner):
@@ -46,7 +51,7 @@ def test_every_foreign_key_dropdown_and_choice_is_described(admin, owner):
     fks = owner.execute("""SELECT c.conrelid::regclass::text AS tbl, a.attname AS col, c.confrelid::regclass::text AS parent
         FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
         WHERE c.contype = 'f' AND c.connamespace::regnamespace::text IN ('core','activity','ops')""").fetchall()
-    assert len(fks) == 123
+    assert len(fks) == 144       # 123 + 16 from the drafting migrations 016-017 + 5 from 019
     for r in fks:
         table, parent = r["tbl"].split(".")[-1], r["parent"].split(".")[-1]
         col = next(c for c in meta["entities"][table]["columns"] if c["name"] == r["col"])

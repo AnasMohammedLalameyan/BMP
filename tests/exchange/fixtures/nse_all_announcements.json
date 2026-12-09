@@ -1,0 +1,46 @@
+{
+  "api_method": "corporate-announcements",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "seq_id": "100000001",
+      "desc": "Loss of Share Certificates",
+      "attchmntText": "Company has informed about loss of share certificates",
+      "attchmntFile": "https://nsearchives.nseindia.com/corporate/LOSS_15072024100000.pdf",
+      "dt": "15072024100000",
+      "an_dt": "15-Jul-2024 10:00:00",
+      "sm_name": "Test Co"
+    },
+    {
+      "seq_id": "100000002",
+      "desc": "Scheme of Arrangement",
+      "attchmntText": "Draft scheme of arrangement filed with the exchange",
+      "attchmntFile": "https://nsearchives.nseindia.com/corporate/SCHEME_01082024110000.pdf",
+      "dt": "01082024110000",
+      "an_dt": "01-Aug-2024 11:00:00",
+      "sm_name": "Test Co"
+    },
+    {
+      "seq_id": "100000003",
+      "desc": "Copy of Newspaper Publication",
+      "attchmntText": "Newspaper advertisement under Regulation 47",
+      "attchmntFile": "https://nsearchives.nseindia.com/corporate/NEWS_20052024093000.pdf",
+      "dt": "20052024093000",
+      "an_dt": "20-May-2024 09:30:00",
+      "sm_name": "Test Co"
+    },
+    {
+      "seq_id": "100000004",
+      "desc": "Analysts/Institutional Investor Meet/Con. Call Updates",
+      "attchmntText": "Intimation of analyst / investor meet",
+      "attchmntFile": "https://nsearchives.nseindia.com/corporate/ANALYST_10062024140000.pdf",
+      "dt": "10062024140000",
+      "an_dt": "10-Jun-2024 14:00:00",
+      "sm_name": "Test Co"
+    }
+  ],
+  "source_id": "nse_all_announcements"
+}

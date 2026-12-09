@@ -1,0 +1,16 @@
+{
+  "api_method": "postalBallot",
+  "exchange": "NSE",
+  "provenance": "synthetic",
+  "recorded_at": null,
+  "recorded_from": null,
+  "records": [
+    {
+      "attachment": "https://nse/ballot.pdf",
+      "bdt": "31-Mar-2020",
+      "date": "15-Jan-2020 10:00:00",
+      "type": "AGM"
+    }
+  ],
+  "source_id": "nse_postal_ballot"
+}

@@ -1,0 +1,1653 @@
+[
+  {
+    "id": "bse_financial_results",
+    "exchange": "BSE",
+    "document_name": "Financial Results",
+    "category": "Result",
+    "subcategory": "Financial Results",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the financial quarter of this document. Only return one of the following: 'YYYY-03-31T23:59:59', 'YYYY-06-30T23:59:59', 'YYYY-09-30T23:59:59', 'YYYY-12-31T23:59:59', or 'None'.",
+        "result_key": "quarter",
+        "page_start": 0,
+        "page_end": 0
+      },
+      {
+        "prompt": "Give the date of the board meeting mentioned in this document as 'YYYY-MM-DD'. If no date is mentioned, return 'None'.",
+        "result_key": "meeting_date",
+        "page_start": 0,
+        "page_end": 0
+      },
+      {
+        "prompt": "If this document includes a Limited Review Report, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "limited_review_report",
+        "page_start": 0,
+        "page_end": -1
+      },
+      {
+        "prompt": "If this document includes the auditor's report (a full statutory audit), as opposed to a limited review report, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "audit_report",
+        "page_start": 0,
+        "page_end": -1
+      }
+    ],
+    "emits": [
+      "audit_report",
+      "limited_review_report",
+      "meeting_date",
+      "quarter"
+    ]
+  },
+  {
+    "id": "bse_board_meeting_outcome",
+    "exchange": "BSE",
+    "document_name": "Board Meeting Outcome",
+    "category": "Board Meeting",
+    "subcategory": "Outcome of Board Meeting",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date of the board meeting outcome announcement mentioned in this document as 'YYYY-MM-DD'. If no date is mentioned, return 'None'.",
+        "result_key": "meeting_date",
+        "page_start": 0,
+        "page_end": 0
+      },
+      {
+        "prompt": "Give the date and time of the end of the board meeting or result approval time mentioned in this document as 'YYYY-MM-DDTHH:MM:SS'. If no date and time is mentioned, return 'None'.",
+        "result_key": "meeting_datetime",
+        "page_start": 0,
+        "page_end": 1
+      },
+      {
+        "prompt": "If this board meeting discussed financial results, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "has_financial_results",
+        "page_start": 0,
+        "page_end": 1
+      },
+      {
+        "prompt": "If this board meeting did not discuss financial results, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "no_financial_results",
+        "page_start": 0,
+        "page_end": 1
+      }
+    ],
+    "emits": [
+      "has_financial_results",
+      "meeting_date",
+      "meeting_datetime",
+      "no_financial_results"
+    ]
+  },
+  {
+    "id": "bse_board_meeting_intimation",
+    "exchange": "BSE",
+    "document_name": "Board Meeting Intimation",
+    "category": "Board Meeting",
+    "subcategory": "Board Meeting",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date of the board meeting mentioned in this document as 'YYYY-MM-DD'. If no date is mentioned, return 'None'.",
+        "result_key": "meeting_date",
+        "page_start": 0,
+        "page_end": 0
+      }
+    ],
+    "emits": [
+      "meeting_date"
+    ]
+  },
+  {
+    "id": "bse_secretarial_audit_report",
+    "exchange": "BSE",
+    "document_name": "Secretarial Audit Report",
+    "category": "Company Update",
+    "subcategory": "Reg.24(A)-Annual Secretarial Compliance",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date of the end of the financial year mentioned in this document as: 'YYYY-03-31T23:59:59'. If no year is mentioned, return 'None'.",
+        "result_key": "year",
+        "page_start": 0,
+        "page_end": 0
+      }
+    ],
+    "emits": [
+      "year"
+    ]
+  },
+  {
+    "id": "bse_credit_rating",
+    "exchange": "BSE",
+    "document_name": "Credit Rating",
+    "category": "Company Update",
+    "subcategory": "Credit Rating",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date of the end of the financial year when the credit rating was reviewed as: 'YYYY-03-31T23:59:59'. If no year is mentioned, return 'None'.",
+        "result_key": "year",
+        "page_start": 0,
+        "page_end": 0
+      }
+    ],
+    "emits": [
+      "year"
+    ]
+  },
+  {
+    "id": "bse_shareholding_pattern",
+    "exchange": "BSE",
+    "document_name": "Shareholding Pattern",
+    "endpoint": {
+      "path": "SHPQNewFormat",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "filing_date_time"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [
+        {
+          "rule": "month_year_last_day",
+          "key": "quarter",
+          "field": "qtr",
+          "format": "%B %Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [
+      {
+        "type": "xbrl_probe",
+        "key": "significant_beneficial_owner",
+        "tag": "in-bse-shp:WhetherTheListedEntityHasAnySignificantBeneficialOwner",
+        "url_field": "xbrlurl"
+      }
+    ],
+    "emits": [
+      "quarter",
+      "significant_beneficial_owner"
+    ]
+  },
+  {
+    "id": "bse_corporate_governance",
+    "exchange": "BSE",
+    "document_name": "Corporate Governance",
+    "endpoint": {
+      "path": "Integratedfiledata",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "filing_date_time"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [
+        {
+          "rule": "month_year_last_day",
+          "key": "quarter",
+          "field": "qtr",
+          "format": "%B %Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [
+      {
+        "type": "xbrl_probe",
+        "key": "investor_complaints",
+        "tag": "in-capmkt:NoOfInvestorComplaints",
+        "url_field": "xbrlurl"
+      }
+    ],
+    "emits": [
+      "investor_complaints",
+      "quarter"
+    ]
+  },
+  {
+    "id": "bse_related_party_transactions",
+    "exchange": "BSE",
+    "document_name": "Related Party Transactions",
+    "endpoint": {
+      "path": "XbrlRelatedPartyTrans",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "filing_date_time"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [
+        {
+          "rule": "month_year_last_day",
+          "key": "half_year",
+          "field": "qtr",
+          "format": "%b %Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "half_year"
+    ]
+  },
+  {
+    "id": "bse_ascr",
+    "exchange": "BSE",
+    "document_name": "ASCR",
+    "endpoint": {
+      "path": "XbrlAscrDetails",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "xbrldate"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [
+        {
+          "rule": "fy_from_year_range",
+          "key": "year",
+          "field": "yr",
+          "part": 1
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "year"
+    ]
+  },
+  {
+    "id": "bse_annual_report",
+    "exchange": "BSE",
+    "document_name": "Annual Report",
+    "endpoint": {
+      "path": "AnnualReport_New",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "Fld_AuthoriseDate"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "PDFDownload",
+        "strip_prefix": "https://www.bseindia.com"
+      },
+      "period": [
+        {
+          "rule": "fy_from_year",
+          "key": "year",
+          "field": "Year"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Is an auditor's report included in the document? Only return one of the following: if yes, 'TRUE', if no, 'FALSE'.",
+        "result_key": "auditors_report"
+      },
+      {
+        "prompt": "Find the 'Consolidated statement of profit and loss' section in the document. Extract the value for 'Revenue from operations'. Divide the value by 10. Take the minimum of that value and 10000",
+        "result_key": "10_annual_consolidated_turnover"
+      }
+    ],
+    "emits": [
+      "10_annual_consolidated_turnover",
+      "auditors_report",
+      "year"
+    ]
+  },
+  {
+    "id": "bse_financial_statements",
+    "exchange": "BSE",
+    "document_name": "Financial Statements",
+    "endpoint": {
+      "path": "Integratedfinancedata",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "filing_date_time"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [],
+      "filters": [],
+      "flags": [],
+      "hook": "bse_financial_statements"
+    },
+    "enrichments": [
+      {
+        "type": "xbrl_probe",
+        "key": "cash_flow_statement",
+        "tag": "in-capmkt:TypeOfCashFlowStatement",
+        "url_field": "xbrlurl"
+      }
+    ],
+    "emits": [
+      "quarter",
+      "half_year",
+      "year",
+      "consolidated",
+      "cash_flow_statement"
+    ]
+  },
+  {
+    "id": "bse_newspaper_publication",
+    "exchange": "BSE",
+    "document_name": "Newspaper Publication",
+    "category": "Company Update",
+    "subcategory": "Newspaper Publication",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "If this document is related to the AGM, return the date of the AGM as 'YYYY-MM-DD'. If not, return 'None'.",
+        "result_key": "agm_date"
+      },
+      {
+        "prompt": "If this document is related to the EGM, return the date of the EGM as 'YYYY-MM-DD'. If not, return 'None'.",
+        "result_key": "egm_date"
+      },
+      {
+        "prompt": "If this document is related to the AGM and the dispatch of the annual report is mentioned, return 'TRUE', else 'None'.",
+        "result_key": "agm_post_dispatch"
+      },
+      {
+        "prompt": "If this document is related to the AGM and the dispatch of the annual report is not mentioned, return 'TRUE', else 'None'.",
+        "result_key": "agm_pre_dispatch"
+      }
+    ],
+    "emits": [
+      "agm_date",
+      "agm_post_dispatch",
+      "agm_pre_dispatch",
+      "egm_date"
+    ]
+  },
+  {
+    "id": "bse_agm",
+    "exchange": "BSE",
+    "document_name": "AGM",
+    "category": "AGM/EGM",
+    "subcategory": "AGM",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date and time of the AGM mentioned in this document as 'YYYY-MM-DDTHH:MM:SS'. If no date is mentioned, return 'None'.",
+        "result_key": "agm_datetime",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "Give the date of the AGM mentioned in this document as 'YYYY-MM-DD'. If no date is mentioned, return 'None'.",
+        "result_key": "agm_date",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "Give the end year of the annual report mentioned in this document as 'YYYY-03-31T23:59:59'. If no year is mentioned, return 'None'.",
+        "result_key": "year",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is a notice of an AGM, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "is_notice",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is a notice of an AGM and there are at least 30 days between the date of the notice and the cutoff of e-voting, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "has_30_days_notice",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is the voting results of an AGM, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "is_voting_results",
+        "page_start": 0,
+        "page_end": 5
+      }
+    ],
+    "emits": [
+      "agm_date",
+      "agm_datetime",
+      "has_30_days_notice",
+      "is_notice",
+      "is_voting_results",
+      "year"
+    ]
+  },
+  {
+    "id": "bse_dividends",
+    "exchange": "BSE",
+    "document_name": "Dividends",
+    "endpoint": {
+      "path": "CorporateAction",
+      "params": {
+        "scripcode": "{identifier}"
+      },
+      "envelope": [
+        "Table2"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "Ex_date",
+        "format": "%d %b %Y"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": null,
+      "period": [
+        {
+          "rule": "datetime",
+          "key": "dividend_date"
+        },
+        {
+          "rule": "fy_from_datetime",
+          "key": "year"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "dividend_date",
+      "year"
+    ]
+  },
+  {
+    "id": "bse_insider_trading",
+    "exchange": "BSE",
+    "document_name": "Insider Trading",
+    "endpoint": {
+      "path": "InsiderTrade15",
+      "params": {
+        "fromdt": "{start_date:%d/%m/%Y}",
+        "pageno": 1,
+        "scripcode": "{identifier}",
+        "todt": "{end_date:%d/%m/%Y}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "Fld_LetterDate"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlurl"
+      },
+      "period": [],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": []
+  },
+  {
+    "id": "bse_reg30",
+    "exchange": "BSE",
+    "document_name": "Regulation 30",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "{category}",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "{subcategory}"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [],
+      "filters": [
+        {
+          "type": "field_contains",
+          "field": "NEWSSUB",
+          "value": "regulation 30"
+        }
+      ],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": []
+  },
+  {
+    "id": "bse_all_announcements",
+    "exchange": "BSE",
+    "document_name": "Corporate Announcement",
+    "endpoint": {
+      "path": "AnnSubCategoryGetData",
+      "params": {
+        "pageno": 1,
+        "strCat": "-1",
+        "strPrevDate": "{start_date:%Y%m%d}",
+        "strScrip": "{identifier}",
+        "strSearch": "A",
+        "strToDate": "{end_date:%Y%m%d}",
+        "strType": "C",
+        "subcategory": "-1"
+      },
+      "envelope": [
+        "Table"
+      ],
+      "pagination": {
+        "strategy": "bse_rowcount",
+        "param": "pageno",
+        "count_path": [
+          "Table1",
+          0,
+          "ROWCNT"
+        ],
+        "page_size": 50
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "News_submission_dt"
+      },
+      "disseminated_at": {
+        "field": "DissemDT"
+      },
+      "document_url": {
+        "field": "ATTACHMENTNAME",
+        "prefix": "/xml-data/corpfiling/AttachHis/"
+      },
+      "period": [
+        {
+          "rule": "copy_field",
+          "key": "news_id",
+          "field": "NEWSID",
+          "optional": true
+        },
+        {
+          "rule": "copy_field",
+          "key": "category",
+          "field": "CATEGORYNAME",
+          "optional": true
+        },
+        {
+          "rule": "copy_field",
+          "key": "subcategory",
+          "field": "SUBCATNAME",
+          "optional": true
+        },
+        {
+          "rule": "copy_field",
+          "key": "headline",
+          "field": "HEADLINE",
+          "optional": true
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "category",
+      "headline",
+      "news_id",
+      "subcategory"
+    ]
+  },
+  {
+    "id": "nse_board_meeting",
+    "exchange": "NSE",
+    "document_name": "Board Meeting",
+    "endpoint": {
+      "path": "corporate-board-meetings",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "bm_date",
+        "format": "%d-%b-%Y"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "attachment"
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "meeting_date",
+          "field": "bm_date",
+          "format": "%d-%b-%Y",
+          "end_of_day": false
+        }
+      ],
+      "filters": [],
+      "flags": [
+        {
+          "type": "contains",
+          "field": "bm_purpose",
+          "value": "intimation",
+          "key": "intimation"
+        },
+        {
+          "type": "contains",
+          "field": "bm_purpose",
+          "value": "financial results",
+          "key": "has_financial_results",
+          "else_key": "no_financial_results"
+        }
+      ]
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date and time of the end of the board meeting or result approval time mentioned in this document as 'YYYY-MM-DDTHH:MM:SS'. If no date and time is mentioned, return 'None'.",
+        "result_key": "meeting_datetime",
+        "page_start": 0,
+        "page_end": 1
+      }
+    ],
+    "emits": [
+      "has_financial_results",
+      "intimation",
+      "meeting_date",
+      "meeting_datetime",
+      "no_financial_results"
+    ]
+  },
+  {
+    "id": "nse_annual_report",
+    "exchange": "NSE",
+    "document_name": "Annual Report",
+    "endpoint": {
+      "path": "annual-reports",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "broadcast_dttm"
+      },
+      "disseminated_at": {
+        "field": "disseminationDateTime"
+      },
+      "document_url": {
+        "field": "fileName"
+      },
+      "period": [
+        {
+          "rule": "fy_from_year",
+          "key": "year",
+          "field": "toYr"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Is an auditor's report included in the document? Only return one of the following: if yes, 'TRUE', if no, 'None'.",
+        "result_key": "auditors_report"
+      },
+      {
+        "prompt": "Find the 'Consolidated statement of profit and loss' section in the document. Extract the value for 'Revenue from operations'. Divide the value by 10. Take the minimum of that value and 10000",
+        "result_key": "10_annual_consolidated_turnover"
+      }
+    ],
+    "emits": [
+      "10_annual_consolidated_turnover",
+      "auditors_report",
+      "year"
+    ]
+  },
+  {
+    "id": "nse_credit_rating",
+    "exchange": "NSE",
+    "document_name": "Credit Rating",
+    "endpoint": {
+      "path": "credit-rating-sdd-reg30",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "broadcastDateTime",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": {
+        "field": "disseminationDate",
+        "format": [
+          "%d-%b-%Y %H:%M:%S",
+          "%d-%b-%Y"
+        ]
+      },
+      "document_url": {
+        "field": "detailsOfRatingLink"
+      },
+      "period": [
+        {
+          "rule": "fy_from_datetime",
+          "key": "year"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "year"
+    ]
+  },
+  {
+    "id": "nse_all_announcements",
+    "exchange": "NSE",
+    "document_name": "Corporate Announcement",
+    "endpoint": {
+      "path": "corporate-announcements",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}",
+        "from_date": "{start_date:%d-%m-%Y}",
+        "to_date": "{end_date:%d-%m-%Y}",
+        "reqXbrl": "false"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "dt",
+        "format": "%d%m%Y%H%M%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "attchmntFile"
+      },
+      "period": [
+        {
+          "rule": "copy_field",
+          "key": "news_id",
+          "field": "seq_id",
+          "optional": true
+        },
+        {
+          "rule": "copy_field",
+          "key": "subcategory",
+          "field": "desc",
+          "optional": true
+        },
+        {
+          "rule": "copy_field",
+          "key": "headline",
+          "field": "attchmntText",
+          "optional": true
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "headline",
+      "news_id",
+      "subcategory"
+    ]
+  },
+  {
+    "id": "nse_ascr",
+    "exchange": "NSE",
+    "document_name": "ASCR",
+    "endpoint": {
+      "path": "secretarial-camp",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "scBroadcastDate",
+        "format": "%d-%b-%Y %H:%M"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "fields": ["scAttachment", "scXbrl"]
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "year",
+          "field": "scToDate",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "year"
+    ]
+  },
+  {
+    "id": "nse_shareholding_pattern",
+    "exchange": "NSE",
+    "document_name": "Shareholding Pattern",
+    "endpoint": {
+      "path": "corporate-share-holdings-master",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "broadcastDate",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrl"
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "quarter",
+          "field": "date",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [
+      {
+        "type": "xbrl_probe",
+        "key": "significant_beneficial_owner",
+        "tag": "in-bse-shp:WhetherTheListedEntityHasAnySignificantBeneficialOwner",
+        "url_field": "xbrl"
+      }
+    ],
+    "emits": [
+      "quarter",
+      "significant_beneficial_owner"
+    ]
+  },
+  {
+    "id": "nse_financial_statements",
+    "exchange": "NSE",
+    "document_name": "Financial Statements",
+    "endpoint": {
+      "path": "integrated-filing-results",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}",
+        "type": "Integrated Filing- Financials"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": {
+        "strategy": "nse_total_count",
+        "param": "page",
+        "count_field": "totalCount",
+        "size_param": "size",
+        "page_size": 20
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "creation_Date",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "fields": ["ixbrl", "xbrl"]
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "quarter",
+          "field": "qe_Date",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": [
+        {
+          "type": "equals",
+          "field": "consolidated",
+          "value": "consolidated",
+          "key": "consolidated",
+          "ignore_case": true,
+          "strip": true,
+          "emit_false": true
+        }
+      ],
+      "hook": "nse_financial_statements"
+    },
+    "enrichments": [
+      {
+        "type": "xbrl_probe",
+        "key": "cash_flow_statement",
+        "tag": "in-capmkt:TypeOfCashFlowStatement",
+        "url_field": "xbrl",
+        "absolute": true
+      }
+    ],
+    "emits": [
+      "quarter",
+      "half_year",
+      "consolidated",
+      "cash_flow_statement"
+    ]
+  },
+  {
+    "id": "nse_corporate_governance",
+    "exchange": "NSE",
+    "document_name": "Corporate Governance",
+    "endpoint": {
+      "path": "integrated-filing-results",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}",
+        "type": "Integrated Filing- Governance"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": {
+        "strategy": "nse_total_count",
+        "param": "page",
+        "count_field": "totalCount",
+        "size_param": "size",
+        "page_size": 20
+      }
+    },
+    "record": {
+      "submitted_at": {
+        "field": "broadcast_Date",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "fields": ["ixbrl", "xbrl"]
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "quarter",
+          "field": "qe_Date",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "quarter"
+    ]
+  },
+  {
+    "id": "nse_investor_complaints",
+    "exchange": "NSE",
+    "document_name": "Investor Complaints",
+    "endpoint": {
+      "path": "investor-complaints",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "broadcastDate",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrl"
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "quarter",
+          "field": "date",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "quarter"
+    ]
+  },
+  {
+    "id": "nse_related_party_transactions",
+    "exchange": "NSE",
+    "document_name": "Related Party Transactions",
+    "endpoint": {
+      "path": "related-party-transactions-master",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}",
+        "period_ended": "all"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "submissionDate",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "xbrlLink"
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "half_year",
+          "field": "periodEndDate",
+          "format": "%d-%b-%Y"
+        }
+      ],
+      "filters": [],
+      "flags": []
+    },
+    "enrichments": [],
+    "emits": [
+      "half_year"
+    ]
+  },
+  {
+    "id": "nse_postal_ballot",
+    "exchange": "NSE",
+    "document_name": "Postal Ballot",
+    "endpoint": {
+      "path": "postal-ballot",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}"
+      },
+      "envelope": [
+        "data"
+      ],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "date",
+        "format": "%d-%b-%Y %H:%M:%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "attachment"
+      },
+      "period": [
+        {
+          "rule": "date_field",
+          "key": "meeting_date",
+          "field": "bdt",
+          "format": "%d-%b-%Y",
+          "end_of_day": false
+        },
+        {
+          "rule": "date_field",
+          "key": "agm_egm_date",
+          "field": "bdt",
+          "format": "%d-%b-%Y",
+          "output": "%Y-%m-%d"
+        }
+      ],
+      "filters": [
+        {
+          "type": "field_in",
+          "field": "type",
+          "values": [
+            "AGM",
+            "EGM"
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "type": "equals",
+          "field": "type",
+          "value": "AGM",
+          "key": "agm",
+          "emit_false": true
+        },
+        {
+          "type": "equals",
+          "field": "type",
+          "value": "EGM",
+          "key": "egm",
+          "emit_false": true
+        }
+      ]
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "Give the date and time of the AGM/EGM mentioned in this document as 'YYYY-MM-DDTHH:MM:SS'. If no date is mentioned, return 'None'.",
+        "result_key": "agm_egm_datetime",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "Give the end year of the annual report mentioned in this document as 'YYYY-03-31T23:59:59'. If no year is mentioned, return 'None'.",
+        "result_key": "year",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is a notice of an AGM/EGM, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "is_notice",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is a notice of an AGM/EGM and there are at least 30 days between the date of the notice and the cutoff of e-voting, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "has_30_days_notice",
+        "page_start": 0,
+        "page_end": 5
+      },
+      {
+        "prompt": "If this document is the voting results of an AGM/EGM, return 'TRUE'. Otherwise, return 'None'.",
+        "result_key": "is_voting_results",
+        "page_start": 0,
+        "page_end": 5
+      }
+    ],
+    "emits": [
+      "agm",
+      "agm_egm_date",
+      "agm_egm_datetime",
+      "egm",
+      "has_30_days_notice",
+      "is_notice",
+      "is_voting_results",
+      "meeting_date",
+      "year"
+    ]
+  },
+  {
+    "id": "nse_newspaper_publication",
+    "exchange": "NSE",
+    "document_name": "Newspaper Publication",
+    "category": "Copy of Newspaper Publication",
+    "endpoint": {
+      "path": "corporate-announcements",
+      "params": {
+        "index": "{index}",
+        "symbol": "{identifier}",
+        "issuer": "{name}",
+        "from_date": "{start_date:%d-%m-%Y}",
+        "to_date": "{end_date:%d-%m-%Y}",
+        "reqXbrl": "false"
+      },
+      "envelope": [],
+      "pagination": null
+    },
+    "record": {
+      "submitted_at": {
+        "field": "dt",
+        "format": "%d%m%Y%H%M%S"
+      },
+      "disseminated_at": "same_as_submitted",
+      "document_url": {
+        "field": "attchmntFile"
+      },
+      "period": [],
+      "filters": [
+        {
+          "type": "field_equals",
+          "field": "desc",
+          "value": "{category}"
+        }
+      ],
+      "flags": []
+    },
+    "enrichments": [],
+    "ai": [
+      {
+        "prompt": "If this document is related to the AGM/EGM, return the date of the AGM/EGM as 'YYYY-MM-DD'. If not, return 'None'.",
+        "result_key": "agm_egm_date"
+      },
+      {
+        "prompt": "If this document is related to the AGM/EGM and the dispatch of the annual report is mentioned, return 'TRUE', else 'None'.",
+        "result_key": "agm_egm_post_dispatch"
+      },
+      {
+        "prompt": "If this document is related to the AGM/EGM and the dispatch of the annual report is not mentioned, return 'TRUE', else 'None'.",
+        "result_key": "agm_egm_pre_dispatch"
+      }
+    ],
+    "emits": [
+      "agm_egm_date",
+      "agm_egm_post_dispatch",
+      "agm_egm_pre_dispatch"
+    ]
+  }
+]

@@ -4572,6 +4572,867 @@
       ]
     },
     {
+      "name": "Board Meeting drafting (Activities Dashboard; needs migrations 016-018 and the docket loaded)",
+      "item": [
+        {
+          "name": "Resolution library: search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resolutions?q=statutory auditor&limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "resolutions"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "statutory auditor"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Library hits', () => pm.expect(j.resolutions.length).to.be.above(0));",
+                  "pm.collectionVariables.set('resolutionId', String(j.resolutions[0].id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resolution as an agenda item (both preambles)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resolutions/{{resolutionId}}/agenda-item",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "resolutions",
+                "{{resolutionId}}",
+                "agenda-item"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Notice and minutes preambles', () => { pm.expect(j.item.notice_preamble).to.be.a('string'); pm.expect(j.item.minutes_preamble).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Standard agenda items for a new Board meeting",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/0/agenda/standard-items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "0",
+                "agenda",
+                "standard-items"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": \"{{companyId}}\",\n  \"register\": \"board\",\n  \"meeting_date\": \"2026-07-08\",\n  \"meeting_number\": \"02/2026-27\",\n  \"agenda\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Items added, any other matter last', () => { pm.expect(j.added).to.be.above(5); pm.expect(j.agenda[j.agenda.length - 1].text).to.match(/^Any other matter/); });",
+                  "pm.collectionVariables.set('draftAgenda', JSON.stringify(j.agenda));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create a Board meeting with that agenda",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/minutes/board?company_id={{companyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "minutes",
+                "board"
+              ],
+              "query": [
+                {
+                  "key": "company_id",
+                  "value": "{{companyId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meeting_date\": \"2026-07-08\",\n  \"notice_date\": \"2026-06-30\",\n  \"meeting_time\": \"11:00 AM to 12:30 PM\",\n  \"mode\": \"Physical\",\n  \"meeting_number\": \"02/2026-27\",\n  \"agenda\": {{draftAgenda}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.collectionVariables.set('draftMeetingId', String(j.meeting.meeting_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Conflict warnings for the saved agenda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/conflicts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "conflicts"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('A list', () => pm.expect(j.warnings).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Documents panel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "documents"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Board documents listed', () => pm.expect(j.documents.map(d => d.doc_kind)).to.include.members(['notice', 'agenda', 'attendance', 'minutes']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generate the Notice & Agenda",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/documents/notice/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "documents",
+                "notice",
+                "generate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Version 1, draft', () => { pm.expect(j.document.version).to.eql(1); pm.expect(j.document.status).to.eql('Draft'); });",
+                  "pm.collectionVariables.set('meetingDocId', String(j.document.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download the Notice (.docx)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meeting-documents/{{meetingDocId}}/download?format=docx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meeting-documents",
+                "{{meetingDocId}}",
+                "download"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "docx"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('A Word file', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('wordprocessingml'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview the Notice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meeting-documents/{{meetingDocId}}/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meeting-documents",
+                "{{meetingDocId}}",
+                "preview"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Notes to agenda present', () => pm.expect(j.html).to.include('DETAILED NOTES TO AGENDA'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Review the Notice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meeting-documents/{{meetingDocId}}/review",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meeting-documents",
+                "{{meetingDocId}}",
+                "review"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Findings with references', () => j.findings.forEach(f => pm.expect(f.ref).to.be.a('string')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Draft notice: what would be sent (sends nothing)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/notice/prepare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "notice",
+                "prepare"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formats\": [\n    \"pdf\"\n  ],\n  \"include_forms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Blocked until the Notice is approved', () => pm.expect(j.blocked.map(b => b.code)).to.include('not_approved'));",
+                  "pm.test('Recipients listed', () => pm.expect(j.recipients).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Draft notice: proof-of-dispatch history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/notice/dispatches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "notice",
+                "dispatches"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('A list', () => pm.expect(j.dispatches).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send the Notice for review (maker)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meeting-documents/{{meetingDocId}}/send-for-review",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meeting-documents",
+                "{{meetingDocId}}",
+                "send-for-review"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Under review', () => pm.expect(j.document.status).to.eql('Under review'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "The maker cannot approve their own document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meeting-documents/{{meetingDocId}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meeting-documents",
+                "{{meetingDocId}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approve\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 403', () => pm.response.to.have.status(403));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Board Meeting pack",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/meetings/{{draftMeetingId}}/pack",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "meetings",
+                "{{draftMeetingId}}",
+                "pack"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Pack recorded', () => pm.expect(j.document.doc_kind).to.eql('pack'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Document settings (typography and wording)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/doc-settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "doc-settings"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('12 wording boxes', () => pm.expect(j.wording.length).to.eql(12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Document templates and fill-in tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/doc-templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "doc-templates"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Tags listed', () => pm.expect(j.tokens.length).to.be.above(40));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Letterhead of the company",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/companies/{{companyId}}/letterhead",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                "{{companyId}}",
+                "letterhead"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Applies to notice, agenda, attendance', () => pm.expect(j.applies_to).to.eql(['agenda', 'attendance', 'notice']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Saved venues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/companies/{{companyId}}/venues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "companies",
+                "{{companyId}}",
+                "venues"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('A list', () => pm.expect(j.venues).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compliance calendar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/calendar?company_id={{companyId}}&from=2026-07-01&to=2026-11-30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "calendar"
+              ],
+              "query": [
+                {
+                  "key": "company_id",
+                  "value": "{{companyId}}"
+                },
+                {
+                  "key": "from",
+                  "value": "2026-07-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-11-30"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Meeting and its due dates', () => pm.expect(j.events.map(e => e.kind)).to.include.members(['meeting', 'signing_due']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Documents waiting for my check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/drafting/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "drafting",
+                "reviews"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('A list', () => pm.expect(j.reviews).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search meetings and agenda text",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/drafting/search?q=quorum",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "drafting",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "quorum"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }",
+                  "pm.test('Results', () => pm.expect(j.results).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Archive the test meeting",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/entities/meeting/{{draftMeetingId}}/archive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "entities",
+                "meeting",
+                "{{draftMeetingId}}",
+                "archive"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "let j = {}; try { j = pm.response.json(); } catch (e) { /* not JSON */ }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "13 Sign out",
       "item": [
         {
