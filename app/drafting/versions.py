@@ -3,6 +3,7 @@ returned as runs the screen colours (green added, red struck-through removed).""
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 
 MAX_TOKENS = 4000
 
@@ -54,3 +55,20 @@ def word_diff(old: str, new: str) -> dict:
         push("ins" if b[j].strip() else "same", b[j])
         j += 1
     return {"too_large": False, "runs": runs, "added": added, "removed": removed}
+
+
+def line_diff(old: str, new: str) -> dict:
+    """word_diff for a document of any length: lines that are the same are matched first, and only the changed ones are compared
+    word by word (a very long changed passage is shown whole, as removed and added)."""
+    a, b, runs, added, removed = (old or "").splitlines(True), (new or "").splitlines(True), [], 0, 0
+    for op, a0, a1, b0, b1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        x, y = "".join(a[a0:a1]), "".join(b[b0:b1])
+        if op == "equal":
+            runs.append({"op": "same", "text": x})
+        elif max(len(x.split()), len(y.split())) > 700:
+            runs += [{"op": "del", "text": x}, {"op": "ins", "text": y}]
+            removed, added = removed + len(x.split()), added + len(y.split())
+        else:
+            d = word_diff(x, y)
+            runs, added, removed = runs + d["runs"], added + d["added"], removed + d["removed"]
+    return {"too_large": False, "runs": [r for r in runs if r["text"]], "added": added, "removed": removed}

@@ -1,0 +1,3 @@
+# version: 1
+Write a short, polite and plain covering message (two to four sentences) for an e-mail that a company sends with documents about its private placement of securities. You are told only who receives it and what it must say.
+It must start with "Dear {recipient_name}," on its own line. Do not state any date, amount, number, price, name of a company or section of a law: those are added below the message by the system. Do not promise returns, do not recommend investing and do not press the reader to act. Never use square brackets or any fill-in other than {recipient_name}. Do not sign the message.

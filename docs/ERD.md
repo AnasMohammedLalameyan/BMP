@@ -1011,3 +1011,68 @@ erDiagram
 ```
 
 Migration 019 adds `core.notice_dispatch`: proof of dispatch of a meeting notice, one row per recipient per send.
+
+## Private Placement (migration 020)
+
+```mermaid
+erDiagram
+    company ||--o{ private_placement : "company_id"
+    activity_instance ||--|| private_placement : "activity_instance_id (its checklist)"
+    meeting ||--o{ private_placement : "board / general / allotment meeting"
+    private_placement ||--o{ placement_allottee : "placement_id"
+    private_placement ||--o{ placement_required_document : "placement_id"
+    private_placement ||--o{ placement_document : "placement_id (generated versions, stage 2)"
+    placement_allottee ||--o{ placement_document : "allottee_id"
+    document ||--o{ placement_required_document : "document_id"
+    app_user ||--o{ task_instance : "assigned_to"
+```
+
+The 13 steps are ordinary `ops.task_instance` rows of the template `PRIVATE_PLACEMENT`. Proposed allottees are written to
+`core.shareholder` and `core.allotment` only when the posting is confirmed. Migration 021 adds the answered statements of fact to `private_placement`
+(`disclosures`, `disclosures_confirmed_by` -> `app_user`) and `source_hash` to `placement_document`. A document sent for review is an
+`ops.confirmation` with `subject_type` = `placement_document`.
+
+Migration 022 adds `official_request`, `official_by` (-> `app_user`), `official_at` to `private_placement` and `allotment_id`
+(-> `core.allotment`) to `placement_allottee`. Posting is an `ops.confirmation` with `subject_type` = `placement_allotment`; confirming it writes
+`core.shareholder`, `core.allotment`, `core.shareholding` and one `core.capital_event`. Two triggers then lock the terms and the allottees.
+
+## IPO Due Diligence (migration 023)
+
+```mermaid
+erDiagram
+    company ||--o{ ipo_engagement : "company_id"
+    ipo_engagement ||--o{ ipo_requirement : "engagement_id"
+    ipo_requirement ||--o{ ipo_requirement_document : "requirement_id"
+    document ||--o{ ipo_requirement_document : "document_id"
+```
+
+`ipo_requirement` and `ipo_requirement_document` also carry `company_id`, for row-level security.
+
+Migration 024 adds the share capital certificate:
+
+```mermaid
+erDiagram
+    ipo_engagement ||--o| ipo_capital : "engagement_id (roles, names, allottees typed in)"
+    ipo_engagement ||--o{ ipo_capital_file : "engagement_id"
+    document ||--o{ ipo_capital_file : "document_id"
+    app_user ||--o{ ipo_capital_file : "created_by"
+```
+
+The annexures are not stored: they are worked out from the workbooks in use and `ipo_capital`.
+
+## FLA Return (migrations 025 to 027)
+
+```mermaid
+erDiagram
+    company ||--o{ fla_return : "company_id"
+    fla_return ||--o{ fla_party : "return_id"
+    fla_return ||--o| fla_return : "carried_from_id"
+    fla_return ||--o{ fla_import : "return_id"
+    fla_party ||--o{ fla_import : "party_id"
+    document ||--o{ fla_import : "document_id"
+    fla_return ||--o{ fla_paper : "return_id"
+    document ||--o| fla_paper : "document_id"
+    app_user ||--o{ fla_return : "created_by"
+```
+
+`fla_party` also carries `company_id`, for row-level security. One live return per company and year. Totals and values at book value are worked out, not stored.

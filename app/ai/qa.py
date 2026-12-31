@@ -33,13 +33,12 @@ def _quote_in(quote: str, passage: str) -> bool:
 def answer(s: AiSettings, question: str, passages: list[dict], *, meta: dict | None = None) -> dict:
     if not passages:
         return {"declined": True, "message": DECLINED, "answer": [], "note": None}
-    masked_q, mq = mask(question)
-    labelled, mapping = {}, dict(mq)
+    masked_q, mapping = mask(question)
+    labelled = {}
     lines = []
     for i, p in enumerate(passages, 1):
         cid = f"c{i}"
-        mtext, mm = mask(p["text"])
-        mapping.update(mm)
+        mtext, _ = mask(p["text"], mapping)
         labelled[cid] = (p, mtext)
         lines.append(f"[{cid}] {mtext}")
     out = invoke_structured(s, "chat", prompt("ask_v1.txt"), f"Question: {masked_q}\n\nPassages:\n" + "\n\n".join(lines),
@@ -119,15 +118,13 @@ def answer_from_documents(s: AiSettings, question: str, docs: list[dict], librar
     blocks = []
     for i, d in enumerate(docs, 1):
         cid = f"d{i}"
-        body, mm = mask(_document_text(d, room))
+        body, _ = mask(_document_text(d, room), mapping)
         room = max(2000, room - len(body))
-        mapping.update(mm)
         labelled[cid] = ("doc", d)
         blocks.append(f'[{cid}] Company document "{d["filename"]}"\n{body}')
     for j, p in enumerate(library, 1):
         cid = f"c{j}"
-        mtext, mm = mask(p["text"])
-        mapping.update(mm)
+        mtext, _ = mask(p["text"], mapping)
         labelled[cid] = ("lib", p)
         blocks.append(f"[{cid}] Statute library: {p['meta'].get('section_ref', '')}\n{mtext}")
     out = invoke_structured(s, "chat", prompt("ask_v2.txt"), f"Question: {masked_q}\n\nPassages:\n" + "\n\n".join(blocks),

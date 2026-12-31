@@ -266,6 +266,14 @@ def test_word_diff_marks_added_and_removed_words():
     assert versions.word_diff("a " * 5000, "b")["too_large"]
 
 
+def test_a_long_document_is_compared_too():
+    old = "".join(f"Clause {n} stays as it is.\n" for n in range(3000))
+    d = versions.line_diff(old, old.replace("Clause 1500 stays", "Clause 1500 changes"))
+    assert not d["too_large"] and (d["added"], d["removed"]) == (1, 1) and [r["text"] for r in d["runs"] if r["op"] != "same"] == ["stays", "changes"]
+    long = versions.line_diff("one " * 5000, "two " * 5000)
+    assert (long["added"], long["removed"]) == (5000, 5000) and versions.line_diff("a\n", "a\n")["added"] == 0
+
+
 # ---------------------------------------------------------------- MCA and circular resolutions
 MCA_ROW = ("CIN U72900KA2019PTC123456 Company Name ACME ROBOTICS PRIVATE LIMITED ROC Name ROC Bangalore Date of Incorporation 15/04/2019 "
            "Email Id info[at]acme[dot]in Registered Address NO 5, HOSUR ROAD, BENGALURU 560068 Class of Company Private "

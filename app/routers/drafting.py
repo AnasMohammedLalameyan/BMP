@@ -20,6 +20,7 @@ from ..responses import ok
 from ..drafting import agenda_rules as rules
 from ..drafting import context as ctxmod
 from ..drafting import dispatch, docx_replace, render, reviewer, template_apply, versions
+from ..placement.documents import KINDS as PLACEMENT_KINDS
 from ..drafting.resolutions import get as get_resolution, to_agenda_item
 
 router = APIRouter(tags=["drafting"])
@@ -356,7 +357,25 @@ def review_queue(request: Request, ctx: UserCtx = Depends(current_user)):
                LEFT JOIN core.app_user u ON u.id = conf.requested_by
                WHERE md.status = 'Under review' AND NOT md.is_archived AND md.company_id = ANY(%s::bigint[])
                ORDER BY conf.created_at""", (ctx.writable,)).fetchall()
-    return ok({"reviews": [dict(r, label=render.LABELS[r["doc_kind"]], mine=r["requested_by"] == ctx.id) for r in rows]})
+        placed = conn.execute(
+            """SELECT v.id, v.placement_id, v.company_id, v.doc_kind, v.version, v.status, c.name AS company_name, p.reference,
+                      a.name AS allottee_name, conf.requested_by, u.name AS requested_by_name, conf.created_at AS sent_at
+               FROM core.placement_document v
+               JOIN ops.confirmation conf ON conf.subject_type = 'placement_document' AND conf.subject_id = v.id
+                    AND conf.status = 'pending' AND NOT conf.is_archived
+               JOIN core.company c ON c.id = v.company_id JOIN core.private_placement p ON p.id = v.placement_id AND NOT p.is_archived
+               LEFT JOIN core.placement_allottee a ON a.id = v.allottee_id LEFT JOIN core.app_user u ON u.id = conf.requested_by
+               WHERE v.status = 'Under review' AND NOT v.is_archived AND v.company_id = ANY(%s::bigint[])
+               ORDER BY conf.created_at""", (ctx.writable,)).fetchall()
+        posting = conn.execute(
+            """SELECT p.id AS placement_id, p.company_id, c.name AS company_name, p.reference, conf.requested_by, u.name AS requested_by_name, conf.created_at AS sent_at
+               FROM ops.confirmation conf JOIN core.private_placement p ON p.id = conf.subject_id AND NOT p.is_archived
+               JOIN core.company c ON c.id = p.company_id LEFT JOIN core.app_user u ON u.id = conf.requested_by
+               WHERE conf.subject_type = 'placement_allotment' AND conf.status = 'pending' AND NOT conf.is_archived AND p.company_id = ANY(%s::bigint[])
+               ORDER BY conf.created_at""", (ctx.writable,)).fetchall()
+    return ok({"postings": [dict(r, mine=r["requested_by"] == ctx.id) for r in posting],
+               "placements": [dict(r, label=PLACEMENT_KINDS[r["doc_kind"]], mine=r["requested_by"] == ctx.id) for r in placed],
+               "reviews": [dict(r, label=render.LABELS[r["doc_kind"]], mine=r["requested_by"] == ctx.id) for r in rows]})
 
 
 # ---------------------------------------------------------------- use as template / update a pack

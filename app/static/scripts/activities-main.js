@@ -13,8 +13,12 @@ import * as reviewerScreen from "./act-reviewer.js";
 import * as calendarScreen from "./act-calendar.js";
 import * as templatesScreen from "./act-doc-templates.js";
 import { openDocSettings } from "./act-doc-settings.js";
+import * as placementsScreen from "./act-placements.js";
+import * as ipoScreen from "./act-ipo.js";
+import * as flaScreen from "./act-fla.js";
 
 let registers = [];
+let openHash = "";                                             // the address on screen (to go back to when leaving is refused)
 
 /* Board Meeting drafting screens (Activities Dashboard only), as in the client's app: Resolution Master, Document
    Reviewer, Compliance Calendar and - for administrators - Document Templates. Document settings is a button at the
@@ -62,14 +66,23 @@ async function boot() {
   state.companyId = state.companies.some((c) => c.id === want) ? want : (state.companies[0] || {}).id || null;
   if (state.companyId != null) co.value = String(state.companyId);
   co.addEventListener("change", async () => {
+    if (!canLeave()) { co.value = String(state.companyId); return; }
+    backToList();   // that issue is another company's
     state.companyId = Number(co.value);
     remember(state.companyId);
     await loadYears();
     route();
   });
-  $("#fySelect").addEventListener("change", () => { state.fy = $("#fySelect").value; route(); });
-  $("#btnRefresh").addEventListener("click", () => route());
-  window.addEventListener("hashchange", route);
+  $("#fySelect").addEventListener("change", () => {
+    state.fy = $("#fySelect").value;
+    if (!ACROSS_YEARS[location.hash.split("/")[1]]) route();      // an issue can run over two years: that screen shows them all
+  });
+  $("#btnRefresh").addEventListener("click", () => { if (canLeave()) route(); });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === openHash) return;
+    if (!canLeave()) { history.replaceState(null, "", openHash); return; }
+    route();
+  });
   wireTopbar();
   $("#appShell").classList.remove("d-none");
   if (state.companyId == null) {
@@ -78,6 +91,16 @@ async function boot() {
   }
   await loadYears();
   route();
+}
+
+/* Work that can run over several years: these screens show all of a company's, whatever year is chosen. */
+const ACROSS_YEARS = { placements: placementsScreen, ipo: ipoScreen, fla: flaScreen };
+/** Screens with a form ask before unsaved changes are left. */
+const canLeave = () => placementsScreen.canLeave() && flaScreen.canLeave();
+/** One open record belongs to one company: show the list when the company changes. */
+function backToList() {
+  const [, key, id] = location.hash.split("/");
+  if (ACROSS_YEARS[key] && id) history.replaceState(null, "", `#/${key}`);
 }
 
 /* The drafting screens sit inside Board Meetings: their links are a sub-list under the Board Meetings link, shown only
@@ -91,7 +114,9 @@ function drawSidebar() {
     if (r.key !== "board" || !sub.length) return link;
     return link + `<div class="side-sub" id="boardSub" hidden>${sub.map((d) =>
       `<a class="side-link side-child" data-reg="${d.key}" role="button" href="#/${d.key}"><span class="flex-grow-1">${esc(d.name)}</span></a>`).join("")}</div>`;
-  }).join("");
+  }).join("") + `<a class="side-link" data-reg="placements" role="button" href="#/placements"><span class="flex-grow-1">Private Placement</span></a>
+    <a class="side-link" data-reg="ipo" role="button" href="#/ipo"><span class="flex-grow-1">IPO Due Diligence</span></a>
+    <a class="side-link" data-reg="fla" role="button" href="#/fla"><span class="flex-grow-1">FLA Return</span></a>`;
 }
 
 /** Highlight the open screen, and open the Board Meetings sub-list when Board Meetings or a drafting screen is shown. */
@@ -139,6 +164,7 @@ function wireTopbar() {
     const hit = e.target.closest("[data-go-co]");
     if (!hit) { if (!e.target.closest("#topSearchWrap")) close(); return; }
     close();
+    if (!canLeave()) return;
     await selectCompany(Number(hit.dataset.goCo), hit.dataset.goFy);
     if (location.hash === `#/${hit.dataset.goReg}`) route(); else location.hash = `#/${hit.dataset.goReg}`;
   });
@@ -149,6 +175,7 @@ function wireTopbar() {
   mca.addEventListener("click", () => openMcaImport(async (co) => {
     state.companies = (await api.getCompanies()).companies;
     $("#coSelect").innerHTML = state.companies.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    backToList();
     await selectCompany(co.id);
     route();
   }));
@@ -184,7 +211,14 @@ async function refreshCounts() {
 }
 
 export async function route() {
-  const key = location.hash.replace(/^#\//, "").split("/")[0] || "board";
+  const parts = location.hash.replace(/^#\//, "").split("/"), key = parts[0] || "board";
+  openHash = location.hash;
+  if (ACROSS_YEARS[key]) {
+    markSidebar(key);
+    window.scrollTo(0, 0);
+    await ACROSS_YEARS[key].show({ companyId: () => state.companyId, selectCompany, parts });
+    return;
+  }
   const screen = draftingFor().find((d) => d.key === key);
   if (screen) {
     markSidebar(key);

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IPO due-diligence document requisition tracker for PCS certificates — BMP &amp; Co. LLP" />
+  <title>IPO Due Diligence — BMP &amp; Co. LLP</title>
+  <!-- Fully self-contained: no external fonts, scripts, CDNs or network calls. -->
+  <link rel="stylesheet" href="supporting files/styles.css?v=20261026f" />
+</head>
+<body data-theme="light">
+
+  <div id="appShell" class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-head" id="brandHome" title="All IPO engagements">
+        <div class="brand-mark sm">BMP</div>
+        <div class="sidebar-title">
+          <strong>BMP &amp; Co. LLP</strong>
+          <span>IPO Due Diligence</span>
+        </div>
+      </button>
+      <button class="back-btn" id="exitClient" title="Exit this client and go back to the engagement list" hidden><span class="ec-arrow">&larr;</span><span class="ec-label">All engagements</span></button>
+      <nav class="nav" id="mainNav"></nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="backupBtn" title="Download a JSON backup of all data">&#8681; Backup data</button>
+        <button class="btn btn-ghost btn-block" id="restoreBtn" title="Restore from a JSON backup">&#8679; Restore backup</button>
+        <input type="file" id="restoreFile" accept=".json" hidden />
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuToggle" aria-label="Menu">&#9776;</button>
+        <div class="topbar-title" id="viewTitle">Overview</div>
+        <div class="topbar-actions">
+          <select class="eng-select" id="engSelect" aria-label="Switch engagement" title="Switch to another IPO engagement" hidden></select>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark / light">&#9790;</button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" id="modalClose">&#10005;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <!-- SheetJS (offline) for importing / exporting the tracker workbook -->
+  <script src="supporting files/vendor/xlsx.full.min.js?v=20261026f"></script>
+  <script src="supporting files/app.js?v=20261026f"></script>
+</body>
+</html>

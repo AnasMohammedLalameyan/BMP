@@ -1,0 +1,460 @@
+{
+ "topic:eligibility": {
+  "title": "Who must file the FLA return",
+  "what": "The annual FLA return must be filed by every India-resident company, LLP, or 'Other' entity (SEBI-registered AIFs, partnership firms, PPPs) that has received inward FDI and/or made overseas investment (ODI) in any previous year including the current year — i.e. that holds foreign assets or liabilities on its balance sheet.",
+  "how": "It must be filed by 15 July each year, and every year thereafter for as long as any FDI or ODI remains outstanding — even if no fresh investment happened in the latest year.",
+  "avoid": "Skipping a year because there was no new investment — the return is still due while any FDI/ODI is outstanding.",
+  "source": "FAQ 1 · Q12, Q15. If the entity has no outstanding inward or outward FDI as on end-March of the reporting year, it need not file (Q13). Shares issued to non-residents on a non-repatriable basis are not foreign investment, so such companies need not file (Q19)."
+ },
+ "topic:duedate": {
+  "title": "Due date & unaudited accounts",
+  "what": "The FLA return is due by 15 July for the previous accounting year (April–March).",
+  "how": "If audited accounts are not ready by the due date, file with provisional/unaudited figures by 15 July. Once audited numbers are available, seek RBI approval to revise and re-submit through FLAIR.",
+  "avoid": "Waiting for the audit and missing 15 July — file provisionally instead and revise later.",
+  "source": "FAQ 1 · Q1, Q2. Non-filing by the due date is a FEMA violation and penalty clauses may be invoked."
+ },
+ "topic:referenceperiod": {
+  "title": "Reference period is always end-March",
+  "what": "Figures are reported for two reference points: end-March of the previous financial year and end-March of the latest financial year.",
+  "how": "Even if the company's account-closing date is not 31 March, information must still be reported for previous-March and latest-March on the company's internal-assessment basis — never for the company's own closing date.",
+  "avoid": "Reporting figures as at the company's own (non-March) closing date.",
+  "source": "FAQ 1 · Q3; FAQ 2 · Q26."
+ },
+ "topic:inrlakh": {
+  "title": "Amounts are in INR lakh",
+  "what": "Sections 2, 3 and 4 capital/P&L/sales figures are entered in INR lakh, not rupees.",
+  "how": "To report ₹1,50,000 you enter 1.5 — not 150000. (1 lakh = ₹1,00,000.)",
+  "avoid": "Entering full rupee amounts, overstating every figure 100,000×.",
+  "source": "FAQ 2 · Q40."
+ },
+ "topic:networth": {
+  "title": "Net worth (how it is computed)",
+  "what": "Net worth = Total Equity & Participating Preference share capital + Reserves & Surplus (net of accumulated losses).",
+  "how": "In the FLA form this is auto-calculated at item 4.3 of Section 2 — companies need not compute it separately.",
+  "avoid": "Manually entering a net-worth figure that conflicts with 1.1 + 4.1.",
+  "source": "FAQ 1 · Q25."
+ },
+ "topic:ofbv": {
+  "title": "OFBV — valuing non-resident equity (unlisted companies)",
+  "what": "For unlisted companies, non-resident equity is valued using the Own Funds at Book Value (OFBV) method.",
+  "how": "Market value of non-resident equity = Net worth of the company × % of non-resident equity holding, for each reference year. For a listed company, use the closing share price as on end-March instead. In the portal this is auto-calculated at item 1.1 of Section 3.",
+  "example": "Net worth ₹1,61,885.67 lakh × 100% non-resident holding = ₹1,61,885.67 lakh reported at 1.1.",
+  "source": "FAQ 1 · Q28, Q29. For ODI (Section 4), item 1.1 = (3.3 ÷ 3.2) × (3.5 × 3.6) ÷ 1,00,000 — FAQ 2 · Q62."
+ },
+ "topic:othercapital": {
+  "title": "'Other Capital' component of direct investment",
+  "what": "Other capital is the debt component between a direct investor and the reporting company (everything except equity and participating preference shares): trade credit, loans, debentures, non-participating preference shares, other receivables/payables, share application money.",
+  "how": "Reported at nominal value. In Section 3, non-resident direct investors holding ≥10% → 1.b FDI item 2.1/2.2; those holding <10% and indirect related parties (fellow enterprise, ultimate parent) → 2.b DI item 2.1/2.2.",
+  "avoid": "Reporting domestic liabilities/assets here — even foreign-currency domestic items must be excluded (FAQ 1 · Q33).",
+  "source": "FAQ 1 · Q10, Q30, Q32; FAQ 2 · Q48, Q49, Q50."
+ },
+ "topic:ifsca": {
+  "title": "IFSCA-regulated entities do NOT file with RBI",
+  "what": "Entities regulated by the International Financial Services Centres Authority (IFSCA) — e.g. units in GIFT City IFSC — are not required to submit the FLA return to RBI.",
+  "how": "Such entities follow IFSCA's separate reporting instructions instead of filing on FLAIR.",
+  "source": "RBI FLA FAQ (2024 update)."
+ },
+ "topic:flair": {
+  "title": "Registering on the FLAIR portal",
+  "what": "A company first registers a business user on RBI's FLAIR portal, then files the return there. Registration needs an authority letter and a verification letter, each in RBI's format.",
+  "how": "The authority letter is on the company's letterhead, signed, scanned and uploaded as a PDF. The verification letter is typed, not signed and not scanned: save it as a PDF. Both are under Letters and papers.",
+  "avoid": "Registering an e-mail address nobody can open: FLAIR sends a one-time code to it at every login.",
+  "source": "RBI's notes to the FLAIR user registration form."
+ },
+ "topic:indas": {
+  "title": "Ind-AS / accounting-standard changes",
+  "what": "When the accounting standard or policy changed between the two reporting years, the year-on-year movement can look distorted.",
+  "how": "Ignore changes that arise purely from a change in accounting standard/policy when RBI's variation report flags a large movement — report the figures as per the financial statements of each year.",
+  "source": "RBI FLA FAQ (2024 update)."
+ },
+ "topic:disinvestment": {
+  "title": "Disinvestments during the year",
+  "what": "Any disinvestment made by the non-resident direct investor in the reporting company during the year (Section 3 item 3.0), or by the reporting company in its DIE abroad (Section 4 item 3.0).",
+  "source": "FAQ 2 · Q47."
+ },
+ "topic:nonpartpref": {
+  "title": "Participating vs Non-participating preference shares",
+  "what": "Participating preference shares carry a right to surplus dividend (after equity) and/or surplus assets on winding up. Non-participating preference shares carry neither.",
+  "how": "Non-participating preference shares are treated as debt. They belong in paid-up capital item 1.2 (Section 2), and — if held by a non-resident direct investor who also holds equity — in 'other capital' 2.1 of Section 3.",
+  "avoid": "Lumping non-participating preference shares into equity (1.1).",
+  "source": "FAQ 1 · Q24, Q10; FAQ 2 · Q48."
+ },
+ "topic:ccd": {
+  "title": "Convertible debentures / CCPS",
+  "what": "Compulsorily convertible debentures (CCDs) and compulsorily convertible preference shares are NOT included in paid-up capital (Section 2).",
+  "how": "If held by a non-resident who also holds equity, report in 'other capital' of 1.b FDI or 2.b DI (Section 3) by holding %. If the investor holds only the CCD/debenture (no equity), report under Portfolio Investment item 2.2 (Bonds) of Section 3, at nominal value.",
+  "avoid": "Adding CCDs to paid-up equity share capital.",
+  "source": "FAQ 1 · Q26; FAQ 2 · Q49."
+ },
+ "topic:relatedparty": {
+  "title": "Related vs unrelated foreign parties",
+  "what": "A related party is one that controls, jointly controls, or has significant influence over the reporting entity, or is key management personnel (or a parent's). Direct investors and DIEs are related parties.",
+  "how": "Investments with related foreign parties go in the FDI/DI/ODI blocks; outstanding balances with foreign UNrelated parties go in item 4 'Other Investment'.",
+  "source": "FAQ 1 · Q31; FAQ 2 · Q54, Q66."
+ },
+ "topic:section3vs2": {
+  "title": "Section 3 must reconcile with Section 2",
+  "what": "The non-resident equity holding % is derived in Section 2 (item 2.3) and re-stated per investor in Section 3.",
+  "how": "The sum of non-resident equity & participating-preference holding % across 1.b FDI + 2.b DI + Portfolio (3) for the current year must equal Section 2 item 2.3 for the current year, or the portal raises a validation error.",
+  "avoid": "Investor percentages in Section 3 not summing to the Section 2 · 2.3 figure.",
+  "source": "FAQ 2 · Q51."
+ },
+ "year": {
+  "title": "Year (latest FY)",
+  "what": "The latest financial year (April–March) for which the return is filed.",
+  "source": "See topic: Reference period."
+ },
+ "name": {
+  "title": "Name of the Indian Company",
+  "what": "The portal fills this from the company's FLAIR registration.",
+  "how": "If it changed during the year, you must deactivate the old FLAIR account and re-register with new details (FAQ 2 · Q24, Q32)."
+ },
+ "pan": {
+  "title": "PAN of the entity",
+  "what": "The company's 10-character Permanent Account Number.",
+  "avoid": "Entering a director's PAN instead of the company's."
+ },
+ "cin": {
+  "title": "CIN",
+  "what": "21-character Corporate Identification Number (LLPIN/UIN for LLPs/others).",
+  "how": "If the CIN changed during the latest FY, re-registration on FLAIR is required (FAQ 2 · Q4, Q20)."
+ },
+ "contact": {
+  "title": "Contact person",
+  "what": "An additional person RBI can contact if data inconsistencies are found in the filed return. May be the same as the authorized person.",
+  "source": "FAQ 2 · Q25."
+ },
+ "closing": {
+  "title": "Account closing date",
+  "what": "The company's balance-sheet closing date.",
+  "how": "If it differs from 31 March, figures are still reported for previous-March and latest-March on internal-assessment basis (FAQ 1 · Q3; FAQ 2 · Q26)."
+ },
+ "nic": {
+  "title": "Nature of Business (NIC 2025)",
+  "what": "Industry code as per the National Industrial Classification (NIC) — 2025 (updated from NIC-2008; the FLA return now uses the NIC-2025 codes).",
+  "how": "If there are multiple activities during the year, report the code of the activity earning the majority of revenue (FAQ 2 · Q28). The full NIC-2025 code list is published by MoSPI (mospi.gov.in → NIC-2025). Look up your NIC-2008 code's 2025 equivalent — several codes were renumbered.",
+  "source": "FAQ 2 · Q27, Q28."
+ },
+ "listed": {
+  "title": "Whether listed",
+  "what": "Whether the company's shares are listed on a recognised stock exchange.",
+  "how": "Listed → non-resident equity valued at end-March closing share price. Unlisted → OFBV method (see topic: OFBV).",
+  "avoid": "Marking 'listed' when only debentures are listed.",
+  "source": "FAQ 1 · Q28, Q29."
+ },
+ "identification": {
+  "title": "Identification in terms of inward FDI",
+  "what": "Classifies the reporting company by the size of a single foreign investor's holding.",
+  "how": "Associate of Foreign Entity → single foreign investor holds 10%–50%. Subsidiary of Foreign Entity → single foreign investor holds >50%. Only outward investment / no inward FDI → 'Others'. LLP → 'Limited Liability Partnership'.",
+  "source": "FAQ 1 · Q11; FAQ 2 · Q30."
+ },
+ "coType": {
+  "title": "Type of company",
+  "what": "Legal class of the entity (Public/Private/PSU/LLP/Others)."
+ },
+ "techCollab": {
+  "title": "Foreign Technical Collaboration",
+  "what": "An agreement with a foreign entity for technology/know-how transfer, use of patent, brand name, etc.",
+  "how": "If such an agreement existed during the reporting period, select 'Yes'.",
+  "source": "FAQ 2 · Q31."
+ },
+ "anyBusiness": {
+  "title": "Any business activity during the year",
+  "what": "Whether the company had operating activity in the year.",
+  "how": "A dormant company with outstanding foreign investment must still file; select 'No' and activity blocks may remain nil."
+ },
+ "1.0": {
+  "title": "1.0 Total Paid-up Capital",
+  "what": "The company's total paid-up share capital.",
+  "calc": "1.0 = 1.1 + 1.2",
+  "how": "You don't type this — it adds up on its own from 1.1 and 1.2.",
+  "source": "FAQ 2 · Q35, Q36."
+ },
+ "1.1": {
+  "title": "1.1 Total Equity & Participating Preference Share Capital",
+  "what": "Ordinary/equity shares plus participating preference shares.",
+  "calc": "1.1 = 1.1(a) Ordinary/Equity + 1.1(b) Participating Preference",
+  "how": "Do not include compulsorily convertible debentures (CCDs) here.",
+  "source": "FAQ 2 · Q35."
+ },
+ "1.1a": {
+  "title": "1.1(a) Ordinary / Equity Share Capital",
+  "what": "Paid-up ORDINARY / equity share capital — the plain equity shares of the company (fully AND partly paid, at paid-up value).",
+  "how": "Take the paid-up equity from the share-capital note (issued, subscribed & paid-up equity shares). Include partly-paid shares at their paid-up amount. The number-of-shares column is the actual count of equity shares issued.",
+  "avoid": "Leaving out partly-paid equity; putting participating-preference / 'instruments entirely equity in nature' here instead of 1.1(b).",
+  "source": "FAQ 2 · Q35."
+ },
+ "1.1b": {
+  "title": "1.1(b) Participating Preference Share Capital",
+  "what": "PARTICIPATING preference share capital — preference shares that share in surplus profit/assets, and 'instruments entirely equity in nature' (equity-classified CCPS). Counted as EQUITY for FLA (feeds Net Worth 4.3 and the 2.3 %).",
+  "how": "Take from the share-capital note. If preference shares are non-participating, they go in 1.2 instead. A compulsorily-convertible instrument the accounts classify as equity is reported here (firm judgment — RBI FAQ Q30 would otherwise treat pure CCPS like a CCD).",
+  "avoid": "Putting participating preference in 1.2 (non-participating) — that understates net worth.",
+  "source": "FAQ 1 · Q23, Q29."
+ },
+ "1.2": {
+  "title": "1.2 Non-Participating Preference Share",
+  "what": "Non-participating preference share capital — treated as debt but still part of total paid-up capital 1.0.",
+  "source": "See topic: Participating vs Non-participating."
+ },
+ "2.1.1": {
+  "title": "2.1.1 Equity held by non-residents (items 1–12)",
+  "what": "The EQUITY share capital held by non-residents, split across the 12 investor types (1. Individuals, 2. Companies, 3. FIIs, 4. FVCIs, 5. Foreign Trusts, 6. Private Equity Funds, 7. Pension/Provident Funds, 8. Sovereign Wealth Funds, 9. Partnership/Proprietorship, 10. Financial Institutions, 11. NRIs/PIO, 12. Others).",
+  "calc": "2.1.1 = sum of the 12 investor-type equity holdings",
+  "how": "Enter each non-resident holder's equity against its type from the shareholding note / MGT-7. The types sum to 2.1.1.",
+  "source": "FAQ 2 · Q37, Q49."
+ },
+ "2.1.2": {
+  "title": "2.1.2 Participating preference held by non-residents (items 1–12)",
+  "what": "The PARTICIPATING preference share capital held by non-residents, split across the same 12 investor types as 2.1.1.",
+  "calc": "2.1.2 = sum of the 12 investor-type participating-preference holdings",
+  "how": "Usually nil unless non-residents hold participating preference / equity-nature instruments. Enter per type from the shareholding note.",
+  "source": "FAQ 2 · Q37."
+ },
+ "2.2": {
+  "title": "2.2 Non-Participating Preference (non-resident)",
+  "what": "Non-participating preference share capital held by non-residents. Like 1.2 it is treated as debt, so it is NOT part of the 2.3 non-resident equity %.",
+  "how": "Take the non-resident-held portion of non-participating preference capital from the shareholding note.",
+  "source": "FAQ 2 · Q37."
+ },
+ "2.1": {
+  "title": "2.1 Non-resident Equity & Participating Preference capital",
+  "what": "The part of equity & participating preference capital held by non-residents.",
+  "calc": "2.1 = 2.1.1 (equity, sum of the 12 investor types) + 2.1.2 (participating preference, sum of the 12)",
+  "source": "FAQ 2 · Q37."
+ },
+ "2.3": {
+  "title": "2.3 Non-Resident holding %",
+  "what": "What percentage of the company's equity is held by non-residents.",
+  "calc": "2.3 = 2.1 ÷ 1.1 × 100  (measured against 1.1 equity, NOT 1.0 — because non-participating preference in 1.2 is debt)",
+  "how": "The percentages you enter for investors in Section 3 must add up to this figure.",
+  "avoid": "Expecting the % to be measured against total paid-up capital 1.0.",
+  "source": "FAQ 2 · Q37, Q38."
+ },
+ "3.1": {
+  "title": "3.1 Profit (+) / Loss (−) before tax",
+  "what": "The company's profit or loss BEFORE income tax, for the reporting year.",
+  "how": "Take ‘Profit/(loss) before tax’ from the Statement of Profit & Loss (a loss is entered as a negative). In an Ind-AS P&L it is often numbered (e.g. 'X. Profit/(loss) before tax').",
+  "source": "FAQ 2 · Q40."
+ },
+ "3.2": {
+  "title": "3.2 Profit (+) / Loss (−) after tax",
+  "what": "The company's profit or loss AFTER income tax (profit for the year), for the reporting year.",
+  "how": "Take ‘Profit/(loss) for the year’ from the Statement of Profit & Loss (a loss is negative).",
+  "source": "FAQ 2 · Q40."
+ },
+ "3.3": {
+  "title": "3.3 Dividend (Interim and Final)",
+  "what": "Dividend declared/paid during the year (interim + final). Nil for most companies.",
+  "how": "Take total equity dividend from the P&L / notes / statement of changes in equity. Leave 0 if none was declared.",
+  "source": "FAQ 2 · Q40."
+ },
+ "3.4": {
+  "title": "3.4 Tax on Dividend (if any)",
+  "what": "Dividend distribution tax on the above dividend. Nil since FY 2020-21 (DDT was abolished).",
+  "how": "0 for years from FY 2020-21 onward.",
+  "source": "FAQ 2 · Q40."
+ },
+ "3.5": {
+  "title": "3.5 Retained Profit",
+  "what": "Profit kept in the business after tax and dividends.",
+  "calc": "3.5 = 3.2 Profit after tax − 3.3 Dividend − 3.4 Tax on Dividend"
+ },
+ "4.2": {
+  "title": "4.2 Of which, Profit (+)/Loss (−) account balance",
+  "what": "The part of Reserves & Surplus (4.1) that is the accumulated Profit & Loss balance. For the FLA the firm reports it as the year's RETAINED profit.",
+  "calc": "4.2 = 3.2 Profit after tax − 3.3 Dividend − 3.4 Tax on Dividend  (= 3.5 Retained Profit — firm practice)",
+  "how": "RBI's own wording asks for the balance of the profit and loss account. The firm's practice is to report the year's retained profit (3.5): use “Use 3.5” to take it, or enter the balance.",
+  "source": "FAQ 2 · Q41."
+ },
+ "4.1": {
+  "title": "4.1 Reserves and Surplus",
+  "what": "Reserves & surplus from the balance sheet (‘Other equity’ under Ind-AS).",
+  "how": "Include securities premium here. If the balance sheet splits reserves into several lines, add them together.",
+  "source": "FAQ 2 · Q41."
+ },
+ "4.3": {
+  "title": "4.3 Net Worth of Company",
+  "what": "The company's net worth as defined by RBI for the FLA return.",
+  "calc": "4.3 = 1.1 (Total Equity & Participating Preference share capital) + 4.1 (Reserves & Surplus, net of accumulated losses)",
+  "how": "It INCLUDES participating preference share capital (item 1.1(b)); it excludes non-participating preference (1.2, which is debt). If your figure looks low, check that participating-preference / 'instruments entirely equity in nature' were captured into 1.1(b).",
+  "source": "FAQ 1 · Q29."
+ },
+ "5.1": {
+  "title": "5.1 Domestic Sales",
+  "what": "Sales made inside India (to Indian customers).",
+  "calc": "5.1 Domestic Sales = Total revenue from operations − 5.2 Exports",
+  "how": "Take total sales from the profit & loss account (both goods and services), then take out the export part. What is left is domestic.",
+  "example": "Revenue 1,000 and Exports 300 → Domestic Sales = 700.",
+  "source": "FAQ 2 · Q42."
+ },
+ "5.2": {
+  "title": "5.2 Exports",
+  "what": "Sales made to foreign customers / non-residents — money earned from outside India. Revenue from a foreign holding (parent) company also counts as exports.",
+  "calc": "5.2 Exports = export sales + earnings in foreign exchange (from the P&L / notes)",
+  "how": "Look for ‘export of goods/services’, ‘earnings in foreign currency/exchange’, or revenue billed to the foreign parent. All foreign sales come from the P&L.",
+  "avoid": "Leaving Exports at 0 for a foreign-owned company that actually bills its overseas parent — that billing is an export.",
+  "source": "FAQ 2 · Q42."
+ },
+ "5.4": {
+  "title": "5.4 Domestic Purchase",
+  "what": "Purchases made inside India (from Indian suppliers).",
+  "calc": "Step 1 — Total Purchases = All expenses − Depreciation + Additions to fixed assets (from the Property, Plant & Equipment note).\nStep 2 — 5.4 Domestic Purchase = Total Purchases − 5.5 Imports.",
+  "how": "‘Purchases’ for FLA = everything the company spent as part of regular operations. Start with total expenses from the P&L, remove depreciation/amortisation (not a purchase). RBI's FAQ says purchases exclude depreciation/amortisation, income tax, and prepaid expenses; the firm's working also ADDS capital purchases of fixed assets (from the PPE note). Subtract imports to get the domestic part.",
+  "avoid": "Including depreciation, income tax, or prepaid expenses in purchases.",
+  "source": "FAQ 2 · Q42; RBI FLA FAQ (2024 update — purchases exclude capex/amortisation/tax per RBI, though the firm includes fixed-asset additions)."
+ },
+ "5.5": {
+  "title": "5.5 Imports",
+  "what": "Purchases made from foreign suppliers — money spent outside India (CIF value of imports / expenditure in foreign currency).",
+  "calc": "5.5 Imports = CIF value of imports + foreign-currency expenditure (from the notes)",
+  "how": "Look for ‘CIF value of imports’ or ‘expenditure in foreign currency/exchange’ in the notes. These are your imports.",
+  "source": "FAQ 2 · Q42."
+ },
+ "6.1": {
+  "title": "6.1 No. of employees on payroll",
+  "what": "How many people were on the company's payroll (a simple head-count, actual number) at year-end.",
+  "how": "Enter the actual number of employees, not an amount. This is usually in the notes or the directors' report."
+ },
+ "fdi:first": {
+  "title": "Month & Year of first FDI",
+  "what": "The month and year FDI was first received, irrespective of the number of investors.",
+  "how": "Use the settlement/allotment date of the first FDI received.",
+  "source": "FAQ 2 · Q43, Q46."
+ },
+ "fdi:cap": {
+  "title": "Equity and other capital",
+  "what": "1.0 Equity & PPS Capital = 1.1 − 1.2. 1.1 (liabilities to direct investor) is the OFBV/market value of non-resident equity; 1.2 is reverse investment (claims on the direct investor).",
+  "how": "Other capital (2.0 = 2.1 − 2.2) is the debt component — see topic: Other Capital.",
+  "source": "FAQ 1 · Q27, Q30."
+ },
+ "die:fin": {
+  "title": "DIE financial details (Section 4)",
+  "what": "Financials of the overseas Direct Investment Enterprise in which you hold ≥10%, in actual foreign currency.",
+  "how": "3.5 Net worth of DIE = 3.2 + 3.4. Sales/purchases (3.7–3.8.1): take all P&L expenses/sales of the DIE, goods and services, imports and exports. If the DIE's accounting year differs, use internal assessment for end-March.",
+  "source": "FAQ 2 · Q58, Q61, Q62."
+ },
+ "portfolio": {
+  "title": "Portfolio Investment",
+  "what": "Secondary / stock-market equity and debt holdings by non-residents (Section 3) or by your company abroad (Section 4), OTHER than those reported under FDI/DI blocks.",
+  "how": "Debt securities = money-market instruments (≤1 yr) + bonds & other instruments (>1 yr). A non-resident holding only CCDs/debentures (no equity) is reported here at item 2.2.",
+  "source": "FAQ 2 · Q52, Q53, Q64, Q65."
+ },
+ "otherinv": {
+  "title": "Other Investment (item 4)",
+  "what": "Outstanding balances (Trade Credit, Loans, Currency & Deposits, other receivable/payable accounts) with foreign UNRELATED parties.",
+  "how": "Domestic assets/liabilities — even in foreign currency — must NOT be reported. EEFC bank accounts are excluded (they create no external asset/liability).",
+  "source": "FAQ 2 · Q54, Q55, Q66."
+ },
+ "oi:trade": {
+  "title": "1.1 Trade Credit",
+  "what": "Trade credit = amounts payable to / receivable from OVERSEAS suppliers & customers on trade account (creditors / debtors) that are UNRELATED foreign parties — not your direct investor or a group entity.",
+  "how": "Where to find it: the trade payables / trade receivables note. Section 3 (liabilities) = trade payables owed by you to non-resident, non-group suppliers; Section 4 (claims) = trade receivables owed to you by non-resident, non-group customers.",
+  "avoid": "Do NOT include trade balances with your foreign parent / direct investor (those are Other Capital 2.1/2.2), and NOT domestic balances even if in foreign currency.",
+  "source": "FAQ 2 · Q54, Q66."
+ },
+ "oi:loans": {
+  "title": "1.2 Loans",
+  "what": "Loans payable to / receivable from UNRELATED non-residents — borrowings from, or lending to, foreign parties that are NOT your direct investor or group.",
+  "how": "Where to find it: the borrowings / loans-and-advances notes — ECB / foreign-loan balances with unrelated non-residents. A loan from your foreign parent is NOT here — it is Other Capital 2.1.",
+  "avoid": "A loan from/to the direct investor or a group entity belongs in FDI/ODI Other Capital (2.1/2.2), not item 4.",
+  "source": "FAQ 2 · Q54, Q66."
+ },
+ "oi:currency": {
+  "title": "1.3 Currency & Deposits",
+  "what": "Foreign-currency holdings and deposits held ABROAD / with non-residents — e.g. a bank account or deposit held OUTSIDE India with a foreign bank.",
+  "how": "Where to find it: the cash & bank / deposits note — only the balances held outside India / with a non-resident bank.",
+  "avoid": "An EEFC account with a bank IN India is a DOMESTIC balance and is EXCLUDED — it creates no external asset/liability (FAQ 2 · Q55).",
+  "source": "FAQ 2 · Q55, Q66."
+ },
+ "oi:other": {
+  "title": "1.4 Other receivable / payable accounts",
+  "what": "Any other outstanding amounts receivable from / payable to UNRELATED non-residents not covered by Trade Credit, Loans or Currency & Deposits.",
+  "how": "Where to find it: the other-current-assets / other-payables / share-application-money notes. Share application money received from a foreign investor who does NOT hold your equity as on the reference date is reported here.",
+  "avoid": "Balances with the direct investor / group go to Other Capital 2.1/2.2, not here; domestic balances are excluded.",
+  "source": "FAQ 2 · Q54, Q55, Q66."
+ },
+ "s3:investor": {
+  "title": "Non-resident investor (name · country · % holding)",
+  "what": "Each foreign direct investor: legal name, country of residence, and the % of your equity & participating-preference capital they hold (previous and current year).",
+  "how": "Country is the investor's country of RESIDENCE (not nationality). The sum of these %s should tie to Section 2 · 2.3.",
+  "source": "FAQ 2 · Q49, Q51."
+ },
+ "s3:lt10": {
+  "title": "FDI in India — Less than 10% equity",
+  "what": "Where non-residents FROM A COUNTRY hold, in aggregate, LESS than 10% of your company's equity — a portfolio-type direct investment reported country-wise (not investor-wise).",
+  "how": "Add each COUNTRY whose non-residents aggregate below 10%, with its aggregate %. Its amounts work exactly like the ≥10% block (1.1/2.1 payable, 1.2/2.2 receivable). If every non-resident investor individually holds 10% or more, leave this empty.",
+  "source": "FAQ 1 · Q27; FAQ 2 · Q49."
+ },
+ "s4:overview": {
+  "title": "Section 4 · Foreign Assets — overview",
+  "what": "Everything your company holds ABROAD: direct investment in overseas enterprises you own ≥10% of (DIE), direct investment < 10%, portfolio investments abroad, and other investment (claims on foreign unrelated parties).",
+  "how": "The overseas company's own accounts stay in its currency (no conversion). The capital amounts are in INR lakh and mirror Section 3, from the asset side.",
+  "source": "FAQ 2 · Q56–Q66."
+ },
+ "in:1.1": {
+  "title": "Equity held by the investor",
+  "what": "The company's equity held by the non-resident investor: at book value (OFBV) for an unlisted company, at the closing market price on 31 March for a listed one.",
+  "calc": "Unlisted: net worth (Section 2, 4.3) × the investor's holding %.",
+  "how": "For an unlisted company this is worked out while it is left blank. For a listed company enter the market value.",
+  "source": "FAQ 1 · Q27, Q28, Q29."
+ },
+ "in:1.2": {
+  "title": "Reverse investment",
+  "what": "Equity the company itself holds in the non-resident investor. Usually nil.",
+  "source": "FAQ 1 · Q27, Q30."
+ },
+ "in:2.1": {
+  "title": "Other capital: payable",
+  "what": "Outstanding amounts PAYABLE (liabilities) between the company and the direct investor other than equity: loans taken, trade and other payables.",
+  "calc": "2.0 = 2.1 − 2.2",
+  "how": "Take the balances outstanding at the year end from the related-party (Ind AS 24) note.",
+  "avoid": "Only the direct investor's balances belong here. Balances with unrelated foreign parties go to item 4, Other investment.",
+  "source": "FAQ 1 · Q30; FAQ 2 · Q51."
+ },
+ "in:2.2": {
+  "title": "Other capital: receivable",
+  "what": "Outstanding amounts RECEIVABLE (claims) between the company and the direct investor other than equity: loans given, trade and other receivables.",
+  "calc": "2.0 = 2.1 − 2.2",
+  "how": "Take the balances outstanding at the year end from the related-party (Ind AS 24) note.",
+  "avoid": "Only the direct investor's balances belong here. Balances with unrelated foreign parties go to item 4, Other investment.",
+  "source": "FAQ 1 · Q30; FAQ 2 · Q51."
+ },
+ "out:1.1": {
+  "title": "Equity held in the overseas company",
+  "what": "The value of the shares the company holds in the overseas company, in INR lakh.",
+  "calc": "(3.3 ÷ 3.2) × (3.5 × 3.6) ÷ 1,00,000",
+  "how": "Worked out from the overseas company's accounts while it is left blank.",
+  "source": "FAQ 2 · Q62."
+ },
+ "out:1.2": {
+  "title": "Reverse investment",
+  "what": "Equity the overseas company holds in the Indian company. Usually nil.",
+  "source": "FAQ 1 · Q27, Q30."
+ },
+ "out:2.1": {
+  "title": "Other capital: receivable",
+  "what": "Outstanding amounts RECEIVABLE (claims) between the company and the overseas company other than equity: loans given, trade and other receivables.",
+  "calc": "2.0 = 2.1 − 2.2",
+  "how": "Take the balances outstanding at the year end from the related-party (Ind AS 24) note.",
+  "avoid": "Only the overseas company's balances belong here. Balances with unrelated foreign parties go to item 4, Other investment.",
+  "source": "FAQ 1 · Q30; FAQ 2 · Q51."
+ },
+ "out:2.2": {
+  "title": "Other capital: payable",
+  "what": "Outstanding amounts PAYABLE (liabilities) between the company and the overseas company other than equity: loans taken, trade and other payables.",
+  "calc": "2.0 = 2.1 − 2.2",
+  "how": "Take the balances outstanding at the year end from the related-party (Ind AS 24) note.",
+  "avoid": "Only the overseas company's balances belong here. Balances with unrelated foreign parties go to item 4, Other investment.",
+  "source": "FAQ 1 · Q30; FAQ 2 · Q51."
+ },
+ "5.3": {
+  "title": "5.3 Total sales",
+  "what": "All sales of the year, domestic and exports: usually revenue from operations.",
+  "calc": "5.3 = 5.1 + 5.2"
+ },
+ "5.6": {
+  "title": "5.6 Total purchases",
+  "what": "All purchases of the year, domestic and imports.",
+  "calc": "5.6 = 5.4 + 5.5"
+ }
+}

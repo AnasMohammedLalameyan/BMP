@@ -116,12 +116,13 @@ def _add(s: AiSettings, col, rows: list[tuple[str, str, dict]]) -> None:
                 embeddings=_embed(s, [r[1] for r in batch]))
 
 
-def ensure_company(s: AiSettings, company_id: int, docs: list[dict], storage_dir: Path) -> int:
+def ensure_company(s: AiSettings, company_id: int, docs: list[dict], storage_dir: Path, *, name: str | None = None) -> int:
     """Index the company's documents (each {id, filename, storage_path, updated_at}); re-index when they change.
+    name: a collection of its own for some of them (the files of one engagement).
     Returns how many documents could not be read (scans, unsupported types)."""
     sig = hashlib.sha256((INDEX_VERSION + ("|ocr|" if ocr.available() else "|noocr|") +
                          "|".join(sorted(f"{d['id']}:{d['updated_at']}" for d in docs))).encode()).hexdigest()
-    col, rebuild = _fresh(_client(s), f"company_{company_id}", sig)
+    col, rebuild = _fresh(_client(s), name or f"company_{company_id}", sig)
     skipped = 0
     if rebuild:
         rows = []
@@ -174,15 +175,15 @@ def _dedupe(found: list[dict], k: int) -> list[dict]:
     return out[:k]
 
 
-def query(s: AiSettings, company_id: int, question: str, k: int = 10) -> list[dict]:
-    """The best passages from THIS company's collection and the library. No other collection is ever opened.
+def query(s: AiSettings, company_id: int, question: str, k: int = 10, *, name: str | None = None) -> list[dict]:
+    """The best passages from THIS company's collection (or the one called `name`) and the library. No other collection is ever opened.
     More candidates than k are fetched so that duplicates do not crowd out the other passages of a long list."""
     client = _client(s)
     vec = _embed(s, [question])
     found = []
-    for name in (f"company_{company_id}", "library"):
+    for col_name in (name or f"company_{company_id}", "library"):
         try:
-            col = client.get_collection(name)
+            col = client.get_collection(col_name)
         except Exception:                                                       # noqa: BLE001
             continue
         if col.count() == 0:

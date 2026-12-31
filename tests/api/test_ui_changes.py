@@ -78,7 +78,7 @@ def owner_counts(owner, ids):
         """SELECT i.company_id, count(*) FILTER (WHERE k.due_date < current_date) AS overdue,
                   count(*) FILTER (WHERE k.due_date >= current_date) AS soon
            FROM ops.task_instance k JOIN ops.activity_instance i ON i.id = k.instance_id
-           WHERE i.company_id = ANY(%s) AND NOT k.is_archived AND NOT i.is_archived AND k.status NOT IN ('completed', 'skipped')
+           WHERE i.company_id = ANY(%s) AND NOT k.is_archived AND NOT i.is_archived AND i.status <> 'cancelled' AND k.status NOT IN ('completed', 'skipped')
              AND k.due_date IS NOT NULL AND k.due_date <= current_date + 7 GROUP BY 1""", (ids,))}
     filings = {r["company_id"]: r["n"] for r in owner.execute(
         "SELECT company_id, count(*) AS n FROM core.v_filings_overdue WHERE company_id = ANY(%s) GROUP BY 1", (ids,))}
@@ -86,7 +86,7 @@ def owner_counts(owner, ids):
         """SELECT i.company_id, count(*) AS n FROM ops.confirmation c JOIN ops.task_instance k ON k.id = c.subject_id
            JOIN ops.activity_instance i ON i.id = k.instance_id
            WHERE c.subject_type = 'task_instance' AND c.status = 'pending' AND NOT c.is_archived AND i.company_id = ANY(%s)
-             AND NOT k.is_archived AND NOT i.is_archived GROUP BY 1""", (ids,))}
+             AND NOT k.is_archived AND NOT i.is_archived AND i.status <> 'cancelled' GROUP BY 1""", (ids,))}
     rules = {r["company_id"]: r["n"] for r in owner.execute(
         """SELECT c.id AS company_id, count(*) AS n FROM core.company c CROSS JOIN core.rule_definition r
            JOIN LATERAL (SELECT x.status FROM core.rule_evaluation x WHERE x.rule_id = r.id AND x.company_id = c.id AND NOT x.is_archived

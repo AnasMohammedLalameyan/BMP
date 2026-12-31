@@ -76,6 +76,59 @@ Audit tool (`app/exchange/`: 27 feeds declared in `sources.json`, obligations in
   with `python -m app.exchange.tools.record_fixtures` (it overwrites `tests/exchange/fixtures/<source>.json`), review the
   diff and rerun the tests. After that, `pytest tests/exchange --live` compares the live feeds with them before a release.
 
+## IPO Due Diligence (Activities Dashboard)
+
+The documents a company must give for the five PCS certificates of an IPO: 35 standard requests per engagement, what has come in, how long the rest
+has been awaited, and which certificates have everything. The list for the client covers only what is outstanding. The firm's Excel tracker can be downloaded and read back.
+
+* Code: `app/ipo/` (`requirements.py` the firm's list, `service.py` the rules, `workbook.py` Excel), router `ipo.py`, screens `act-ipo*.js`. Database: migration `023`.
+* Share capital certificate (**Share capital** tab): the client's share capital and transfers workbook is read into annexures B, C and D, which replace the "[●]" under
+  their headings in the firm's own .docx. Code: `capital.py` (reading, rules, checks), `certificate.py` (Word), `capital_store.py`, router `ipo_capital.py`, screen
+  `act-ipo-capital.js`. Database: migration `024`. Compared with the client's app: `node tests/ipo/tools/client_capital.js <client app.js>` writes
+  `tests/ipo/fixtures/client_capital.json`; the places where it deliberately differs are listed at the top of `capital.py` and `certificate.py`.
+* A filled certificate has no review step in the app: it is finished in Word.
+* AI: `app/ai/ipo.py`, router `ipo_ai.py`, screen `act-ipo-ai.js` (**Match a file** on the Tracker, and the **Assistant** tab). It saves and sends nothing by itself.
+  A match must name an item on the list and quote words that are in the file; only the beginning of each page is sent. Answers come from the tracker, the share capital
+  totals and the files attached to that engagement (a search index of its own, `ipo_<id>`). Holders' names from the share capital workbook and the client's contact are not
+  sent; names inside attached files and remarks can be. Long numbers (demat, folio) are hidden as well as PAN, Aadhaar, e-mail and phone.
+
+## FLA Return (Activities Dashboard)
+
+RBI's yearly return on foreign liabilities and assets, due by 15 July: one per company and year, Sections 1 to 4, totals and checks worked out on the server as you type,
+last year's closing figures carried forward, blanks filled from the company's records, Excel in the firm's layout for copying into FLAIR. Nothing is sent to RBI.
+
+* Code: `app/fla/` (`form.py` fields and formulas, `checks.py`, `records.py` pre-fill, `service.py` the rules, `workbook.py` Excel, `guidance.json` RBI's guidance), router `fla.py`,
+  screens `act-fla*.js`. Database: migrations `025`, `026`, `027`. Totals are never stored.
+* Reading figures from Excel: the company's financial statements, an overseas company's accounts, an earlier FLA return (`app/fla/statements.py`,
+  `returnfile.py`, `imports.py`, `act-fla-import.js`). Everything found is shown with its cell; only ticked figures are saved. The file is kept with
+  the return and left out of the meeting assistant. The lines chosen are looked for again in the company's next file. No .xls, no PDF.
+* Letters and papers (`letters.py`, `papers.py`, `act-fla-papers.js`): RBI's authority and verification letters filled in on RBI's own Word files (`app/fla/letters`), a change
+  request, RBI's acknowledgement (its year and date are read from the PDF), and the client's e-mails confirming that nothing is due, which allow the status "Not due".
+  Nothing is e-mailed. Letters are made when asked for and not stored.
+* AI (`app/ai/fla.py`, `app/routers/fla_ai.py`, `act-fla-ai.js`; hidden when AI is off): questions about one return, answered from what is recorded and the built-in guidance;
+  lines of the financial statements the fixed rules did not find (only the wording of lines is sent, no amounts, and nothing is ticked); a drafted e-mail to the client.
+  Names of investors and overseas companies are replaced before a question is sent. Nothing is saved or sent.
+* Compared with the client's app: `node tests/fla/tools/client_fla.js <client app.js>` writes `tests/fla/fixtures/client_fla.json`. It differs on purpose: each foreign investor and
+  overseas company has its own amounts; a listed company's equity is not valued at book value; an overseas company's equity is worked out from its accounts; holdings that do not
+  agree with Section 2 for the current year stop the return from being marked ready; FLAIR passwords are not kept.
+
+## Private Placement (Activities Dashboard)
+
+An issue of securities under Section 42: details, proposed allottees, the firm's 13-step checklist, required documents, a compliance check
+documents (PAS-4, covering letters, resolutions, EGM notice, PAS-5, List of Allottees, MGT-1, capital statement) with versions and maker-checker,
+and a history. A list of allottees is imported from Excel, CSV or Word; the company is checked against its MCA master data page; and after
+the allotment one person asks and another confirms, which writes the shareholders, allotments and holdings. With AI on it also suggests details from
+a valuation report or resolution, fills the form from a description, answers questions about the issue and words covering messages.
+
+* Code: `app/placement/` (`steps.py`, `compliance.py`, `service.py`, `documents.py` the wording, `document_store.py` versions and review,
+  `importer.py` the allottee list, `mca.py`, `official.py` posting), routers `placements.py`, `placement_documents.py` and `placement_records.py`, screens `act-placement*.js`.
+* Database: migrations `020`, `021` and `022`. The checklist runs on the task engine (template `PRIVATE_PLACEMENT`, status draft until the firm reviews it).
+* The compliance check is tested against the client's own app: `node tests/placement/tools/client_compliance.js <client app.js>` writes
+  `tests/placement/fixtures/client_compliance.json`. The places where it deliberately differs are listed in `compliance.py`.
+* The wording is tested the same way: `client_documents.js` writes `client_documents.json`; differences are listed in `documents.py`.
+* AI: `app/ai/placement.py`, router `placement_ai.py`, screen `act-placement-ai.js`. It saves and sends nothing. Values must stand in a real quote from
+  the document; answers may not contain a figure that is not in what they cite; allottees' names, PAN and bank account numbers are not sent with a question.
+
 ## Board Meeting drafting (Activities Dashboard)
 
 The firm's meeting documents are drafted from the meeting record in the firm's own wording (ported from the client's

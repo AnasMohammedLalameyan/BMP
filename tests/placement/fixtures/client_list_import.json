@@ -1,0 +1,147 @@
+{
+ "headings": {
+  "Sr. No.": "",
+  "Name of Allottee": "name",
+  "Name": "name",
+  "Shareholder Name": "name",
+  "Name of the Investor": "name",
+  "Father's / Husband's Name": "fatherSpouse",
+  "PAN": "pan",
+  "PAN / Passport": "pan",
+  "CIN": "pan",
+  "Address": "address",
+  "City": "address",
+  "Pin Code": "address",
+  "Bank Address": "",
+  "Mobile No.": "phone",
+  "Contact No": "phone",
+  "E-mail ID": "email",
+  "Email": "email",
+  "Occupation": "occupation",
+  "Nationality": "nationality",
+  "Folio No.": "folio",
+  "DP ID": "folio",
+  "Client ID": "folio",
+  "Status": "status",
+  "Category": "status",
+  "Nature of holder": "status",
+  "Date of Allotment": "dateOfAllotment",
+  "No. of Shares": "numSecurities",
+  "No. of securities allotted": "numSecurities",
+  "Shares": "numSecurities",
+  "Quantity": "numSecurities",
+  "Nominal Value": "faceValue",
+  "Face value per share": "faceValue",
+  "Premium per share": "premium",
+  "Premium": "premium",
+  "Amount to be paid": "amountToBePaid",
+  "Distinctive No. From": "distFrom",
+  "Distinctive No. To": "distTo",
+  "Whether allotment made in cash": "consideration",
+  "% of post issue holding": "pctPost",
+  "Remarks": ""
+ },
+ "grids": {
+  "plain": {
+   "grid": [
+    [
+     "Name",
+     "PAN",
+     "No. of shares"
+    ],
+    [
+     "A One",
+     "ABCDE1234F",
+     "10"
+    ],
+    [
+     "B Two",
+     "",
+     "20"
+    ]
+   ],
+   "header": 0,
+   "names": [
+    "A One",
+    "B Two"
+   ]
+  },
+  "titled": {
+   "grid": [
+    [
+     "Example Private Limited"
+    ],
+    [
+     "List of allottees",
+     "",
+     ""
+    ],
+    [
+     "Sr",
+     "Name of Allottee",
+     "PAN",
+     "No. of Shares"
+    ],
+    [
+     "1",
+     "A One",
+     "ABCDE1234F",
+     "10"
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "B Two",
+     "",
+     "20"
+    ],
+    [
+     "Total",
+     "",
+     "",
+     "30"
+    ],
+    [
+     "9",
+     "After Total",
+     "",
+     "1"
+    ]
+   ],
+   "header": 2,
+   "names": [
+    "A One",
+    "B Two"
+   ]
+  },
+  "sections": {
+   "grid": [
+    [
+     "Name",
+     "E-mail"
+    ],
+    [
+     "A One",
+     "a@example.com"
+    ],
+    [
+     "TABLE B",
+     ""
+    ],
+    [
+     "C Three",
+     "c@example.com"
+    ]
+   ],
+   "header": 0,
+   "names": [
+    "A One"
+   ]
+  }
+ }
+}

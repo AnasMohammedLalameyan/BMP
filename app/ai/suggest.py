@@ -11,7 +11,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from ..minutes_extract import _docs_for, _forms_for, display_title
+from ..minutes_extract import _docs_for, _forms_for, display_title  
 from .llm import invoke_structured
 from .masking import mask, unmask
 from .schemas import MeetingExtraction
@@ -161,11 +161,13 @@ def verify_quote(quote: str, claimed_page: int, pages: list[str], loose: frozens
     return None
 
 
-def pieces(pages: list[str], max_tokens: int) -> list[str]:
-    """Page-sized pieces of about max_tokens each (4 characters per token), every page labelled."""
+def pieces(pages: list[str], max_tokens: int, only: set | None = None) -> list[str]:
+    """Page-sized pieces of about max_tokens each (4 characters per token), every page labelled. only: the page numbers to include."""
     limit = max(800, max_tokens * 4 - 1200)
     out, cur = [], ""
     for n, text in enumerate(pages, 1):
+        if only is not None and n not in only:
+            continue
         text = text.strip()
         chunks = [text[i:i + limit] for i in range(0, len(text), limit)] or [""]
         for c in chunks:
@@ -190,9 +192,7 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
     ocr_pages = set(ocr_pages or ())             # pages read by OCR: matched loosely, and never shown as high confidence
     masked_pages, mapping = [], {}
     for p in pages:
-        mp, mm = mask(p)
-        masked_pages.append(mp)
-        mapping.update(mm)
+        masked_pages.append(mask(p, mapping)[0])          # one mapping for the whole document
     pass1 = _candidates(s, masked_pages, prompt("extract_meeting_v1.txt"), meta or {})
     pass2 = _candidates(s, masked_pages, prompt("extract_meeting_v1_second.txt"), meta or {})
 

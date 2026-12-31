@@ -1,0 +1,11 @@
+# PPCMS cloud deployment (/ppcms/ on bmpcloud.in).
+# Route the app's /api/rev and /api/data calls to api.php (single shared-data endpoint).
+# Nextcloud already runs Apache with mod_rewrite + AllowOverride enabled.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /ppcms/
+  RewriteRule ^api/(.*)$ api.php?op=$1 [QSA,L]
+</IfModule>
+
+# Never serve the raw data/backups folder over the web (api.php also self-protects it).
+RedirectMatch 403 (?i)/ppcms/data(/|$)

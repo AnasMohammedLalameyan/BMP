@@ -1687,6 +1687,295 @@ Primary key: `id`
 | `archived_at` | timestamp with time zone | yes |  |
 | `archived_by` | bigint | yes |  |
 
+### `core.ipo_engagement` (migration 023)
+
+One IPO due diligence engagement of a company: the firm collects documents for five PCS certificates.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `reference` | text | NO | IPO-YYYY-NNN, numbered per company and year in which it was recorded. |
+| `status` | text | NO |  |
+| `requested_on` | date | yes | Date the requisition list was issued to the company; ageing is counted from it. |
+| `target_date` | date | yes | Target date for filing the DRHP. |
+| `merchant_banker` | text | yes | Book running lead manager (BRLM). |
+| `contact_name` | text | yes |  |
+| `contact_email` | text | yes |  |
+| `notes` | text | yes |  |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.ipo_requirement` (migration 023)
+
+A document or information asked of the company for one of the PCS certificates: what was asked, when, and whether it has come in.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `engagement_id` | bigint | NO | FK -> `core.ipo_engagement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `certificate` | text | NO | A Articles of Association, B Companies Act compliance, C Corporate governance, D ESOP, E Share capital build-up. |
+| `item_no` | integer | NO | Number within the certificate. Not reused when an item is removed, so a number already sent to the client keeps its meaning. |
+| `description` | text | NO |  |
+| `status` | text | NO |  |
+| `date_received` | date | yes |  |
+| `requested_on` | date | yes | When this item was asked for (again); blank: the date of the engagement. |
+| `first_requested_on` | date | yes | When it was first asked for, once it has been asked for again. |
+| `remarks` | text | yes |  |
+| `is_flagged` | boolean | NO | Marked for follow-up: listed first. |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.ipo_requirement_document` (migration 023)
+
+A stored file received in answer to a requisition item. Several files can answer one item, and one file several items.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `requirement_id` | bigint | NO | FK -> `core.ipo_requirement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `document_id` | bigint | NO | FK -> `core.document` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.ipo_capital` (migration 024)
+
+What the firm has decided about an engagement's share capital history: who the promoters are, how names are printed, and allottees the workbook does not list.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `engagement_id` | bigint | NO | FK -> `core.ipo_engagement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `holders` | jsonb | NO | By simplified name: {"role": "promoter" \| "promoter_group" \| "selling" \| "other", "print_as": "..."}. |
+| `allottees` | jsonb | NO | By event (class, date, kind, nature): the list of {"name", "shares"} typed in where the workbook has only a sentence. |
+| `pre_offer_shares` | bigint | yes | Shares before the Offer, fully diluted; blank: worked out from the workbooks as equity plus preference. |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.ipo_capital_file` (migration 024)
+
+A file of the share capital certificate: a share history workbook, the promoter-group matrix, the firm's certificate, or a certificate filled from them.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `engagement_id` | bigint | NO | FK -> `core.ipo_engagement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `kind` | text | NO |  |
+| `document_id` | bigint | NO | FK -> `core.document` |
+| `filename` | text | NO |  |
+| `content` | jsonb | NO | What was read from it (entries of a workbook, names in a matrix), or for a filled certificate what was put where. |
+| `in_use` | boolean | NO | False once a newer file has replaced it or it was set aside; it is kept and can be used again. |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.private_placement` (migration 020)
+
+One private placement of securities (Companies Act 2013, Sec 42): the terms, valuation, capital position, bank account and the date of each statutory event. Its checklist is the linked ops.activity_instance.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `reference` | text | NO | PP-YYYY-NNN, numbered per company and year of the start date. |
+| `activity_instance_id` | bigint | NO | The running checklist (template PRIVATE_PLACEMENT). FK -> `ops.activity_instance` |
+| `status` | text | NO |  |
+| `start_date` | date | NO |  |
+| `due_date` | date | yes |  |
+| `security_type` | text | NO |  |
+| `identified_persons` | integer | yes | Number of persons identified, until the allottees are listed (the list then counts). |
+| `number_of_securities` | bigint | yes |  |
+| `face_value` | numeric(18,4) | yes |  |
+| `premium` | numeric(18,4) | yes |  |
+| `issue_price` | numeric(18,4) | yes |  |
+| `total_amount` | numeric(20,2) | yes |  |
+| `consideration_type` | text | NO |  |
+| `consideration_details` | text | yes |  |
+| `offer_validity_days` | integer | NO |  |
+| `offer_serial_no` | text | yes |  |
+| `application_no` | text | yes |  |
+| `security_terms` | text | yes |  |
+| `authorised_equity_shares` | bigint | yes |  |
+| `authorised_equity_value` | numeric(18,4) | yes | Nominal value per share, rupees. The *_value columns of the capital position are all per share. |
+| `authorised_preference_shares` | bigint | yes |  |
+| `authorised_preference_value` | numeric(18,4) | yes |  |
+| `existing_equity_shares` | bigint | yes |  |
+| `existing_equity_value` | numeric(18,4) | yes |  |
+| `existing_preference_shares` | bigint | yes |  |
+| `existing_preference_value` | numeric(18,4) | yes |  |
+| `securities_premium_before` | numeric(20,2) | yes |  |
+| `securities_premium_after` | numeric(20,2) | yes |  |
+| `bank_account_no` | text | yes |  |
+| `bank_name` | text | yes |  |
+| `bank_branch` | text | yes |  |
+| `bank_ifsc` | text | yes |  |
+| `bank_micr` | text | yes |  |
+| `bank_swift` | text | yes |  |
+| `valuer_name` | text | yes |  |
+| `valuer_ibbi_no` | text | yes |  |
+| `valuer_member_body` | text | yes |  |
+| `valuer_membership_no` | text | yes |  |
+| `valuer_pan` | text | yes |  |
+| `valuer_email` | text | yes |  |
+| `valuer_mobile` | text | yes |  |
+| `valuer_udin` | text | yes |  |
+| `valuer_udin_issued_on` | date | yes |  |
+| `valuation_method` | text | yes |  |
+| `valuation_report_date` | date | yes |  |
+| `valuation_relevant_date` | date | yes | The relevant date of the valuation, compared with the start date (90 days). |
+| `value_per_security` | numeric(18,4) | yes |  |
+| `officer_name` | text | yes |  |
+| `officer_designation` | text | yes |  |
+| `officer_address` | text | yes |  |
+| `officer_phone` | text | yes |  |
+| `officer_email` | text | yes |  |
+| `board_meeting_id` | bigint | yes | FK -> `core.meeting` |
+| `general_meeting_id` | bigint | yes | FK -> `core.meeting` |
+| `allotment_meeting_id` | bigint | yes | FK -> `core.meeting` |
+| `board_meeting_date` | date | yes | Actual date of the Board Meeting approving the offer; when blank, the date of the linked meeting is used once it is held. |
+| `special_resolution_date` | date | yes | Actual date of the special resolution (EGM); when blank, the date of the linked meeting is used once it is held. |
+| `mgt14_filed_date` | date | yes |  |
+| `offer_letter_date` | date | yes |  |
+| `money_received_date` | date | yes |  |
+| `allotment_date` | date | yes | Actual date of allotment; when blank, the date of the linked meeting is used once it is held. |
+| `pas3_filed_date` | date | yes |  |
+| `certificates_issued_date` | date | yes |  |
+| `fcgpr_filed_date` | date | yes |  |
+| `notes` | text | yes |  |
+| `disclosures` | jsonb | yes | (021) Answers to the statements made in the offer documents, by key: {"standard": true} or {"text": "..."}. |
+| `disclosures_confirmed_by` | bigint | yes | (021) Who last answered them. FK -> `core.app_user` |
+| `disclosures_confirmed_at` | timestamp with time zone | yes | (021) |
+| `official_request` | jsonb | yes | (022) The last request to post the allotment: share class chosen, fingerprint, confirmation, and the note when it was returned. |
+| `official_by` | bigint | yes | (022) Who confirmed the posting to the official records. FK -> `core.app_user` |
+| `official_at` | timestamp with time zone | yes | (022) When it was posted. From then on a trigger locks the terms and the allottees. |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.placement_allottee` (migration 020)
+
+Persons identified for a private placement. PROPOSED allottees only: separate from core.shareholder and core.allotment, which hold the official records.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `placement_id` | bigint | NO | FK -> `core.private_placement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `name` | text | NO |  |
+| `folio_no` | text | yes | Folio number, or DP ID and client ID. |
+| `father_or_spouse_name` | text | yes |  |
+| `occupation` | text | yes |  |
+| `nationality` | text | yes |  |
+| `pan` | text | yes | PAN; passport or CIN / registration number for persons without one. |
+| `address` | text | yes |  |
+| `phone` | text | yes |  |
+| `email` | text | yes |  |
+| `category` | text | yes |  |
+| `is_existing_member` | boolean | NO |  |
+| `is_non_resident` | boolean | NO | A non-resident allottee brings in Form FC-GPR. |
+| `is_excluded_from_limit` | boolean | NO | Qualified institutional buyer or employee stock option: not counted in the 200-person limit. |
+| `number_of_securities` | bigint | yes |  |
+| `amount_payable` | numeric(20,2) | yes | Blank: number of securities x issue price. |
+| `amount_received` | numeric(20,2) | yes |  |
+| `received_on` | date | yes |  |
+| `distinctive_from` | bigint | yes |  |
+| `distinctive_to` | bigint | yes |  |
+| `allotment_id` | bigint | yes | (022) The official allotment made from this row. Unique. FK -> `core.allotment` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.placement_required_document` (migration 020)
+
+Register of the documents a private placement needs (the firm's "Documents Required" sheet): who prepares, who executes, and where each one stands.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `placement_id` | bigint | NO | FK -> `core.private_placement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `sr_no` | integer | NO |  |
+| `description` | text | NO |  |
+| `prepared_by` | text | yes |  |
+| `executed_by` | text | yes |  |
+| `status` | text | NO |  |
+| `document_id` | bigint | yes | The stored file, once there is one. FK -> `core.document` |
+| `remarks` | text | yes |  |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.placement_document` (migration 020)
+
+Every version of every document drafted for a private placement (one row per version), as core.meeting_document is for meetings.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `placement_id` | bigint | NO | FK -> `core.private_placement` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `doc_kind` | text | NO |  |
+| `allottee_id` | bigint | yes | The allottee an individual offer letter or covering letter is addressed to. FK -> `core.placement_allottee` |
+| `version` | integer | NO |  |
+| `origin` | text | NO |  |
+| `document_id` | bigint | NO | FK -> `core.document` |
+| `status` | text | NO | Draft -> Under review -> Approved -> Signed; a returned document goes back to Draft. |
+| `review_note` | text | yes |  |
+| `source_hash` | text | yes | (021) Fingerprint of the wording and details a generated version was made from. |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+Migration 020 also adds `ops.task_instance.assigned_to` (FK -> `core.app_user`): the person responsible for one step.
+
 ### `core.v_meeting_deadlines` (view)
 
 Notice, draft-minutes, signing and next-meeting due dates for every live meeting (client rule bmDates). security_invoker: scoped by row-level security.
@@ -1924,3 +2213,95 @@ Primary key: `id`
 | `old_row` | jsonb | yes |  |
 | `new_row` | jsonb | yes |  |
 | `changed_at` | timestamp with time zone | NO |  |
+
+### `core.fla_return` (migration 025)
+
+RBI annual return on Foreign Liabilities and Assets (FLA): one per company and year, due by 15 July.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `year_end` | integer | NO | Year of the 31 March the return is for: 2026 means April 2025 to March 2026. |
+| `status` | text | NO | Draft, Ready or Filed. Only a draft can be changed. |
+| `is_provisional` | boolean | NO | Prepared from unaudited figures. |
+| `filed_on` | date | yes | Set only while Filed. |
+| `particulars` | jsonb | NO | Section 1, by field name (`app/fla/form.py`). |
+| `figures` | jsonb | NO | Amounts entered in Sections 2 to 4, by "item.column", as text. |
+| `notes` | text | yes | Internal; not part of the return. |
+| `carried_from_id` | bigint | yes | FK -> `core.fla_return` |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.fla_party` (migration 025)
+
+A foreign investor (Section 3) or an overseas company (Section 4) in an FLA return, each with its own amounts. Below 10% it is a country, not a person.
+
+Primary key: `id`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `id` | bigint | NO |  |
+| `return_id` | bigint | NO | FK -> `core.fla_return` |
+| `company_id` | bigint | NO | FK -> `core.company` |
+| `kind` | text | NO | `fdi_10` / `fdi_lt10` invested in the company, 10% or more / less; `odi_10` / `odi_lt10` the company invested in it. |
+| `name` | text | yes | Name or country is required. |
+| `country` | text | yes |  |
+| `pct_prev` | numeric | yes | Holding % at the previous 31 March. |
+| `pct_cur` | numeric | yes | Holding % at the 31 March of the return. |
+| `figures` | jsonb | NO | Its amounts, by "item.column", as text; the currency of an overseas company's accounts. |
+| `created_at` | timestamp with time zone | NO |  |
+| `updated_at` | timestamp with time zone | NO |  |
+| `is_archived` | boolean | NO |  |
+| `archived_at` | timestamp with time zone | yes |  |
+| `archived_by` | bigint | yes |  |
+
+### `core.fla_import` (migration 026)
+
+A file that figures of an FLA return were read from. Written only by the import in the FLA return.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `id` | bigint | NO | PK |
+| `return_id` | bigint | NO | FK -> `core.fla_return` |
+| `company_id` | bigint | NO | FK -> `core.company`; row-level security |
+| `party_id` | bigint | yes | FK -> `core.fla_party`; the overseas company, only for `overseas` |
+| `kind` | text | NO | `financials`, `overseas` or `fla_file` |
+| `document_id` | bigint | NO | FK -> `core.document` (type `FLA_SOURCE`) |
+| `filename` | text | NO | |
+| `picks` | jsonb | NO | lines chosen for each item (sheet, wording) and the unit of each sheet; used for the company's next file |
+| `applied` | jsonb | NO | what was put in the return: `{cell: {value, from}}`; `p<id>:<cell>` for an investor or overseas company |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at`, `updated_at`, `is_archived`, `archived_at`, `archived_by` | | | as in the other tables |
+
+### `core.fla_return`: added by migration 027
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `letters` | jsonb | NO | details for the FLAIR letters that are not in Section 1: address, office, name, designation, pan, signer, signer_designation, date, changes |
+
+`status` may also be `Not due`: the client has confirmed by e-mail that nothing is outstanding.
+
+### `core.fla_paper` (migration 027)
+
+Kept with an FLA return: RBI's acknowledgement, or a client's e-mail confirming that no return is due.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `id` | bigint | NO | PK |
+| `return_id` | bigint | NO | FK -> `core.fla_return` |
+| `company_id` | bigint | NO | FK -> `core.company`; row-level security |
+| `kind` | text | NO | `acknowledgement` (one live per return) or `nil_email` |
+| `document_id` | bigint | yes | FK -> `core.document` (type `FLA_ACK`); required for an acknowledgement |
+| `filename` | text | yes | |
+| `year_end` | integer | yes | year named in the acknowledgement |
+| `dated` | date | yes | printing date of the acknowledgement, or date of the e-mail |
+| `subject`, `body` | text | yes | the e-mail; `body` and `dated` required for one |
+| `created_by` | bigint | yes | FK -> `core.app_user` |
+| `created_at`, `updated_at`, `is_archived`, `archived_at`, `archived_by` | | | as in the other tables |

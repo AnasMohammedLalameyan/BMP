@@ -16,27 +16,28 @@ DUE_SOON_DAYS = 7
 KINDS = ("overdue_filings", "overdue_tasks", "due_soon_tasks", "pending_confirmations", "rules_action_required")
 
 TASKS_SQL = """
-SELECT i.company_id, k.id AS task_id, s.title, t.name AS activity, k.due_date,
+SELECT i.company_id, k.id AS task_id, s.title, t.name AS activity, t.code, k.due_date,
        (k.due_date < current_date) AS overdue
 FROM ops.task_instance k
 JOIN ops.activity_instance i ON i.id = k.instance_id
 JOIN activity.step_template s ON s.id = k.step_id
 JOIN activity.activity_template t ON t.id = i.template_id
-WHERE i.company_id = ANY(%(ids)s::bigint[]) AND NOT k.is_archived AND NOT i.is_archived
+WHERE i.company_id = ANY(%(ids)s::bigint[]) AND NOT k.is_archived AND NOT i.is_archived AND i.status <> 'cancelled'
   AND k.status NOT IN ('completed', 'skipped') AND k.due_date IS NOT NULL
   AND k.due_date <= current_date + %(soon)s
 ORDER BY k.due_date, k.id
 """
 
 CONFIRMATIONS_SQL = """
-SELECT i.company_id, c.id AS confirmation_id, s.title, ru.name AS requested_by_name, c.created_at
+SELECT i.company_id, c.id AS confirmation_id, s.title, t.code, ru.name AS requested_by_name, c.created_at
 FROM ops.confirmation c
 JOIN ops.task_instance k ON k.id = c.subject_id
 JOIN ops.activity_instance i ON i.id = k.instance_id
 JOIN activity.step_template s ON s.id = k.step_id
+JOIN activity.activity_template t ON t.id = i.template_id
 LEFT JOIN core.app_user ru ON ru.id = c.requested_by
 WHERE c.subject_type = 'task_instance' AND c.status = 'pending' AND NOT c.is_archived
-  AND i.company_id = ANY(%(ids)s::bigint[]) AND NOT k.is_archived AND NOT i.is_archived
+  AND i.company_id = ANY(%(ids)s::bigint[]) AND NOT k.is_archived AND NOT i.is_archived AND i.status <> 'cancelled'
 ORDER BY c.created_at, c.id
 """
 
@@ -51,6 +52,11 @@ JOIN LATERAL (SELECT x.status, x.financial_year FROM core.rule_evaluation x
 WHERE c.id = ANY(%(ids)s::bigint[]) AND NOT c.is_archived AND r.is_active AND NOT r.is_archived AND e.status = 'action_required'
 ORDER BY r.name
 """
+
+
+def _screen(template_code: str) -> str:
+    """Where a task is worked on."""
+    return "/activities-dashboard" + ("#/placements" if template_code == "PRIVATE_PLACEMENT" else "")
 
 
 @router.get("/notifications")
@@ -82,12 +88,12 @@ def notifications(request: Request, ctx: UserCtx = Depends(current_user)):
             "entity:government_filing")
     for k in tasks:
         if k["overdue"]:
-            add(k["company_id"], "overdue_tasks", "no", f"Task overdue: {k['title']}", f"{k['activity']} - due {k['due_date']}", "/activities-dashboard")
+            add(k["company_id"], "overdue_tasks", "no", f"Task overdue: {k['title']}", f"{k['activity']} - due {k['due_date']}", _screen(k["code"]))
         else:
-            add(k["company_id"], "due_soon_tasks", "part", f"Task due soon: {k['title']}", f"{k['activity']} - due {k['due_date']}", "/activities-dashboard")
+            add(k["company_id"], "due_soon_tasks", "part", f"Task due soon: {k['title']}", f"{k['activity']} - due {k['due_date']}", _screen(k["code"]))
     for c in confirmations:
         who = f" (asked by {c['requested_by_name']})" if c["requested_by_name"] else ""
-        add(c["company_id"], "pending_confirmations", "prog", f"Confirmation waiting: {c['title']}", f"A named person must confirm{who}", "/activities-dashboard")
+        add(c["company_id"], "pending_confirmations", "prog", f"Confirmation waiting: {c['title']}", f"A named person must confirm{who}", _screen(c["code"]))
     for r in rules:
         add(r["company_id"], "rules_action_required", "no", f"Rule needs action: {r['name']}", f"{r['code']} - evaluated for {r['financial_year']}", "rules")
 

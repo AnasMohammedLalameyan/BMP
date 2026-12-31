@@ -57,3 +57,87 @@ Sign in as an administrator; repeat the starred (★) lines as the manager (writ
 | D28 | Proof of dispatch | Send; open **Documents** | Notice row shows "Sent <date>: v<n>, x of y" (and who was not reached); Date of notice filled in if it was empty | | |
 | D29 | AI off | Switch AI off; Draft notice | Still available, with the standard covering message; with AI on the covering paragraph is written by AI (editable) | | |
 
+## Private Placement (stage 1)
+
+| # | What | Steps | Expected | Result | Notes |
+|---|---|---|---|---|---|
+| P1 | Start | Activities Dashboard > **Private Placement** > **+ New private placement** | Reference PP-<year>-001; 13 steps with due dates counted from the start date; 10 required documents; share capital filled in from the company's record | | |
+| P2 | Details | Enter issue price, face value and number; **Work out premium and total**; save; then try a future filing date | Premium and total worked out; the future date is refused under its field | | |
+| P3 | Leave unsaved | Change a detail, then click another tab or company | Asked before the change is lost | | |
+| P4 | Allottees | Add two allottees, search, edit, remove one | Totals and percentage follow; the company's Shareholders list is unchanged ★ | | |
+| P5 | Order and approval | Complete step 2 before step 1; ask for approval of step 1 as a manager, approve as another person | Step 2 is held back; step 1 completes only after approval; the manager cannot approve their own request ★ | | |
+| P6 | Dates | Complete a filing step | The actual date is asked for and appears under Details | | |
+| P7 | Step edit | Set a person, due date and remarks; then change the issue's start date | Saved; other open steps move, the hand-set date stays | | |
+| P8 | Compliance check | Open the tab before and after recording dates | Fail / Check / Pass agree with the client's own dashboard for the same figures | | |
+| P9 | Cancel, archive | Set status Cancelled; archive; Show archived; Restore | Its steps leave the bell while cancelled or archived and return on restore | | |
+| P10 | Read-only client | Open as the client | Everything readable, no buttons; another company's issue is Not found ★ | | |
+| P11 | Statements | Documents > **Answer**; leave one unanswered; then answer all | PAS-4 and the EGM notice cannot be sent for review until all are answered; who answered is shown | | |
+| P12 | Draft | Generate each document; Preview, Word, PDF | Figures match Details; missing details print as a line and are listed under the name | | |
+| P13 | Letters | Generate PAS-4 and covering letters for all; Download all (ZIP) | One letter per allottee, each naming only that person | | |
+| P14 | Changed details | Change the premium, return to Documents | Drafted versions say the details changed; they must be generated again before review | | |
+| P15 | Edit in Word | Download, edit, **Upload edited version**; open Versions | A new version; the comparison shows the edit | | |
+| P16 | Maker and checker | Send for review; try to approve it yourself; return and approve as another person; Mark signed | Own document refused; a return needs a note; listed in Document Reviewer meanwhile | | |
+| P17 | Import a list | Allottees > **Import a list**: Excel, CSV or Word | Columns matched and correctable; unreadable values listed by row, never guessed; nothing saved before **Import** | | |
+| P18 | Import again | The same file; then with a changed amount, **Update**; then **Make the list match** | Nobody added twice; blank cells change nothing; removals counted and asked about | | |
+| P19 | MCA data | Details > **Check the company against MCA data** | Record and page side by side; only ticked values are saved; another company's page refused | | |
+| P20 | Ask to post | **Official records** after step 9 | Problems listed first; shows new and present shareholders, held before and after; the asker cannot confirm | | |
+| P21 | Confirm | Another person: return with a note; then **Confirm and post** | Shareholders, allotments and holdings appear in the Database Dashboard; terms and allottees are locked | | |
+| P22 | Describe it | New private placement, or Details: **Describe it instead** | Only what was said is filled in; nothing saved until Create / Save details | | |
+| P23 | Suggest from a document | Details > **Suggest from a document**: a valuation report, then a scan | Each value with its words and page; differences and uncertain values not ticked; pages not read are named | | |
+| P24 | Ask | **Assistant** > Ask: what is open or late; which checks fail; something not recorded | Answers agree with Checklist and Compliance check; says so when it does not know | | |
+| P25 | Covering message | **Assistant** > Covering message, each kind | Polite text without invented facts; dates and amounts are those recorded; nothing is sent | | |
+| P26 | AI off | `AI_ENABLED=false`, restart | No AI buttons and no Assistant tab; everything else works | | |
+
+## IPO Due Diligence (stage 1)
+
+| # | Check | Steps | Expected | Pass? | Notes |
+|---|---|---|---|---|---|
+| I1 | New engagement | **IPO Due Diligence** > New engagement | 35 items under certificates A to E, worded as in the firm's tracker | | |
+| I2 | Tracker | Change status, date received, remarks; star an item | Saved at once; Received fills today's date; a date on a pending item marks it received; a future date is refused | | |
+| I3 | Files | **Attach file**: upload one, choose a stored one | Opens from the item; status unchanged; also listed under the company's documents | | |
+| I4 | Items | Add, reword, remove, put back | Numbers already used are not given to another item | | |
+| I5 | Overview | Mark every item of one certificate received or not applicable | That certificate shows "Ready to issue" | | |
+| I6 | Follow-ups | **Asked again**; **Received today**; copy the list | Waiting days restart, the first date is kept; the list has only what is outstanding | | |
+| I7 | Excel | Download, change it, **Update from Excel**; also the firm's own tracker | Differences are shown first; steps backwards are not ticked; blank cells change nothing | | |
+| I8 | Access | Read-only client; another company's user | Client can read, not change; the other user sees nothing | | |
+| I9 | Share capital: read | **Share capital** tab, read a real cap table; then a separate transfers workbook | "All … entries are accounted for"; rows to check and figures that do not agree are listed with their rows | | |
+| I10 | Allottees in a sentence | **Set allottees** for a bonus issue | Running total against the event; names appear in annexure B | | |
+| I11 | Promoters | Mark by hand; read the promoter-group matrix; print a different name | Annexure C lists only promoters; a role set by hand stands | | |
+| I12 | Corrected workbook | Read it again under the same name | Replaces the earlier one; roles, names and allottees are kept | | |
+| I13 | Certificate | Fill the firm's own certificate and open it in Word | Tables under the right headings; everything else unchanged; [●] left are counted | | |
+| I14 | Check the figures | Compare the annexures with a certificate the firm has already issued | Same rows, totals and percentages, or a difference listed in the README's references | | |
+| I15 | Match a file | Tracker > **Match a file** with a real paper; tick the right items | Sensible items with words from the file; nothing changes before "Attach to ticked items"; the status changes only where chosen | | |
+| I16 | A file that answers nothing | **Match a file** with an unrelated file | "No item could be matched"; nothing is stored | | |
+| I17 | Ask | **Assistant** tab: what is outstanding; what an attached file says; something unrelated | Answers name their source and agree with the tracker; the unrelated question is declined | | |
+| I18 | Reminder | **Assistant** > Covering message, each kind | Polite wording, the right contact and only outstanding items; nothing is sent | | |
+| I19 | AI off | AI_ENABLED=false, restart | No Assistant tab and no "Match a file"; everything else works | | |
+
+## FLA Return (stage 1)
+
+| # | Check | Steps | Expected | Pass? | Notes |
+|---|---|---|---|---|---|
+| F1 | New return | FLA Return > **+ New return** for a company with foreign shareholders | A draft with the company's details, capital, foreign shareholders and first FDI month where they are recorded; a list of what was filled | | |
+| F2 | Financials | Section 2: type a real return's figures | Totals follow as you type; 2.3 and 4.3 agree with the filed return | | |
+| F3 | Investors | Section 3: open an investor | 1.1 is worked out from net worth and holding % while blank; a typed amount replaces it; a listed company is asked for the market value | | |
+| F4 | Several investors | Add a second investor | Each has its own amounts and the total is shown. **Compare with RBI's form: one block for each, or one for all?** | | |
+| F5 | Overseas company | Section 4: add one with its accounts in its currency | 1.1 in rupees agrees with (3.3 ÷ 3.2) × (3.5 × 3.6) ÷ 1,00,000 | | |
+| F6 | Checks | Open **Checks**, then **Open** on a line | It goes to the field; sensible messages | | |
+| F7 | Ready and filed | Mark ready with errors, then without; mark filed; reopen | Refused while something is to be put right; locked once ready; the filing date is asked for | | |
+| F8 | Next year | **Start next year's return** | This year's closing figures are in the previous-year column; current year blank; yearly questions blank | | |
+| F9 | Excel | **Excel** on a real return | The firm's layout; can be copied into FLAIR | | |
+| F10 | 4.2 | Section 2, 4.2: **Use 3.5** | **Confirm with the firm**: it reports the year's retained profit here, while RBI's wording asks for the balance of the profit and loss account | | |
+| F11 | Phone | Open each section on a phone | Tables scroll sideways inside their card | | |
+| F12 | Read financial statements | Overview or Section 2: **Read the financial statements**, with a real .xlsx | Each figure shows its line and cell; units and years are right; nothing is saved until **Put ticked figures in the return** | | |
+| F13 | Correct a pick | Choose another line, add a second line, change a unit | The figure changes at once | | |
+| F14 | Figures already entered | Read a file into a return with figures | They are not ticked, and the present figure is shown | | |
+| F15 | Source | Click the blue dot beside a figure, then type over the figure | The dot shows the cell and file; it goes once the figure is changed | | |
+| F16 | Overseas company | Section 4, open the company, **Read its accounts** | Amounts in its own currency, in full | | |
+| F17 | Last year's Excel | Overview: **Read an FLA return in Excel**, with the firm's own file | Closing figures go to the previous-year column; another company's file is pointed out | | |
+| F18 | Next file | Read the company's next statements | The lines chosen by hand last time are found again | | |
+| F19 | FLAIR letters | **Letters and papers**: fill in the details, save, open each letter as Word and PDF | RBI's wording and layout; the company's letterhead is on when it is stored; what is missing is listed | | |
+| F20 | Change request | Add a detail to change, open the letter | Each change is listed, old and new | | |
+| F21 | Acknowledgement | Add a real acknowledgement PDF from FLAIR | Year and date are read; another year or company is pointed out; the date is offered in **Mark filed** | | |
+| F22 | Nothing due | Add the client's e-mail, **Mark not due** | Refused while the return shows foreign investment at 31 March; otherwise no longer shown as late | | |
+| F23 | Ask about a return | **Assistant**: ask what is still to be put right, the net worth, what goes in 4.2, and something unrelated | Short answers with the section they come from; the unrelated question is not answered; no verdict on whether the return is right | | |
+| F24 | Lines not found | Read a file with unusual wording, **Look for the lines not found** | Suggestions are marked "AI: check" and none is ticked; figures and cells are right | | |
+| F25 | E-mail to the client | **Assistant**: draft each kind of message | The list matches what is missing; it can be edited and copied; nothing is sent | | |

@@ -95,7 +95,7 @@ class Factory:
     def payloads(self, table, company=1) -> list[dict]:
         """One or more payloads that, together, populate every writable field of `table`."""
         n = self.uniq()
-        cols = [c for c in self.ent[table]["columns"] if c["writable"] and c["name"] not in SKIP_SECRETS]
+        cols = [c for c in self.ent[table]["columns"] if c["writable"] and c["name"] not in SKIP_SECRETS and not (table == "placement_allottee" and c["name"] == "allotment_id")]
         base = {c["name"]: self.value(table, c, n, company) for c in cols}
         if "company_id" in base:
             base["company_id"] = company
@@ -104,6 +104,10 @@ class Factory:
         return out if isinstance(out, list) else [out]
 
     def create(self, table, company=1, **over):
+        if table == "private_placement":             # started with its checklist, never by a bare insert
+            r = self.admin.post(f"/companies/{company}/placements", {"security_type": "Equity Shares", "start_date": "2026-04-01"})
+            assert r.status_code == 201, r.text[:500]
+            return r.json()["placement"]
         payload = self.payloads(table, company)[0]
         payload.update(over)
         r = self.admin.post(f"/entities/{table}", payload)
@@ -148,6 +152,11 @@ class Factory:
     def _fix_notice_dispatch(self, p, n, c):
         p["attachments"] = [{"doc_kind": "notice", "version": 1, "format": "pdf", "filename": f"notice_{n}.pdf"}]
         p["status"] = "sent"
+        return p
+
+    # ---- Private Placement (migration 020)
+    def _fix_placement_required_document(self, p, n, c):
+        p["sr_no"] = 100 + n
         return p
 
     def _fix_doc_template(self, p, n, c):
@@ -268,10 +277,12 @@ class Factory:
 
 # tables the generic create endpoint deliberately refuses (a workflow creates them) or that are read-only
 WORKFLOW_CREATED = {"company", "activity_instance", "task_instance",
-                    "doc_settings"}          # one firm row, created by migration 017
+                    "doc_settings",          # one firm row, created by migration 017
+                    "private_placement", "placement_document",
+                    "ipo_engagement", "ipo_requirement", "ipo_requirement_document", "ipo_capital", "ipo_capital_file", "fla_return", "fla_party", "fla_import", "fla_paper"}     # started with its checklist (tests/api/test_placements_api.py)
 READ_ONLY = {"entity_field_registry"}
 # columns of creatable tables that only a workflow action may set (proved in the workflow tests instead)
-WORKFLOW_COLUMNS = {"confirmation": {"requested_by", "confirmed_by", "confirmed_at", "status"}}
+WORKFLOW_COLUMNS = {"confirmation": {"requested_by", "confirmed_by", "confirmed_at", "status"}, "placement_allottee": {"allotment_id"}}
 
 
 def same(col, sent, got):

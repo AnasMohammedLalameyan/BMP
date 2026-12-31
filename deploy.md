@@ -908,7 +908,7 @@ pack, resolution library, reviewer and calendar) need three things on the VM bes
    ```bash
    cd /opt/bmp/app && source venv/bin/activate
    pip install -r requirements.txt                    # python-docx, docxtpl, docxcompose, mammoth
-   python scripts/setup_db.py                         # applies 016_resolution_library, 017_document_drafting, 018_meeting_deadlines_view, 019_notice_dispatch
+   python scripts/setup_db.py                         # applies 016_resolution_library, 017_document_drafting, 018_meeting_deadlines_view, 019_notice_dispatch, 020_private_placement, 021_placement_documents, 022_placement_official_records, 023_ipo_due_diligence, 024_ipo_share_capital, 025_fla_return, 026_fla_import, 027_fla_papers
    python scripts/import_resolution_docket.py         # 98 docket resolutions + 8 firm built-ins; safe to re-run (adds nothing)
    sudo systemctl restart bmp
    ```

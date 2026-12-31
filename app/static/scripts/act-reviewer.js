@@ -9,12 +9,18 @@ import { $, esc, fmtDate, fmtDateTime, toast } from "./util.js";
 async function queue() {
   const host = $("#revQueue");
   try {
-    const { reviews } = await D.reviewQueue();
+    const { reviews, placements, postings } = await D.reviewQueue();
     host.innerHTML = reviews.length ? `<table class="table table-sm"><thead><tr><th>Company</th><th>Meeting</th><th>Document</th><th>Sent by</th><th>When</th></tr></thead><tbody>
       ${reviews.map((r) => `<tr><td>${esc(r.company_name)}</td><td>${esc(r.meeting_number || "")} · ${esc(fmtDate(r.meeting_date))}</td>
         <td>${esc(r.label)} v${r.version}</td><td>${esc(r.requested_by_name || "")}${r.mine ? " (you)" : ""}</td><td>${esc(fmtDateTime(r.sent_at))}</td></tr>`).join("")}</tbody></table>
       <div class="small text-muted">Open the meeting's Documents panel to approve or return a document. You cannot check one you sent yourself.</div>`
-      : `<div class="text-muted small">Nothing is waiting for review.</div>`;
+      : placements.length || postings.length ? "" : `<div class="text-muted small">Nothing is waiting for review.</div>`;
+    if (placements.length) host.insertAdjacentHTML("beforeend", `<h6 class="mt-3">Private placements</h6><table class="table table-sm"><thead><tr><th>Company</th><th>Issue</th><th>Document</th><th>Sent by</th></tr></thead><tbody>
+      ${placements.map((r) => `<tr><td>${esc(r.company_name)}</td><td><a href="#/placements/${r.placement_id}/documents">${esc(r.reference)}</a></td>
+        <td>${esc(r.label)}${r.allottee_name ? `: ${esc(r.allottee_name)}` : ""} v${r.version}</td><td>${esc(r.requested_by_name || "")}${r.mine ? " (you)" : ""}, ${esc(fmtDateTime(r.sent_at))}</td></tr>`).join("")}</tbody></table>`);
+    if (postings.length) host.insertAdjacentHTML("beforeend", `<h6 class="mt-3">Allotments to post to the official records</h6><table class="table table-sm"><thead><tr><th>Company</th><th>Issue</th><th>Asked by</th></tr></thead><tbody>
+      ${postings.map((r) => `<tr><td>${esc(r.company_name)}</td><td><a href="#/placements/${r.placement_id}/official">${esc(r.reference)}</a></td>
+        <td>${esc(r.requested_by_name || "")}${r.mine ? " (you)" : ""}, ${esc(fmtDateTime(r.sent_at))}</td></tr>`).join("")}</tbody></table>`);
   } catch (e) { host.innerHTML = `<div class="text-danger small">${esc(e.message)}</div>`; }
 }
 

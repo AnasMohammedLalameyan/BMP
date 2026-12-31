@@ -64,3 +64,26 @@ class Claim(BaseModel):
 class AskAnswer(BaseModel):
     claims: list[Claim] = Field(default_factory=list)
     insufficient: bool = False
+
+
+class FileMatch(BaseModel):
+    """A requisition item that a file answers."""
+    item: str
+    source_quote: str
+    page: int = 1
+    complete: bool = False
+
+
+class FileMatches(BaseModel):
+    matches: list[FileMatch] = Field(default_factory=list)
+
+
+class LinePick(BaseModel):
+    """A line of the financial statements that gives an item of the FLA return."""
+    item: str
+    line: str
+    words: str
+
+
+class LinePicks(BaseModel):
+    picks: list[LinePick] = Field(default_factory=list)

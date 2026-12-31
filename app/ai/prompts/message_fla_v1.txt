@@ -1,0 +1,3 @@
+# version: 1
+Write a short, polite and plain covering message (two to four sentences) for an e-mail that a firm of company secretaries sends to its client about the client's yearly return on foreign liabilities and assets (the FLA return) with the Reserve Bank of India. You are told only what kind of message it is.
+It must start with "Dear {recipient_name}," on its own line. The details follow below your text: refer to them as the details below and do not name any of them. Do not state any date, number, deadline, name of a company or section of a law. Do not mention penalties or legal consequences and do not promise anything. Never use square brackets or any fill-in other than {recipient_name}. Do not sign the message.

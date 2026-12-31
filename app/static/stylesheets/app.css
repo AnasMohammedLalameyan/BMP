@@ -231,3 +231,38 @@
 /* the client's "⚙ Document settings" button at the foot of the sidebar */
 .side-top.side-btn{background:none;border:0;width:calc(100% - 1rem);text-align:left}
 .side-top .side-ico{color:var(--sb-silver);width:18px;text-align:center;font-size:1rem}
+/* ===== Private Placement (Activities Dashboard) ===== */
+.pp-bar{height:.4rem;min-width:90px;margin-top:.4rem}.pp-bar .progress-bar{background:var(--ok)}
+a.rec-tab{text-decoration:none}
+.pp-step{flex:1 1 0;min-width:10rem}
+.pp-text{white-space:pre-line}
+.pp-savebar{position:sticky;bottom:0;display:flex;align-items:center;gap:.8rem;padding:.6rem 0;background:var(--bg)}
+.pp-finding{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;margin-bottom:.45rem}
+.pp-finding .badge-soft{min-width:6.6rem;text-align:center}
+.pp-flagged { max-height: 16rem; overflow: auto; display: grid; gap: .5rem; }
+.pp-class { max-width: 28rem; }
+/* ===== IPO Due Diligence (Activities Dashboard) ===== */
+.ipo-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
+.ipo-figure{font-size:1.5rem;font-weight:700}
+.ipo-table{font-size:.82rem}.ipo-table td:nth-child(2){min-width:12rem}.ipo-table td:nth-child(3){min-width:9.5rem}.ipo-table td:nth-child(5){min-width:9rem}
+.ipo-flag{text-decoration:none;font-size:1.05rem;line-height:1}
+.ipo-file{display:inline-flex;align-items:center;gap:.25rem}.ipo-file .btn-close{font-size:.55rem}
+.ipo-letter{font-family:Consolas,monospace;font-size:.8rem}
+.ipo-ok{padding:.6rem .8rem;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:.6rem;background:var(--surface);font-size:.85rem}
+.ipo-paper{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;padding:.45rem 0;border-bottom:1px solid var(--line)}.ipo-paper:last-of-type{border-bottom:0}
+.ipo-holders td:nth-child(1){min-width:12rem}.ipo-holders td:nth-child(3){min-width:11rem}.ipo-holders td:nth-child(4){min-width:12rem}
+.ipo-annex{font-size:.76rem}.ipo-annex th{background:var(--bg);vertical-align:middle}.ipo-annex>tbody>tr>td{min-width:5.5rem}.ipo-section td,.ipo-total td{background:var(--bg);font-weight:600}.ipo-inner{min-width:15rem}
+#view > .rec-tabs{flex-wrap:wrap}.ipo-match td:nth-child(2){min-width:12rem}.ipo-match td:nth-child(5){min-width:11rem}
+/* ===== FLA Return (Activities Dashboard) ===== */
+.fla-grid{font-size:.82rem}.fla-grid thead th{font-size:.72rem;color:var(--muted);white-space:nowrap;text-align:right}.fla-grid thead tr:first-child th:first-child{text-align:left}.fla-grid thead th[colspan]{text-align:center}
+.fla-grid tbody th{font-weight:400;min-width:12rem;vertical-align:middle}.fla-grid td{min-width:6.6rem;width:10rem;vertical-align:middle}.fla-grid td.num,.fla-grid input.num{text-align:right;font-variant-numeric:tabular-nums}
+.fla-total th,.fla-total td{background:var(--bg)!important;font-weight:600!important}
+.fla-help{width:1.05rem;height:1.05rem;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:.66rem;font-weight:700;line-height:1;vertical-align:middle}
+.fla-help:hover,.fla-help:focus-visible{border-color:var(--brand-2);color:var(--brand-2)}
+.fla-parties{font-size:.82rem}.fla-parties thead th{font-size:.72rem;color:var(--muted);vertical-align:bottom}.fla-parties thead th.num{text-align:right}.fla-parties td:first-child{min-width:9rem}.fla-parties .btn-link{font-size:inherit}
+.fla-grid td{position:relative}.fla-src{position:relative;width:.55rem;height:.55rem;padding:0;border:0;border-radius:50%;background:var(--brand-2)}.fla-src::after{content:'';position:absolute;inset:-.45rem}.fla-grid .fla-src{position:absolute;top:.15rem;left:.15rem}.rec-field .fla-src{margin-left:.35rem}
+.fla-import{font-size:.82rem}.fla-import thead th{font-size:.72rem;color:var(--muted)}.fla-import tbody th{font-weight:500;min-width:11rem;max-width:18rem}.fla-import .num{text-align:right;white-space:nowrap}
+.fla-import .fla-wrap{white-space:normal;max-width:16rem}.fla-unit{min-width:7.5rem}
+.fla-lines{min-width:17rem;width:50%}.fla-from{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.4rem;align-items:start;margin-bottom:.25rem}.fla-was{color:#92400e}
+.fla-change{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.4rem;margin-bottom:.4rem}
+@media (max-width:700px){.fla-change{grid-template-columns:1fr}.fla-from{grid-template-columns:1fr;gap:.1rem}}

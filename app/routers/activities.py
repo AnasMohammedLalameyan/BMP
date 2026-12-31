@@ -201,60 +201,67 @@ def instance(instance_id: int, request: Request, ctx: UserCtx = Depends(current_
 
 
 # ---- workflow actions ------------------------------------------------------------------------
-@router.post("/activities/tasks/{task_id}/status")
-def task_status(task_id: int, request: Request, payload: dict = Body(...), ctx: UserCtx = Depends(current_user)):
-    """payload: {status, notes?}. Moves a task, enforcing step order and required confirmation."""
+def move_task(conn, request: Request, ctx: UserCtx, task_id: int, payload: dict) -> tuple[int, list[str]]:
+    """Move a task inside the caller's transaction, enforcing step order and required confirmation, and roll its
+    activity up. payload: {status, notes?}. Returns (instance id, warnings)."""
     new_status = payload.get("status")
     if new_status not in TASK_STATUSES:
         raise bad_request("status must be one of: " + ", ".join(TASK_STATUSES), {"status": "Not allowed"})
     engine = request.app.state.engine
     settings = request.app.state.settings
+    task = engine.get(conn, "task_instance", ctx, str(task_id))
+    inst = engine.get(conn, "activity_instance", ctx, str(task["instance_id"]))
+    writable_company(ctx, inst["company_id"])
+    if inst["status"] == "cancelled":
+        raise conflict("This activity was cancelled; reopen it first.")
+    step = conn.execute("SELECT * FROM activity.step_template WHERE id = %s", (task["step_id"],)).fetchone()
+    warnings = []
+    if new_status == "completed":
+        blockers = [r["title"] for r in conn.execute(
+            """SELECT s.title FROM activity.step_dependency d
+               JOIN activity.step_template s ON s.id = d.depends_on_step_id
+               JOIN ops.task_instance k ON k.step_id = d.depends_on_step_id AND k.instance_id = %s
+               WHERE d.step_id = %s AND k.status NOT IN ('completed', 'skipped')""", (task["instance_id"], task["step_id"]))]
+        if blockers:
+            raise conflict("Finish the earlier step(s) first: " + "; ".join(blockers), "blocked")
+        if step["requires_confirmation"] and settings.enforce_task_confirmation:
+            confirmed = conn.execute(
+                "SELECT 1 FROM ops.confirmation WHERE subject_type = 'task_instance' AND subject_id = %s "
+                "AND status = 'confirmed' AND NOT is_archived", (task_id,)).fetchone()
+            if not confirmed:
+                raise conflict("This step needs a named person's confirmation before it can be completed. "
+                               "Request and record the confirmation first.", "needs_confirmation")
+        missing = conn.execute(
+            """SELECT d.name FROM activity.step_evidence_requirement e JOIN core.document_type d ON d.id = e.document_type_id
+               WHERE e.step_id = %s AND e.is_mandatory AND NOT e.is_archived AND NOT EXISTS (
+                 SELECT 1 FROM core.evidence_link l JOIN core.document x ON x.id = l.document_id
+                 WHERE l.task_instance_id = %s AND x.document_type_id = e.document_type_id AND NOT l.is_archived)""",
+            (task["step_id"], task_id)).fetchall()
+        if missing:
+            warnings.append("No evidence attached yet for: " + ", ".join(m["name"] for m in missing))
+    body = {"status": new_status}
+    if "notes" in payload:
+        body["notes"] = payload["notes"]
+    if new_status == "completed":
+        body.update(completed_by=ctx.id, completed_at=_now_iso(conn))
+    else:
+        body.update(completed_by=None, completed_at=None)
+    engine.update(conn, "task_instance", ctx, str(task_id), body)
+    # roll the instance up: all steps done -> completed; reopened -> active
+    remaining = conn.execute("SELECT count(*) AS n FROM ops.task_instance WHERE instance_id = %s AND NOT is_archived "
+                             "AND status NOT IN ('completed', 'skipped')", (task["instance_id"],)).fetchone()["n"]
+    wanted = "completed" if remaining == 0 else "active"
+    if inst["status"] != wanted:
+        engine.update(conn, "activity_instance", ctx, str(inst["id"]), {"status": wanted})
+    return inst["id"], warnings
+
+
+@router.post("/activities/tasks/{task_id}/status")
+def task_status(task_id: int, request: Request, payload: dict = Body(...), ctx: UserCtx = Depends(current_user)):
+    """payload: {status, notes?}. Moves a task, enforcing step order and required confirmation."""
     with session(request, ctx) as conn:
-        task = engine.get(conn, "task_instance", ctx, str(task_id))
-        inst = engine.get(conn, "activity_instance", ctx, str(task["instance_id"]))
-        writable_company(ctx, inst["company_id"])
-        if inst["status"] == "cancelled":
-            raise conflict("This activity was cancelled; reopen it first.")
-        step = conn.execute("SELECT * FROM activity.step_template WHERE id = %s", (task["step_id"],)).fetchone()
-        warnings = []
-        if new_status == "completed":
-            blockers = [r["title"] for r in conn.execute(
-                """SELECT s.title FROM activity.step_dependency d
-                   JOIN activity.step_template s ON s.id = d.depends_on_step_id
-                   JOIN ops.task_instance k ON k.step_id = d.depends_on_step_id AND k.instance_id = %s
-                   WHERE d.step_id = %s AND k.status NOT IN ('completed', 'skipped')""", (task["instance_id"], task["step_id"]))]
-            if blockers:
-                raise conflict("Finish the earlier step(s) first: " + "; ".join(blockers), "blocked")
-            if step["requires_confirmation"] and settings.enforce_task_confirmation:
-                confirmed = conn.execute(
-                    "SELECT 1 FROM ops.confirmation WHERE subject_type = 'task_instance' AND subject_id = %s "
-                    "AND status = 'confirmed' AND NOT is_archived", (task_id,)).fetchone()
-                if not confirmed:
-                    raise conflict("This step needs a named person's confirmation before it can be completed. "
-                                   "Request and record the confirmation first.", "needs_confirmation")
-            missing = conn.execute(
-                """SELECT d.name FROM activity.step_evidence_requirement e JOIN core.document_type d ON d.id = e.document_type_id
-                   WHERE e.step_id = %s AND e.is_mandatory AND NOT e.is_archived AND NOT EXISTS (
-                     SELECT 1 FROM core.evidence_link l JOIN core.document x ON x.id = l.document_id
-                     WHERE l.task_instance_id = %s AND x.document_type_id = e.document_type_id AND NOT l.is_archived)""",
-                (task["step_id"], task_id)).fetchall()
-            if missing:
-                warnings.append("No evidence attached yet for: " + ", ".join(m["name"] for m in missing))
-        body = {"status": new_status}
-        if "notes" in payload:
-            body["notes"] = payload["notes"]
-        if new_status == "completed":
-            body.update(completed_by=ctx.id, completed_at=_now_iso(conn))
-        else:
-            body.update(completed_by=None, completed_at=None)
-        engine.update(conn, "task_instance", ctx, str(task_id), body)
-        # roll the instance up: all steps done -> completed; reopened -> active
-        remaining = conn.execute("SELECT count(*) AS n FROM ops.task_instance WHERE instance_id = %s AND NOT is_archived "
-                                 "AND status NOT IN ('completed', 'skipped')", (task["instance_id"],)).fetchone()["n"]
-        wanted = "completed" if remaining == 0 else "active"
-        if inst["status"] != wanted:
-            engine.update(conn, "activity_instance", ctx, str(inst["id"]), {"status": wanted})
-        detail = _instance_detail(conn, request, ctx, inst["id"])
+        instance_id, warnings = move_task(conn, request, ctx, task_id, payload)
+        detail = _instance_detail(conn, request, ctx, instance_id)
     detail["warnings"] = warnings
     return ok(detail)
 

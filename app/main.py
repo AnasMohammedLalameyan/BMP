@@ -136,10 +136,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # ---- routes ---------------------------------------------------------------------------
     from .routers import (activities, ai, audit, auth, companies, doc_admin, documents, drafting, entities, exchange, meetings, meta,
-                          minutes_api, notifications, people, resolutions, views)
+                          fla, fla_ai, ipo, ipo_capital, ipo_ai, minutes_api, notifications, people, placement_ai, placement_documents, placement_records, placements, resolutions, views)
 
     for module in (auth, meta, doc_admin, entities, companies, people, notifications, meetings, views, activities, documents, audit,
-                   minutes_api, ai, exchange, drafting, resolutions):
+                   minutes_api, placement_ai, ipo_ai, fla_ai, ipo, ipo_capital, fla, ai, exchange, drafting, resolutions, placement_records, placements, placement_documents):
         app.include_router(module.router, prefix="/api")
 
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")

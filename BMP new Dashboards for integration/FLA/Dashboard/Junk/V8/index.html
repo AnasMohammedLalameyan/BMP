@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RBI FLA Return preparation dashboard for BMP & Co. LLP" />
+  <title>FLA Return Dashboard — BMP &amp; Co. LLP</title>
+  <!-- Fully self-contained: no external fonts, scripts, CDNs or network calls.
+       SheetJS is bundled locally in ./vendor and runs in-browser. Works offline from file://. -->
+  <link rel="stylesheet" href="supporting files/styles.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ============================ APP SHELL ============================ -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-head" id="brandHome" title="Go to all filings">
+        <div class="brand-mark sm">BMP</div>
+        <div class="sidebar-title">
+          <strong>BMP &amp; Co. LLP</strong>
+          <span>RBI FLA Return</span>
+        </div>
+      </button>
+      <button class="back-btn" id="backToListBtn" hidden>&larr; All Filings</button>
+      <nav class="nav" id="mainNav"></nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="resetBtn" title="Erase all local data">&#8635; Reset data</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuToggle" aria-label="Menu">&#9776;</button>
+        <div class="topbar-title" id="viewTitle">Filings</div>
+        <div class="global-search">
+          <input type="search" id="globalSearch" placeholder="Search companies&hellip;" autocomplete="off" />
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark / light">&#9790;</button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" id="modalClose">&#10005;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <!-- Bundled SheetJS — local, in-browser, no network. -->
+  <script src="supporting files/vendor/xlsx.full.min.js"></script>
+  <script src="supporting files/vendor/html-docx.js"></script>
+  <script src="supporting files/vendor/pdf.min.js"></script>
+  <script src="supporting files/flair-templates.js"></script>
+  <script src="supporting files/kb.js"></script>
+  <script src="supporting files/app.js"></script>
+  <!-- Self-test suite: loaded only when ?selftest=1 is in the URL (dev/QA only). -->
+  <script>
+    if (/[?&]selftest=1/.test(location.search)) {
+      var s = document.createElement("script"); s.src = "supporting files/selftest.js"; document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1426 @@
+{
+ "sheets": {
+  "flat": {
+   "rows": [
+    [
+     "Example Industries Limited"
+    ],
+    [
+     "A. Equity share capital"
+    ],
+    [
+     "Date of allotment / Transfer",
+     "Nature of allotment / Transfer",
+     "Number of equity shares",
+     "Face value",
+     "Issue price",
+     "Nature of consideration",
+     "Names of allottees",
+     "Cumulative number of equity shares",
+     "Cumulative paid-up capital"
+    ],
+    [
+     "05th September 2014",
+     "Subscription to MoA",
+     5000,
+     10,
+     10,
+     "Cash",
+     "Asha Rao",
+     5000,
+     50000
+    ],
+    [
+     "05th September 2014",
+     "Subscription to MoA",
+     5000,
+     10,
+     10,
+     "Cash",
+     "Mr. Vikram Rao",
+     10000,
+     100000
+    ],
+    [
+     "31.01.2016",
+     "Preferential allotment",
+     "2,500",
+     "Rs.10/-",
+     125.5,
+     "Cash",
+     "Allotment has been made to Example Ventures Private Limited.",
+     12500,
+     125000
+    ],
+    [
+     "1-Apr-17",
+     "Transfer",
+     1000,
+     10,
+     50,
+     "Cash",
+     "Asha Rao to Meera Iyer",
+     "",
+     ""
+    ],
+    [
+     "2/5/2018",
+     "Gift of shares",
+     200,
+     10,
+     "",
+     "Gift",
+     "Vikram Rao to Asha Rao",
+     "",
+     ""
+    ],
+    [
+     "September 9, 2019",
+     "Buy-back",
+     500,
+     10,
+     130,
+     "Cash",
+     "Example Ventures Pvt. Ltd",
+     12000,
+     120000
+    ],
+    [
+     "10-Oct-2020",
+     "Rights issue",
+     1514,
+     100,
+     300,
+     "Cash",
+     "Ajay Prabhu has been allotted 514 shares, totaling 51,400; Raman S has been allotted 1,000 shares, totaling 1,00,000",
+     13514,
+     ""
+    ],
+    [
+     "11-Oct-2021",
+     "Bonus issue",
+     13514,
+     10,
+     "",
+     "Bonus",
+     "In the ratio of 1:1",
+     27028,
+     270280
+    ],
+    [
+     "12-Oct-2021",
+     "Private placement",
+     100,
+     10,
+     500,
+     "Cash",
+     "to Mr. Suresh Kumar",
+     99999,
+     270280
+    ],
+    [
+     "Total",
+     "",
+     1,
+     "",
+     "",
+     "",
+     "",
+     27128,
+     ""
+    ],
+    [
+     "B. Preference share capital"
+    ],
+    [
+     "01-02-2022",
+     "Allotment of CCPS",
+     700,
+     100,
+     1000,
+     "Cash",
+     "Example Ventures Private Limited",
+     700,
+     70000
+    ]
+   ],
+   "base": 27828,
+   "issues": [
+    10,
+    11,
+    13
+   ],
+   "events": [
+    [
+     4,
+     "equity",
+     "allotment",
+     "2014-09-05",
+     5000,
+     "Asha Rao",
+     "",
+     ""
+    ],
+    [
+     5,
+     "equity",
+     "allotment",
+     "2014-09-05",
+     5000,
+     "Mr. Vikram Rao",
+     "",
+     ""
+    ],
+    [
+     6,
+     "equity",
+     "allotment",
+     "2016-01-31",
+     2500,
+     "Example Ventures Private Limited",
+     "",
+     ""
+    ],
+    [
+     7,
+     "equity",
+     "transfer",
+     "2017-04-01",
+     1000,
+     "Asha Rao to Meera Iyer",
+     "Asha Rao",
+     "Meera Iyer"
+    ],
+    [
+     8,
+     "equity",
+     "transfer",
+     "2018-05-02",
+     200,
+     "Vikram Rao to Asha Rao",
+     "Vikram Rao",
+     "Asha Rao"
+    ],
+    [
+     9,
+     "equity",
+     "buyback",
+     "2019-09-09",
+     -500,
+     "Example Ventures Pvt. Ltd",
+     "",
+     ""
+    ],
+    [
+     10,
+     "equity",
+     "allotment",
+     "2020-10-10",
+     1514,
+     "",
+     "",
+     ""
+    ],
+    [
+     11,
+     "equity",
+     "bonus",
+     "2021-10-11",
+     13514,
+     "",
+     "",
+     ""
+    ],
+    [
+     12,
+     "equity",
+     "allotment",
+     "2021-10-12",
+     100,
+     "Mr. Suresh Kumar",
+     "",
+     ""
+    ],
+    [
+     15,
+     "preference",
+     "allotment",
+     "2022-02-01",
+     700,
+     "Example Ventures Private Limited",
+     "",
+     ""
+    ]
+   ],
+   "groups": [
+    [
+     "allotment",
+     "2014-09-05",
+     10000,
+     10000,
+     100000,
+     false,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2016-01-31",
+     2500,
+     12500,
+     125000,
+     false,
+     false,
+     false
+    ],
+    [
+     "transfer",
+     "2017-04-01",
+     1000,
+     null,
+     null,
+     false,
+     false,
+     false
+    ],
+    [
+     "transfer",
+     "2018-05-02",
+     200,
+     null,
+     null,
+     false,
+     false,
+     false
+    ],
+    [
+     "buyback",
+     "2019-09-09",
+     -500,
+     12000,
+     120000,
+     false,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2020-10-10",
+     1514,
+     13514,
+     1351400,
+     false,
+     false,
+     true
+    ],
+    [
+     "bonus",
+     "2021-10-11",
+     13514,
+     27028,
+     270280,
+     false,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2021-10-12",
+     100,
+     27128,
+     271280,
+     true,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2022-02-01",
+     700,
+     700,
+     70000,
+     false,
+     false,
+     false
+    ]
+   ],
+   "B": {
+    "cols": [
+     "Date of allotment/ buy back of equity shares",
+     "Number of equity shares allotted/ bought back",
+     "Face value per equity share (in ₹)",
+     "Issue price/ buy back price per equity share (in ₹)",
+     "Nature of allotment/ details of buy back",
+     "Nature of consideration",
+     "Names of allottees/ shareholders/ persons from whom equity shares were bought back",
+     "Cumulative number of equity shares",
+     "Cumulative paid-up equity share capital (in ₹)"
+    ],
+    "rows": [
+     {
+      "kind": "data",
+      "cells": [
+       "September 5, 2014",
+       "10,000",
+       "10",
+       "10.00",
+       "Subscription to MoA",
+       "Cash",
+       "",
+       "10,000",
+       "100,000"
+      ],
+      "nested": {
+       "cols": [
+        "Name of the allottee",
+        "Number of equity shares allotted"
+       ],
+       "rows": [
+        [
+         "Asha Rao (Founder)",
+         "5,000"
+        ],
+        [
+         "Mr. Vikram Rao",
+         "5,000"
+        ]
+       ]
+      }
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "January 31, 2016",
+       "2,500",
+       "10",
+       "125.50",
+       "Preferential allotment",
+       "Cash",
+       "2,500 equity shares of face value of ₹ 10 each allotted to Example Ventures Private Limited",
+       "12,500",
+       "125,000"
+      ],
+      "nested": null
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "September 9, 2019",
+       "(500)",
+       "10",
+       "130.00",
+       "Buy-back",
+       "Cash",
+       "500 equity shares of face value of ₹ 10 each bought back from Example Ventures Pvt. Ltd",
+       "12,000",
+       "120,000"
+      ],
+      "nested": null
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "October 10, 2020",
+       "1,514",
+       "100",
+       "300.00",
+       "Rights issue",
+       "Cash",
+       "",
+       "13,514",
+       "1,351,400"
+      ],
+      "nested": {
+       "cols": [
+        "Name of the allottee",
+        "Number of equity shares allotted"
+       ],
+       "rows": [
+        [
+         "Ajay Prabhu",
+         "514"
+        ],
+        [
+         "Raman S",
+         "1,000"
+        ]
+       ]
+      }
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "October 11, 2021",
+       "13,514",
+       "10",
+       "N.A.",
+       "Bonus issue",
+       "Bonus",
+       "[●]",
+       "27,028",
+       "270,280"
+      ],
+      "nested": null
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "October 12, 2021",
+       "100",
+       "10",
+       "500.00",
+       "Private placement",
+       "Cash",
+       "100 equity shares of face value of ₹ 10 each allotted to Mr. Suresh Kumar",
+       "27,128",
+       "271,280"
+      ],
+      "nested": null
+     }
+    ]
+   },
+   "Bpref": {
+    "cols": [
+     "Date of allotment/ buy back of Preference Shares",
+     "Number of Preference Shares allotted/ bought back",
+     "Face value per share (in ₹)",
+     "Issue price/ buy back price per share (in ₹)",
+     "Nature of allotment/ details of buy back",
+     "Nature of consideration",
+     "Names of allottees/ shareholders/ persons from whom Preference Shares were bought back",
+     "Cumulative number of Preference Shares",
+     "Cumulative paid-up share capital (in ₹)"
+    ],
+    "rows": [
+     {
+      "kind": "data",
+      "cells": [
+       "February 1, 2022",
+       "700",
+       "100",
+       "1,000.00",
+       "Allotment of CCPS",
+       "Cash",
+       "700 Preference Shares of face value of ₹ 100 each allotted to Example Ventures Private Limited",
+       "700",
+       "70,000"
+      ],
+      "nested": null
+     }
+    ]
+   },
+   "C": {
+    "cols": [
+     "Date of allotment/ transfer",
+     "Nature of transaction",
+     "Number of equity shares allotted/ transferred",
+     "Nature of consideration",
+     "Face value per equity share (in ₹)",
+     "Issue price/ transfer price per equity share (in ₹)",
+     "Percentage of the pre-Offer equity share capital on a fully diluted basis (%)",
+     "Percentage of post-Offer equity share capital (%)"
+    ],
+    "rows": [
+     {
+      "kind": "section",
+      "text": "Asha Rao (Founder)"
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "September 5, 2014",
+       "Subscription to MoA",
+       "5,000",
+       "Cash",
+       "10",
+       "10.00",
+       "17.97",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "April 1, 2017",
+       "Transfer of shares from Asha Rao (Founder) to Meera Iyer",
+       "(1,000)",
+       "Cash",
+       "10",
+       "50.00",
+       "3.59",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "May 2, 2018",
+       "Gift of shares from Vikram Rao to Asha Rao (Founder)",
+       "200",
+       "Gift",
+       "10",
+       "N.A.",
+       "0.72",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A)",
+       "",
+       "4,200",
+       "",
+       "",
+       "",
+       "15.09",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "section",
+      "text": "Mr. Vikram Rao"
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "September 5, 2014",
+       "Subscription to MoA",
+       "5,000",
+       "Cash",
+       "10",
+       "10.00",
+       "17.97",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "May 2, 2018",
+       "Gift of shares from Vikram Rao to Asha Rao (Founder)",
+       "(200)",
+       "Gift",
+       "10",
+       "N.A.",
+       "0.72",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (B)",
+       "",
+       "4,800",
+       "",
+       "",
+       "",
+       "17.25",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A+B)",
+       "",
+       "9,000",
+       "",
+       "",
+       "",
+       "32.34",
+       "[●]"
+      ]
+     }
+    ]
+   },
+   "D": {
+    "cols": [
+     "Sr. No.",
+     "Name of the transferor",
+     "Name of the transferee",
+     "Date of transfer",
+     "Number of equity shares transferred",
+     "Nature of transaction",
+     "Face value per equity share (in ₹)",
+     "Transfer price per equity share (in ₹)"
+    ],
+    "rows": [
+     {
+      "kind": "data",
+      "cells": [
+       "1",
+       "Asha Rao (Founder)",
+       "Meera Iyer",
+       "April 1, 2017",
+       "1,000",
+       "Transfer",
+       "10",
+       "50.00"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "2",
+       "Vikram Rao",
+       "Asha Rao (Founder)",
+       "May 2, 2018",
+       "200",
+       "Gift of shares",
+       "10",
+       "N.A."
+      ]
+     }
+    ]
+   },
+   "holders": [
+    "asha rao",
+    "vikram rao",
+    "example ventures",
+    "meera iyer",
+    "suresh kumar"
+   ],
+   "placed": 10
+  },
+  "nested": {
+   "rows": [
+    [
+     "Date of allotment",
+     "Number of equity shares allotted",
+     "Face value",
+     "Issue price",
+     "Nature of allotment",
+     "Nature of consideration",
+     "S. No.",
+     "Shareholders",
+     "No. of Shares",
+     "Cumulative number of shares",
+     "Cumulative paid-up capital"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "S. No.",
+     "Shareholders",
+     "No. of Shares"
+    ],
+    [
+     "01-01-2010",
+     300,
+     10,
+     10,
+     "Initial subscription",
+     "Cash",
+     1,
+     "Asha Rao",
+     100,
+     300,
+     3000
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     2,
+     "Vikram Rao",
+     150
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     3,
+     "Meera Iyer",
+     50
+    ],
+    [
+     "02-02-2011",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     90,
+     10,
+     20,
+     "Further issue",
+     "Cash",
+     1,
+     "Asha Rao",
+     60,
+     390,
+     3900
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     2,
+     "Meera Iyer",
+     20
+    ],
+    [
+     "Pursuant to a resolution dated March 5, 2012 the equity shares of ₹10 each were sub-divided into ₹5 each, being 780 shares"
+    ],
+    [
+     "04-04-2013",
+     20,
+     5,
+     30,
+     "Further issue",
+     "Cash",
+     1,
+     "Example Ventures LLP",
+     20,
+     800,
+     4000
+    ]
+   ],
+   "base": 780,
+   "issues": [],
+   "events": [
+    [
+     3,
+     "equity",
+     "allotment",
+     "2010-01-01",
+     100,
+     "Asha Rao",
+     "",
+     ""
+    ],
+    [
+     4,
+     "equity",
+     "allotment",
+     "2010-01-01",
+     150,
+     "Vikram Rao",
+     "",
+     ""
+    ],
+    [
+     5,
+     "equity",
+     "allotment",
+     "2010-01-01",
+     50,
+     "Meera Iyer",
+     "",
+     ""
+    ],
+    [
+     7,
+     "equity",
+     "allotment",
+     "2011-02-02",
+     60,
+     "Asha Rao",
+     "",
+     ""
+    ],
+    [
+     8,
+     "equity",
+     "allotment",
+     "2011-02-02",
+     20,
+     "Meera Iyer",
+     "",
+     ""
+    ],
+    [
+     9,
+     "equity",
+     "split",
+     "2012-03-05",
+     null,
+     "",
+     "",
+     ""
+    ],
+    [
+     10,
+     "equity",
+     "allotment",
+     "2013-04-04",
+     20,
+     "Example Ventures LLP",
+     "",
+     ""
+    ]
+   ],
+   "groups": [
+    [
+     "allotment",
+     "2010-01-01",
+     300,
+     300,
+     3000,
+     false,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2011-02-02",
+     80,
+     380,
+     3800,
+     false,
+     true,
+     false
+    ],
+    [
+     "split",
+     "2012-03-05",
+     0,
+     760,
+     3800,
+     false,
+     false,
+     false
+    ],
+    [
+     "allotment",
+     "2013-04-04",
+     20,
+     780,
+     3900,
+     true,
+     false,
+     false
+    ]
+   ],
+   "B": {
+    "cols": [
+     "Date of allotment/ buy back of equity shares",
+     "Number of equity shares allotted/ bought back",
+     "Face value per equity share (in ₹)",
+     "Issue price/ buy back price per equity share (in ₹)",
+     "Nature of allotment/ details of buy back",
+     "Nature of consideration",
+     "Names of allottees/ shareholders/ persons from whom equity shares were bought back",
+     "Cumulative number of equity shares",
+     "Cumulative paid-up equity share capital (in ₹)"
+    ],
+    "rows": [
+     {
+      "kind": "data",
+      "cells": [
+       "January 1, 2010",
+       "300",
+       "10",
+       "10.00",
+       "Initial subscription",
+       "Cash",
+       "",
+       "300",
+       "3,000"
+      ],
+      "nested": {
+       "cols": [
+        "Name of the allottee",
+        "Number of equity shares allotted"
+       ],
+       "rows": [
+        [
+         "Asha Rao (Founder)",
+         "100"
+        ],
+        [
+         "Vikram Rao",
+         "150"
+        ],
+        [
+         "Meera Iyer",
+         "50"
+        ]
+       ]
+      }
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "February 2, 2011",
+       "80",
+       "10",
+       "20.00",
+       "Further issue",
+       "Cash",
+       "",
+       "380",
+       "3,800"
+      ],
+      "nested": {
+       "cols": [
+        "Name of the allottee",
+        "Number of equity shares allotted"
+       ],
+       "rows": [
+        [
+         "Asha Rao (Founder)",
+         "60"
+        ],
+        [
+         "Meera Iyer",
+         "20"
+        ]
+       ]
+      }
+     },
+     {
+      "kind": "narrative",
+      "text": "Pursuant to a resolution passed by the Board and a resolution passed by the Shareholders on March 5, 2012, each equity share of face value of ₹ 10 each has been split into equity shares of face value of ₹ 5 each. Accordingly, the issued, subscribed and paid-up capital of the Company was sub-divided to 760 equity shares of face value of ₹ 5 each."
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "April 4, 2013",
+       "20",
+       "5",
+       "30.00",
+       "Further issue",
+       "Cash",
+       "20 equity shares of face value of ₹ 5 each allotted to Example Ventures LLP",
+       "780",
+       "3,900"
+      ],
+      "nested": null
+     }
+    ]
+   },
+   "Bpref": null,
+   "C": {
+    "cols": [
+     "Date of allotment/ transfer",
+     "Nature of transaction",
+     "Number of equity shares allotted/ transferred",
+     "Nature of consideration",
+     "Face value per equity share (in ₹)",
+     "Issue price/ transfer price per equity share (in ₹)",
+     "Percentage of the pre-Offer equity share capital on a fully diluted basis (%)",
+     "Percentage of post-Offer equity share capital (%)"
+    ],
+    "rows": [
+     {
+      "kind": "section",
+      "text": "Asha Rao (Founder)"
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "January 1, 2010",
+       "Initial subscription",
+       "100",
+       "Cash",
+       "10",
+       "10.00",
+       "12.82",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "February 2, 2011",
+       "Further issue",
+       "60",
+       "Cash",
+       "10",
+       "20.00",
+       "7.69",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A)",
+       "",
+       "160",
+       "",
+       "",
+       "",
+       "20.51",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "section",
+      "text": "Vikram Rao"
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "January 1, 2010",
+       "Initial subscription",
+       "150",
+       "Cash",
+       "10",
+       "10.00",
+       "19.23",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (B)",
+       "",
+       "150",
+       "",
+       "",
+       "",
+       "19.23",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A+B)",
+       "",
+       "310",
+       "",
+       "",
+       "",
+       "39.74",
+       "[●]"
+      ]
+     }
+    ]
+   },
+   "D": {
+    "cols": [
+     "Sr. No.",
+     "Name of the transferor",
+     "Name of the transferee",
+     "Date of transfer",
+     "Number of equity shares transferred",
+     "Nature of transaction",
+     "Face value per equity share (in ₹)",
+     "Transfer price per equity share (in ₹)"
+    ],
+    "rows": []
+   },
+   "holders": [
+    "asha rao",
+    "vikram rao",
+    "meera iyer",
+    "example ventures"
+   ],
+   "placed": 7
+  },
+  "register": {
+   "rows": [
+    [
+     "Date of transfer",
+     "Name of the transferor",
+     "Name of the transferee",
+     "No. of shares transferred",
+     "Face value",
+     "Transfer price",
+     "Nature of consideration"
+    ],
+    [
+     41000,
+     "Asha Rao",
+     "Meera Iyer",
+     10,
+     10,
+     25,
+     "Cash"
+    ],
+    [
+     41500,
+     "Meera Iyer",
+     "",
+     5,
+     10,
+     "",
+     ""
+    ]
+   ],
+   "base": 0,
+   "issues": [
+    3
+   ],
+   "events": [
+    [
+     2,
+     "equity",
+     "transfer",
+     "2012-04-01",
+     10,
+     "",
+     "Asha Rao",
+     "Meera Iyer"
+    ],
+    [
+     3,
+     "equity",
+     "transfer",
+     "2013-08-14",
+     5,
+     "",
+     "Meera Iyer",
+     ""
+    ]
+   ],
+   "groups": [
+    [
+     "transfer",
+     "2012-04-01",
+     10,
+     null,
+     null,
+     false,
+     false,
+     false
+    ],
+    [
+     "transfer",
+     "2013-08-14",
+     5,
+     null,
+     null,
+     false,
+     false,
+     false
+    ]
+   ],
+   "B": {
+    "cols": [
+     "Date of allotment/ buy back of equity shares",
+     "Number of equity shares allotted/ bought back",
+     "Face value per equity share (in ₹)",
+     "Issue price/ buy back price per equity share (in ₹)",
+     "Nature of allotment/ details of buy back",
+     "Nature of consideration",
+     "Names of allottees/ shareholders/ persons from whom equity shares were bought back",
+     "Cumulative number of equity shares",
+     "Cumulative paid-up equity share capital (in ₹)"
+    ],
+    "rows": []
+   },
+   "Bpref": null,
+   "C": {
+    "cols": [
+     "Date of allotment/ transfer",
+     "Nature of transaction",
+     "Number of equity shares allotted/ transferred",
+     "Nature of consideration",
+     "Face value per equity share (in ₹)",
+     "Issue price/ transfer price per equity share (in ₹)",
+     "Percentage of the pre-Offer equity share capital on a fully diluted basis (%)",
+     "Percentage of post-Offer equity share capital (%)"
+    ],
+    "rows": [
+     {
+      "kind": "section",
+      "text": "Asha Rao (Founder)"
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "April 1, 2012",
+       "Transfer of shares from Asha Rao (Founder) to Meera Iyer",
+       "(10)",
+       "Cash",
+       "10",
+       "25.00",
+       "[●]",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A)",
+       "",
+       "-10",
+       "",
+       "",
+       "",
+       "[●]",
+       "[●]"
+      ]
+     },
+     {
+      "kind": "total",
+      "cells": [
+       "Total (A)",
+       "",
+       "-10",
+       "",
+       "",
+       "",
+       "[●]",
+       "[●]"
+      ]
+     }
+    ]
+   },
+   "D": {
+    "cols": [
+     "Sr. No.",
+     "Name of the transferor",
+     "Name of the transferee",
+     "Date of transfer",
+     "Number of equity shares transferred",
+     "Nature of transaction",
+     "Face value per equity share (in ₹)",
+     "Transfer price per equity share (in ₹)"
+    ],
+    "rows": [
+     {
+      "kind": "data",
+      "cells": [
+       "1",
+       "Asha Rao (Founder)",
+       "Meera Iyer",
+       "April 1, 2012",
+       "10",
+       "Transfer of 10 shares",
+       "10",
+       "25.00"
+      ]
+     },
+     {
+      "kind": "data",
+      "cells": [
+       "2",
+       "Meera Iyer",
+       "[●]",
+       "August 14, 2013",
+       "5",
+       "Transfer of 5 shares",
+       "10",
+       "N.A."
+      ]
+     }
+    ]
+   },
+   "holders": [
+    "asha rao",
+    "meera iyer"
+   ],
+   "placed": 2
+  }
+ },
+ "numbers": {
+  "5": 5,
+  "\"1,00,000\"": 100000,
+  "\"(500)\"": -500,
+  "\"Rs.10/-\"": 10,
+  "\"₹ 12.50\"": 12.5,
+  "\"nil\"": null,
+  "\"N.A.\"": null,
+  "\"-\"": null,
+  "\"12 shares\"": 12,
+  "\"\"": null,
+  "2.5": 2.5,
+  "\"INR 7\"": 7
+ },
+ "dates": {
+  "41000": "2012-04-01",
+  "\"05th September 2014\"": "2014-09-05",
+  "\"31st january 2018\"": "2018-01-31",
+  "\"9-Jul-25\"": "2025-07-09",
+  "\"Sept 3, 2011\"": "2011-09-03",
+  "\"Aug 21, 1980\"": "1980-08-21",
+  "\"13/12/1999\"": "1999-12-13",
+  "\"1.2.03\"": "2003-02-01",
+  "\"12/13/2020\"": null,
+  "\"2014\"": null,
+  "\"x\"": null
+ },
+ "names": {
+  "M/s. Example Services Pvt.Ltd": "example services",
+  "Example Services Private Limited": "example services",
+  "Late Shri Raman Rao": "raman rao",
+  "The Example Co.": "example",
+  "Mr. Prashant M": "prashant m",
+  "Dr. A. B. Rao": "a b rao"
+ },
+ "prose": {
+  "Ajay Prabhu has been allotted 514 shares, totaling 51,400; Raman S has been allotted 1,000 shares": [
+   {
+    "name": "Ajay Prabhu",
+    "shares": 514
+   },
+   {
+    "name": "Raman S",
+    "shares": 1000
+   }
+  ],
+  "Allotted to Mr. Raman Subramanian of 1,000 shares and to Asha Rao of 20 shares": [
+   {
+    "name": "Mr. Raman Subramanian",
+    "shares": 1000
+   },
+   {
+    "name": "Asha Rao",
+    "shares": 20
+   }
+  ],
+  "1,000 shares were allotted to Asha Rao, 50 shares issued to Vikram Rao": [
+   {
+    "name": "Asha Rao",
+    "shares": 1000
+   },
+   {
+    "name": "Vikram Rao",
+    "shares": 50
+   }
+  ],
+  "Shares renounced in favour of M/s Example Global Limited": [
+   {
+    "name": "M/s. Example Global Limited",
+    "shares": 1520
+   }
+  ],
+  "Bonus in the ratio 1:2": null,
+  "Allotted to Asha Rao and Vikram Rao": null
+ },
+ "matrix": {
+  "1.Satya Rao 2.Venkata Ramana": [
+   "Satya Rao",
+   "Venkata Ramana"
+  ],
+  "Example Auto Private Limited – 51.68% holding by Rohit M": [
+   "Example Auto Private Limited"
+  ],
+  "NA": [],
+  "Asha Rao (deceased)": [
+   "Asha Rao"
+  ],
+  "1) Asha Rao, 2) Example & Co.": [
+   "Asha Rao",
+   "Example & Co"
+  ],
+  "Aggregate holding": []
+ }
+}

@@ -83,7 +83,7 @@ def invoke_structured(s: AiSettings, purpose: str, system: str, user: str, schem
             except Exception as e:                                           # noqa: BLE001
                 last = e
                 continue
-            done = False
+            done = limited = False
             for attempt in range(3):
                 try:
                     extra = "\nReply with JSON only." if method == "json_mode" else ""
@@ -94,6 +94,7 @@ def invoke_structured(s: AiSettings, purpose: str, system: str, user: str, schem
                 except Exception as e:                                       # noqa: BLE001
                     last = e
                     if "rate" in type(e).__name__.lower() or getattr(e, "status_code", None) == 429:
+                        limited = True
                         wait = 2 ** attempt
                         try:
                             wait = float(e.response.headers.get("retry-after", wait))
@@ -103,8 +104,9 @@ def invoke_structured(s: AiSettings, purpose: str, system: str, user: str, schem
                         continue
                     done = True                                              # a refused request: try the next method
                     break
-            if not done:
-                break                                                        # rate limited three times: stop
+            if not done and limited:                                         # rate limited three times: stop, and say so
+                log.warning("ai call failed purpose=%s error=%s", purpose, type(last).__name__)
+                raise ApiError(429, "ai_rate_limited", "The AI assistant is busy. Please try again in a minute.")
         status = "error"
         log.warning("ai call failed purpose=%s error=%s", purpose, type(last).__name__)
         raise ApiError(503, "ai_unavailable", "AI is unavailable right now. You can continue by hand.")

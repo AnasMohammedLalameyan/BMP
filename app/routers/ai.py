@@ -47,8 +47,12 @@ def _register(register: str) -> str:
 
 
 def _company_documents(conn, company_id: int) -> list[dict]:
+    """Without the papers drafted for private placements and the share capital papers of an IPO, which carry the holders' names and addresses, and
+    without the files kept with an FLA return."""
     return conn.execute("SELECT id, filename, storage_path, updated_at FROM core.document "
-                        "WHERE company_id = %s AND NOT is_archived ORDER BY filename", (company_id,)).fetchall()
+                        "WHERE company_id = %s AND NOT is_archived AND NOT EXISTS (SELECT 1 FROM core.placement_document pd WHERE pd.document_id = core.document.id) "
+                        "AND NOT EXISTS (SELECT 1 FROM core.document_type t WHERE t.id = document_type_id AND t.code IN ('IPO_CAPITAL', 'FLA_SOURCE', 'FLA_ACK')) "
+                        "ORDER BY filename", (company_id,)).fetchall()
 
 
 def _meeting_company(conn, meeting_id: int) -> int:

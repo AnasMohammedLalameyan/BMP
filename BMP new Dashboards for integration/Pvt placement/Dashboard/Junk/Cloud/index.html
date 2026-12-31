@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Private Placement Compliance Management System for BMP & Co, LLP" />
+  <title>Private Placement Compliance Management System — BMP &amp; Co, LLP</title>
+  <!-- Shared-mode auto-hop: everyone uses ONE cloud server. If this file is opened
+       directly (file://), send it to the live shared app so nobody gets stuck on a
+       private local copy. When already served over http(s), this does nothing. -->
+  <script>
+  (function () {
+    if (location.protocol === "file:") {
+      window.__ppTriedHop = true;
+      location.replace("https://bmpcloud.in/ppcms/");
+    }
+  })();
+  </script>
+  <!-- Fully self-contained: no external fonts, scripts, CDNs or network calls.
+       Uses the operating system's native UI fonts. Works offline from file://. -->
+  <link rel="stylesheet" href="supporting files/styles.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ============================ LOGIN SCREEN ============================ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">BMP</div>
+        <div>
+          <h1>BMP &amp; Co, LLP</h1>
+          <p>Private Placement Compliance Management System</p>
+        </div>
+      </div>
+      <form id="loginForm" autocomplete="off">
+        <label>Email
+          <input type="email" id="loginEmail" placeholder="you@bmpandco.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="Firm password" required />
+        </label>
+        <div id="loginError" class="login-error" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <p class="login-foot">Sign in with your <b>@bmpandco.com</b> email and the firm password. Data is stored locally in your browser.</p>
+    </div>
+  </div>
+
+  <!-- ============================ APP SHELL ============================ -->
+  <div id="appShell" class="app-shell" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark sm">BMP</div>
+        <div class="sidebar-title">
+          <strong>BMP &amp; Co, LLP</strong>
+          <span>Compliance Suite</span>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-ico">▤</span> Dashboard</button>
+        <button class="nav-item" data-view="transactions"><span class="nav-ico">▣</span> Transactions</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-ico">▦</span> Compliance Calendar</button>
+        <button class="nav-item" data-view="approvals"><span class="nav-ico">✔</span> Approvals</button>
+        <button class="nav-item" data-view="audit"><span class="nav-ico">❡</span> Audit Trail</button>
+        <button class="nav-item" data-view="reports"><span class="nav-ico">▥</span> Reports</button>
+        <button class="nav-item" data-view="users" data-admin="1"><span class="nav-ico">☖</span> Users &amp; Roles</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-block" id="seedResetBtn" title="Clear all data and start fresh">↺ Reset all data</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuToggle" aria-label="Menu">☰</button>
+        <div class="topbar-title" id="viewTitle">Dashboard</div>
+        <div class="global-search">
+          <input type="search" id="globalSearch" placeholder="Search transactions, checklist, audit…" />
+        </div>
+        <div class="topbar-actions">
+          <span id="connStatus" class="conn-status" title="">●</span>
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+            🔔<span class="badge-count" id="notifCount" hidden>0</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark / light">☾</button>
+          <div class="user-chip" id="userChip">
+            <span class="avatar" id="userAvatar">--</span>
+            <div class="user-meta">
+              <strong id="userName">User</strong>
+              <span id="userRole">Role</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification drawer -->
+      <div class="notif-drawer" id="notifDrawer" hidden>
+        <div class="notif-head"><strong>Notification Center</strong><button class="icon-btn" id="notifClose">✕</button></div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+
+      <!-- View container -->
+      <main class="view-container" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal host -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <!-- Vendored libraries — bundled locally, run entirely in-browser, no network at runtime. -->
+  <script src="supporting files/vendor/xlsx.full.min.js"></script>
+  <script src="supporting files/vendor/mammoth.browser.min.js"></script>
+  <script src="supporting files/vendor/pdf.min.js"></script>
+  <script src="supporting files/vendor/html-docx.js"></script>
+  <script src="supporting files/vendor/tesseract/tesseract.min.js"></script>
+  <script src="supporting files/app.js"></script>
+</body>
+</html>

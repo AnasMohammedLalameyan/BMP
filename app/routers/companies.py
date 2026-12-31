@@ -117,7 +117,8 @@ def overview(company_id: int, request: Request, fy: str | None = None, ctx: User
                               count(*) FILTER (WHERE t.status NOT IN ('completed', 'skipped')
                                                AND t.due_date < current_date) AS overdue
                        FROM ops.task_instance t JOIN ops.activity_instance i ON i.id = t.instance_id
-                       WHERE i.company_id = %(cid)s AND NOT t.is_archived AND NOT i.is_archived""")
+                       WHERE i.company_id = %(cid)s AND NOT t.is_archived AND NOT i.is_archived
+                         AND i.status <> 'cancelled'""")
         dsc = conn.execute(
             """SELECT d.full_name, d.dsc_valid_until FROM core.directorship ds JOIN core.director d ON d.id = ds.director_id
                WHERE ds.company_id = %(cid)s AND NOT ds.is_archived AND (ds.end_date IS NULL OR ds.end_date >= current_date)

@@ -22,12 +22,38 @@ BLOCK_CREATE = {
     "company": "Add a company from the Companies page.",
     "activity_instance": "Start an activity from Activities & Tasks.",
     "task_instance": "Tasks are created automatically when an activity starts.",
+    "private_placement": "Start a private placement from the Activities Dashboard; its checklist is created with it.",
+    "placement_document": "Documents are drafted from the private placement's Documents tab.",
+    "ipo_engagement": "Start an IPO engagement from the Activities Dashboard; its requisition list is created with it.",
+    "ipo_requirement": "Requisition items are added in the engagement's tracker.",
+    "ipo_requirement_document": "Files are attached in the engagement's tracker.",
+    "ipo_capital": "Share capital is worked on in the engagement's Share capital tab.",
+    "ipo_capital_file": "Files are read in the engagement's Share capital tab.",
+    "fla_return": "Start an FLA return from the Activities Dashboard; it is filled from last year's return and the records here.",
+    "fla_party": "Investors and overseas companies are added in the FLA return.",
+    "fla_import": "Files are read in the FLA return.",
+    "fla_paper": "Acknowledgements and e-mails are kept in the FLA return.",
 }
 # Fields that only the workflow endpoints may change.
 LOCKED_FIELDS = {
     "task_instance": {"status", "completed_by", "completed_at"},
     "activity_instance": {"status", "template_id", "created_by", "params"},
     "confirmation": {"status", "confirmed_by", "confirmed_at", "requested_by"},
+    "private_placement": {"status", "start_date", "reference", "activity_instance_id", "created_by",   # tied to its checklist
+                          "disclosures", "disclosures_confirmed_by", "disclosures_confirmed_at",
+                          "official_request", "official_by", "official_at"},
+    "placement_allottee": {"allotment_id"},                                                            # set when the allotment is posted
+    "placement_document": {"placement_id", "company_id", "doc_kind", "allottee_id", "version", "origin", "document_id", "status", "review_note",
+                           "source_hash", "created_by"},                                               # maker and checker
+    "ipo_engagement": {"reference", "status", "requested_on", "target_date", "created_by"},            # the tracker's own rules apply
+    "ipo_requirement": {"engagement_id", "certificate", "item_no", "description", "status", "date_received", "requested_on", "first_requested_on"},
+    "ipo_requirement_document": {"requirement_id", "document_id"},
+    "ipo_capital": {"engagement_id", "company_id", "holders", "allottees", "pre_offer_shares"},
+    "ipo_capital_file": {"engagement_id", "company_id", "kind", "document_id", "filename", "content", "in_use", "created_by"},
+    "fla_return": {"company_id", "year_end", "status", "is_provisional", "filed_on", "particulars", "figures", "letters", "notes", "carried_from_id", "created_by"},   # only a draft may change
+    "fla_party": {"return_id", "company_id", "kind", "name", "country", "pct_prev", "pct_cur", "figures"},
+    "fla_import": {"return_id", "company_id", "party_id", "kind", "document_id", "filename", "picks", "applied", "created_by"},
+    "fla_paper": {"return_id", "company_id", "kind", "document_id", "filename", "year_end", "dated", "subject", "body", "created_by"},
 }
 
 

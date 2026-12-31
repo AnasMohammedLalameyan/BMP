@@ -31,8 +31,24 @@
 | D4 Template tools (use as template, update a pack, Document Templates) | done | 2026-11-25 | |
 | D5 Reviewer, versions and diff, maker-checker | done | 2026-11-25 | |
 | D6 MCA import, calendar, time picker, venues, search; docs | done; client UAT not run | 2026-11-25 | UAT list in docs/UI_UAT_CHECKLIST.md (D1-D23) |
+| P1 Private Placement stage 1 (details, allottees, checklist, compliance check, history) | done; client UAT not run | 2026-12-30 | migration 020 approved, applied to the dev database; UAT P1-P10 |
+| P2 Private Placement documents (stage 2) | done; client UAT not run | 2026-12-30 | UAT P11-P16 |
+| P3 Private Placement imports and official records (stage 3) | done; client UAT not run | 2026-12-30 | UAT P17-P21 |
+| P4 Private Placement AI (stage 4) | done; client UAT not run | 2026-12-30 | UAT P22-P26 |
+| I1 IPO Due Diligence: tracker (stage 1) | done; client UAT not run | 2026-12-30 | UAT I1-I8 |
+| I2 IPO share capital certificate (stage 2) | done; not tried with the firm's own files; client UAT not run | 2026-12-30 | UAT I9-I14 |
+| I3 IPO AI: match a file, ask, reminder (stage 3) | done; tried with the real model on invented papers only; client UAT not run | 2026-12-30 | UAT I15-I19 |
+| F1 FLA Return (stage 1) | done; client UAT not run | 2026-12-30 | UAT F1-F11 |
+| F2 FLA: figures from Excel files (stage 2) | done; not tried with real files; client UAT not run | 2026-12-30 | UAT F12-F18 |
+| F3 FLA: FLAIR letters, acknowledgement, nothing due (stage 3) | done; not tried with a real acknowledgement; client UAT not run | 2026-12-30 | UAT F19-F22 |
+| F4 FLA AI: ask, lines not found, e-mail (stage 4) | done; tried with the real model on invented figures only; client UAT not run | 2026-12-30 | UAT F23-F25 |
 
 ## Open items (VERIFY list, questions, blockers). Move to Resolved when closed
+- [ ] FIRM REVIEW (Private Placement): template PRIVATE_PLACEMENT is status `draft`; step wording and section references come from the client's checklist (its left-over May 2026 dates were removed) and need a partner's check, as do the rules in `app/placement/compliance.py` that differ from the client's app.
+- [x] ~~APPROVAL: migration 022_placement_official_records.sql~~ approved by the user 2026-12-30 ("Apply it"); applied to the dev database with `python scripts/setup_db.py`.
+- [x] ~~APPROVAL: migration 021_placement_documents.sql~~ approved by the user 2026-12-30 ("Apply it"); applied to the dev database with `python scripts/setup_db.py`.
+- [ ] FIRM REVIEW (Private Placement documents): the wording is the client's own; the differences at the top of `app/placement/documents.py` and the usual answers in `STATEMENTS` need a partner's check before real use.
+- [ ] VM: migrations 020 and 021 are applied to the dev database only.
 - [x] ~~APPROVAL: migration 019_notice_dispatch.sql~~ approved by the user 2026-11-25 ("Approve and apply"); applied to the dev database. Still to do on the VM.
 - [x] ~~APPROVAL: migrations 016-018~~ approved by the user 2026-11-25 ("Approve and apply"); applied to the dev database with `python scripts/setup_db.py`, library loaded with `python scripts/import_resolution_docket.py`. Still to do on the VM (deploy.md, "Board Meeting drafting").
 - [ ] DECISIONS to review (drafting; also in the migration headers): D-D1 the library is firm-wide (staff read, admins edit; circular resolutions of a client are copied into it, as in the client's app); D-D2 built-ins = 98 docket + 3 Routine + 5 CSR Committee items from app.js (so the library holds 106, of which 98 from the docket); D-D3 agenda items keep their own copy of the text (+ `resolution_tables`, not in the plan); D-D4 `doc_template` stores its own file instead of a `core.document` id (core.document needs a company); D-D5 one `meeting_document` row per version, `agenda_item_id` added for one CTC per resolution; D-D6 acknowledgements are one document per meeting listing every member, as the client generates them (the plan said "per member"; a per-member copy is possible through `directorship_id`); D-D7 `company_letterhead.docx_document_id` added (a Word letterhead's header and footer are copied exactly).
@@ -191,3 +207,99 @@
 - Browser check on the demo database (019 applied there only): Draft notice shows with AI off; blocked while the Notice was a Draft; after maker-checker approval the pop-up listed v1 Approved, PDF + Word, the 4 directors and the summary; send in test mode -> "0 of 4 sent" (no test mail server runs on this PC) and "Recorded as proof of dispatch"; the Notice row then read "Sent ... v1, 0 of 4 (not reached: ...) - test mode".
 - 019 approved by the user and applied: `python scripts/setup_db.py` -> "Migrations: 1 applied". Checked on bmp: recorded in schema_migrations; isolation policy; block-delete / truncate, audit and updated_at triggers; bmp_app may INSERT but not DELETE. `pytest tests/test_rls_isolation.py tests/test_no_delete_and_audit.py` -> 7 passed.
 
+### 2026-12-30  Private Placement, stage 1
+- User approved the plan and the migration ("Approve, build stage 1"). Client folder only read.
+- Database: `020_private_placement.sql` (four tables, `ops.task_instance.assigned_to`, template PRIVATE_PLACEMENT with 13 steps), applied to bmp with `python scripts/setup_db.py`.
+- Code: `app/placement/`, `app/routers/placements.py`, `act-placement*.js`; `move_task` taken out of `task_status` in `activities.py` so both use one set of rules; `private_placement` cannot be created or re-linked through the generic record screen.
+- Shared behaviour changed: steps and approvals of a CANCELLED activity no longer count in the bell or the overview.
+- Decisions: per-issue facts (face value, premium, class, allotment date) are held once on the issue, not per allottee; proposed allottees never reach shareholders / allotments.
+- Tests: `tests/placement` (23 cases recorded from the client's own runCompliance, plus each deliberate difference), `tests/api/test_placements_api.py`. Full suite `pytest -q --ignore=tests/ui` -> 1195 passed, 84 skipped, 1 failed (the pre-existing AI test).
+- Browser check on a throwaway database as manager, admin and client, and at phone width. The screens were not opened against the dev database.
+- Not done: documents, AI, VM.
+
+### 2026-12-30  Private Placement, stage 2 (documents)
+- User: "Start stage 2". Client folder only read.
+- Database: `021_placement_documents.sql` tried on throwaway databases, then approved and applied to bmp.
+- Code: `app/placement/documents.py`, `document_store.py`, `app/routers/placement_documents.py`, `act-placement-documents.js`; `versions.line_diff` (compares documents of any length); `/drafting/reviews` also returns `placements`.
+- Decisions: statements of fact are answered per issue before review; the PAS-4 without an addressee is a specimen for the Board, separate from the letters; MGT-1 comes from the company's shareholding records, not the proposed allottees; required documents 6 and 10 move from Pending to Drafted by themselves.
+- Not carried over from the client's app: drafting from a reference document, filling the firm's own PAS-4 / covering letter template, editing and commenting on screen (edit in Word and upload instead). Annexures B-E are attached by hand.
+- Tests: all nine documents compared word for word with the client's generators, plus each deliberate difference; `tests/api/test_placement_documents_api.py`. Full suite: only the pre-existing AI test fails.
+- Browser check on a throwaway database as manager and admin; Word layout checked through the PDFs.
+
+### 2026-12-30  Private Placement, stage 3 (imports and official records)
+- User: "Start stage 3". Client folder only read.
+- Database: `022_placement_official_records.sql` (four columns, two locking triggers) tried on throwaway databases, then approved and applied to bmp.
+- Code: `app/placement/importer.py`, `mca.py`, `official.py`, `app/routers/placement_records.py`, `act-placement-import.js`, `act-placement-official.js`; `/drafting/reviews` also returns `postings`.
+- Decisions: only equity and preference shares are posted (no register exists for debentures and warrants); a holding is increased by closing the old row and opening a new one; a change after asking must be asked for again; posting cannot be undone on screen.
+- Not carried over: .xls and .pdf lists (save as .xlsx), importing the register of members, reading issue terms from any document (AI, stage 4). MCA capital is for comparison only: it does not split classes.
+- Tests: heading and row detection compared with the client's own import; `tests/api/test_placement_records_api.py`; stages 1 and 2 also run without 022.
+- Browser check on a throwaway database as manager and admin, and at phone width.
+- Not done: AI, VM.
+
+### 2026-12-30  Private Placement, stage 4 (AI)
+- User: "Start stage 4". No database change. Client folder only read.
+- Fixed for the whole assistant: placeholders are numbered across a whole request (each page used to start again at [PAN_1], so a number from one page could come back as another's); bank account numbers, lower-case or spaced PAN and spaced phone numbers are now hidden too; the provider's rate limit is reported as "busy", not "unavailable".
+- Papers drafted for private placements are left out of the meeting assistant (Ask and Suggest): they carry allottees' names and addresses.
+- Code: `app/ai/placement.py`, four prompts, `app/routers/placement_ai.py`, `act-placement-ai.js`; `pieces(only=)` in `suggest.py`.
+- Limits: at most 6 parts of a document are read, twice each; a longer one is read in part and the screen names the pages. The Groq account in use hit its own per-minute limit after a few calls, and a long report may then be read only in part.
+- Tests: `tests/ai/test_placement_ai.py`, `tests/api/test_placement_ai_api.py`; the out-of-date expectation in `test_aadhaar_never_leaves...` corrected.
+- Tried with the real model on made-up text only, on a throwaway database. Not done: real reports, statute library (none is loaded), VM.
+
+### 2026-12-30  IPO Due Diligence, stage 1 (tracker)
+- User: "now start with the next dashboard to be integrated into the activities dashboard" (IPO had been proposed as the next one). Client folder only read.
+- Database: `023_ipo_due_diligence.sql` (three new tables), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 023 ran, no existing row count changed.
+- Code: `app/ipo/`, `app/routers/ipo.py`, `act-ipo.js`, `act-ipo-tracker.js`, `act-ipo-api.js`; `act-history.js` is the history list now shared with Private Placement.
+- Differs from the client's app: removed items keep their numbers; Overview and Certificate readiness are one page; a future receipt date is refused; an Excel update is previewed, a blank cell changes nothing; files can be attached; no backup file, own theme or own company list.
+- Next stages: 2 share capital workbook, annexures B, C, D and the certificate file; 3 AI.
+- Not done: a real tracker workbook of the firm (none is in the folder), VM.
+
+### 2026-12-30  IPO Due Diligence, stage 2 (share capital certificate)
+- User: "Start stage 2". Client folder only read.
+- Database: `024_ipo_share_capital.sql` (two new tables, one document type), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 024 ran; no existing row count changed except the new document type and its audit entry.
+- Code: `app/ipo/capital.py`, `certificate.py`, `capital_store.py`, `app/routers/ipo_capital.py`, `act-ipo-capital.js`. Share capital papers are left out of the meeting assistant.
+- Compared with the client's own functions on three invented sheets (all layouts). Deliberate differences are listed at the top of `capital.py` and `certificate.py`; the main ones: splits without a number are not lost, promoters' holdings are restated on a split, redemptions and forfeitures reduce the capital, entries in two workbooks are pointed out.
+- Not carried over: .xls files (save as .xlsx). No review step for the filled certificate.
+- Not done: a real cap table, matrix or certificate of the firm (none is in the folder), AI (stage 3), VM.
+
+### 2026-12-30  IPO Due Diligence, stage 3 (AI)
+- User: "Start stage 3". No database change.
+- Code: `app/ai/ipo.py`, three prompts, `app/routers/ipo_ai.py`, `act-ipo-ai.js`. Shared with Private Placement: `placement.ask` takes file passages, `assistant()` in `act-placement-ai.js` draws both Assistant tabs; `index.py` can keep a collection for some documents only.
+- Tests: `tests/ai/test_ipo_ai.py`, `tests/api/test_ipo_ai_api.py`.
+- Tried with the real model, invented text only. An instruction hidden in a file was ignored. Changed after the trial: a shortened quote no longer loses a right match (only the part that is in the file is shown); items are named in answers.
+- Found while testing and fixed: a demat number followed by a comma was not hidden.
+- Before real client papers: AI_DATA_MODE is "dummy"; the approvals for real data (ZDR, outside India) are the user's decision.
+
+### 2026-12-30  FLA Return, stage 1 (the return itself)
+- User: "Start the FLA plan", then "Build stage 1" with the suggested choices: amounts for each investor and overseas company separately; no FLAIR password; Draft, Ready, Filed without a second person. Client folder only read.
+- Database: `025_fla_return.sql` (two new tables), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 025 ran; no existing row count changed.
+- Code: `app/fla/`, `app/routers/fla.py`, `act-fla.js`, `act-fla-sections.js`, `act-fla-api.js`. Tests: `tests/fla`, `tests/api/test_fla_api.py`.
+- Compared with the client's own formulas and checks on 12 generated returns. Deliberate differences are in the README.
+- To confirm with the firm: one block of amounts per investor or one for all; 4.2 (retained profit or the account balance); 5.4 (the firm adds purchases of fixed assets, which RBI's FAQ excludes according to the firm's own notes).
+- Not carried over: undo, browser backups, editing the guidance.
+- Next stages: 2 reading financial statements; 3 FLAIR papers; 4 AI.
+- Not done: a real return or RBI's manual (none is in the folder), VM.
+
+### 2026-12-30  FLA Return, stage 2 (reading figures from Excel)
+- User: "Start stage 2". Client folder only read.
+- Database: `026_fla_import.sql` (one new table, one document type), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 026 ran; no existing row count changed except the new document type and its audit entry.
+- Code: `app/fla/statements.py`, `returnfile.py`, `imports.py`, two routes in `app/routers/fla.py`, `act-fla-import.js`. Tests: `tests/fla/test_fla_statements.py`, `tests/api/test_fla_import_api.py`.
+- Compared with the client's own reading functions on six invented workbooks. Deliberate differences are listed at the top of `statements.py`.
+- Checked by hand in the browser with invented files: statements, overseas accounts, last year's return; desktop and phone.
+- Not carried over: .xls files (save as .xlsx). PDF statements are not read.
+- Not done: real statements or a real FLA Excel of the firm (none is in the folder), stages 3 and 4, VM.
+
+### 2026-12-30  FLA Return, stage 3 (letters, acknowledgement, nothing due)
+- User: "Start stage 3". Client folder only read.
+- Database: `027_fla_papers.sql` (one new table, one column, one document type, the status "Not due"), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 027 ran; no existing row count changed except the new document type and its audit entry.
+- Code: `app/fla/letters.py`, `app/fla/papers.py`, RBI's two blank Word files in `app/fla/letters/`, six routes in `app/routers/fla.py`, `act-fla-papers.js`. Tests: `tests/fla/test_fla_letters.py`, `tests/api/test_fla_papers_api.py`.
+- Every word of the client's three letters is in ours (compared by test). Differences on purpose: RBI's own files are filled in instead of retyped text; further edits are made in Word, not on the screen; the person who signs the authority letter is asked for separately from the authorised person; the acknowledgement's date is taken only from its "Date and Time of Printing"; "Not due" is a status, and is refused while foreign investment is outstanding.
+- Not carried over: FLAIR login details (as decided), place of signing (not used in the client's letters).
+- Not done: a real acknowledgement (none is in the folder), stage 4 (AI), VM.
+
+### 2026-12-30  FLA Return, stage 4 (AI)
+- User: "Start stage 4". No database change. Client folder not touched.
+- Code: `app/ai/fla.py`, three prompts (`ask_fla_v1`, `lines_fla_v1`, `message_fla_v1`), `app/routers/fla_ai.py`, `act-fla-ai.js`. `service.outstanding` taken out of `_nothing_due`; `service.load` can check write access without locking. Tests: `tests/ai/test_fla_ai.py`, `tests/api/test_fla_ai_api.py`.
+- What is sent: for a question, the return's figures and checks and up to five guidance entries, with names of investors and overseas companies replaced (not the contact person, PAN, phones, e-mail addresses or the text of client e-mails); for lines, their wording only; for a message, only its kind.
+- Checked by code: a suggested line must be in the file under that wording and serves one item; a total chosen with its parts stands alone; an answer may not bring in a figure of its own or a verdict on the return.
+- Tried with the real model, invented figures only. An instruction hidden in a file was ignored. Changed after the trial: real dates stand beside the figures and the heading of a passage counts (right answers were being dropped; the heading change also applies to Private Placement and IPO); sentences judging compliance are left out.
+- Not done: PDF financial statements, real statements, VM.

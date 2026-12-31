@@ -1,0 +1,3140 @@
+{
+ "today": "2026-06-30",
+ "cases": {
+  "planned": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "all_done": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-15",
+      "shareCerts": "2026-06-10"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "price_below_valuation": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 120,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "fail",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "no_valuation": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "pan": "",
+      "relevantDate": "",
+      "reportDate": ""
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "warn",
+     "Issue price vs. valuation"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "warn",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "premium_wrong": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 80,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "fail",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "total_wrong": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 99000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "fail",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "too_many_persons": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 201,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "fail",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "capital_exceeded": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 45000,
+     "totalInvestment": 4500000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "fail",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "preference": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Preference",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 500,
+       "fv": 10
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 100,
+       "fv": 10
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "valuation_old": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2025-12-01",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "warn",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "bad_pans": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABC",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "123",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "warn",
+     "Investor PAN format"
+    ],
+    [
+     "warn",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "no_bank": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "To be provided",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "warn",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "mgt14_late": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-06-10",
+      "offerLetter": "",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-15",
+      "shareCerts": "2026-06-10"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "fail",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "fail",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "fail",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "pas4_before_mgt14": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-04-29",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-15",
+      "shareCerts": "2026-06-10"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "fail",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "pas4_overdue": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "fail",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "allotment_overdue": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-04-20",
+      "allotment": "",
+      "pas3Filed": "",
+      "shareCerts": ""
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "fail",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "allotment_pending": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-06-20",
+      "allotment": "",
+      "pas3Filed": "",
+      "shareCerts": ""
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "warn",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "pas3_late": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-24",
+      "shareCerts": "2026-06-10"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "fail",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "pas3_on_last_day": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-23",
+      "shareCerts": "2026-06-10"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "report_after_board": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-20"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "fail",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  },
+  "fcgpr_filed": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-15",
+      "shareCerts": "2026-06-10",
+      "fcGpr": "2026-06-01"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "pass",
+     "FC-GPR within 30 days of allotment (foreign investment)"
+    ]
+   ]
+  },
+  "fcgpr_late": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {
+      "boardMeeting": "2026-04-05",
+      "specialResolution": "2026-04-28",
+      "mgt14Filed": "2026-04-30",
+      "offerLetter": "2026-05-02",
+      "moneyReceipt": "2026-05-05",
+      "allotment": "2026-05-08",
+      "pas3Filed": "2026-05-15",
+      "shareCerts": "2026-06-10",
+      "fcGpr": "2026-06-20"
+     }
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-04-12",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "pass",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "fail",
+     "FC-GPR within 30 days of allotment (foreign investment)"
+    ]
+   ]
+  },
+  "plan_too_slow": {
+   "issue": {
+    "start": "2026-04-01",
+    "investors": 3,
+    "capType": "Equity",
+    "master": {
+     "pricePerShare": 100,
+     "faceValue": 10,
+     "premium": 90,
+     "numSecurities": 1000,
+     "totalInvestment": 100000,
+     "capType": "Equity",
+     "investorPAN": "ABCDE1234F",
+     "bankAccount": "TEST-ACCOUNT-1",
+     "capAuthorized": [
+      {
+       "type": "Equity",
+       "shares": 50000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "capPrior": [
+      {
+       "type": "Equity",
+       "shares": 10000,
+       "fv": 10
+      },
+      {
+       "type": "Preference",
+       "shares": 0,
+       "fv": 0
+      }
+     ],
+     "valuer": {
+      "perShare": 95,
+      "pan": "FGHIJ5678K",
+      "relevantDate": "2026-03-15",
+      "reportDate": "2026-04-03"
+     },
+     "dates": {}
+    },
+    "due": {
+     "2": "2026-04-05",
+     "4": "2026-04-08",
+     "5": "2026-04-08",
+     "6": "2026-04-09",
+     "7": "2026-04-10",
+     "9": "2026-04-11",
+     "10": "2026-05-30",
+     "11": "2026-04-16"
+    },
+    "id": "t"
+   },
+   "client": [
+    [
+     "pass",
+     "Issue price vs. registered-valuer value"
+    ],
+    [
+     "pass",
+     "Premium reconciliation"
+    ],
+    [
+     "pass",
+     "Total consideration reconciliation"
+    ],
+    [
+     "pass",
+     "Allottee cap (≤ 200 in a financial year)"
+    ],
+    [
+     "pass",
+     "Authorized capital sufficiency"
+    ],
+    [
+     "pass",
+     "Capital increase matches proposed issue"
+    ],
+    [
+     "pass",
+     "Valuation recency"
+    ],
+    [
+     "pass",
+     "Investor PAN format"
+    ],
+    [
+     "pass",
+     "Valuer PAN format"
+    ],
+    [
+     "pass",
+     "Separate bank account"
+    ],
+    [
+     "pass",
+     "MGT-14 within 30 days of the special resolution"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) within 30 days of recording names / board approval"
+    ],
+    [
+     "pass",
+     "Allotment within 60 days of receipt of application money"
+    ],
+    [
+     "fail",
+     "PAS-3 within 15 days of allotment"
+    ],
+    [
+     "pass",
+     "Share certificates within 2 months (60 days) of allotment"
+    ],
+    [
+     "pass",
+     "Offer letter (PAS-4) issued only after MGT-14 filing"
+    ],
+    [
+     "pass",
+     "Valuation report precedes the board meeting"
+    ],
+    [
+     "warn",
+     "FC-GPR reporting (foreign investment)"
+    ]
+   ]
+  }
+ }
+}
