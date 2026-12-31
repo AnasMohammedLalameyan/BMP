@@ -9,6 +9,7 @@ import * as P from "./act-placement-api.js";
 import * as sections from "./act-fla-sections.js";
 import { modal } from "./act-drafting-api.js";
 import { renderHistory } from "./act-history.js";
+import * as records from "./act-record-updates.js";
 import { $, esc, fmtDate, toast } from "./util.js";
 
 const TABS = [["overview", "Overview"], ["s1", "1. Company details"], ["s2", "2. Financials"], ["s3", "3. Foreign liabilities"], ["s4", "4. Foreign assets"], ["papers", "Letters and papers"], ["checks", "Checks"], ["history", "History"]];
@@ -93,13 +94,17 @@ function drawOne(d, shape, tab, ctx) {
   $("#pageTitle").textContent = `FLA return ${r.year}`;
   $("#pageSub").textContent = `${d.company.name} · ${d.company.cin}`;
   const b = (id, label, cls) => `<button class="btn ${cls || "btn-outline-brand"}" id="${id}" type="button">${label}</button>`;
-  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/fla">All FLA returns</a>${b("flaExcel", "Excel")}
+  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/fla">All FLA returns</a>${records.button("fla", r.id)}${b("flaExcel", "Excel")}
     ${d.can_write ? { Draft: b("flaReady", "Mark ready", "btn-brand"), Ready: b("flaReopen", "Reopen") + b("flaFiled", "Mark filed…", "btn-brand"), Filed: b("flaReopen", "Reopen to revise"), "Not due": b("flaReopen", "Reopen") }[r.status] + b("flaArchive", "Archive", "btn-outline-secondary") : ""}${d.can_restore ? b("flaRestore", "Restore", "btn-brand") : ""}`;
   $("#view").innerHTML = `<div class="tbl-card p-3 mb-3">${summary(d)}</div>
-    <nav class="rec-tabs mb-3" aria-label="Sections of this return">${tabs().map(([k, l]) => { const n = k === "checks" ? 0 : F.count(d.work.findings, "error", k); return `<a class="rec-tab${k === tab ? " active" : ""}" href="#/fla/${r.id}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="badge-soft bs-no" title="To put right">${n}</span>` : ""}</a>`; }).join("")}</nav><div id="flaBody"></div>`;
+    <nav class="rec-tabs mb-3" aria-label="Sections of this return">${tabs().map(([k, l]) => { const n = k === "checks" ? 0 : F.count(d.work.findings, "error", k); return `<a class="rec-tab${k === tab ? " active" : ""}" href="#/fla/${r.id}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="badge-soft bs-no" title="To put right">${n}</span>` : ""}</a>`; }).join("")}</nav>${d.can_edit && (tab === "overview" || /^s\d$/.test(tab)) ? `<div class="tbl-card p-3 mb-3" id="flaFiles"><strong>Fill this return from your files</strong>
+      <div class="small text-muted mb-2">Upload them one at a time, in Excel (.xlsx): last year's FLA return, then the company's financial statements, then the accounts of each overseas company. Each file is recognised, and you see what was read before anything is saved.</div>
+      <div><button type="button" class="btn btn-sm btn-brand" data-file="any">↑ Upload a file</button></div></div>` : ""}<div id="flaBody"></div>`;
+  records.drawBadges(d.company.id);
   const host = $("#flaBody"), to = jump;
   jump = null;
   const hooks = { setDirty: (on) => { dirty = on; }, isDirty: () => dirty, onSaved: again, reload: () => show(ctx) };
+  $("#view").querySelectorAll("[data-file]").forEach((el) => el.addEventListener("click", () => { if (dirty) { toast("Save your changes first."); return; } openImport(d, el.dataset.file, hooks); }));
   if (/^s\d$/.test(tab)) sections.render(host, d, shape, tab, hooks, to);
   else if (tab === "papers") papers.render(host, d, hooks);
   else if (tab === "assistant") ai.render(host, d);
@@ -128,7 +133,7 @@ function overview(host, d, shape, again, hooks) {
   const amount = (k) => (v[k] == null ? "–" : esc(F.money(v[k])));
   host.innerHTML = `<div class="ipo-figures mb-3">${figure("Required fields filled", `${d.work.percent}%`)}${figure("Paid-up capital (₹ lakh)", amount("1.0.amtCur"))}${figure("Held by non-residents", v["2.3.amtCur"] == null ? "–" : `${amount("2.3.amtCur")}%`)}${figure("Net worth (₹ lakh)", amount("4.3.amtCur"))}</div>
     <div class="tbl-card p-3 mb-3">${TABS.slice(1, 5).map(([k, label]) => { const e = F.count(f, "error", k), w = F.count(f, "warning", k); return `<div class="ipo-paper"><a href="#/fla/${r.id}/${k}">${label}</a><span>${e ? F.badge(`${e} to put right`, "bs-no") : F.badge("Nothing to put right", "bs-ok")} ${w ? F.badge(`${w} to check`, "bs-warn") : ""}</span></div>`; }).join("")}</div>
-    ${d.can_edit || d.can_write ? `<div class="d-flex gap-2 flex-wrap mb-3">${d.can_edit ? `<button type="button" class="btn btn-sm btn-outline-brand" data-do="fill">Fill blanks from the company's records</button><button type="button" class="btn btn-sm btn-outline-brand" data-do="financials">Read the financial statements…</button><button type="button" class="btn btn-sm btn-outline-brand" data-do="fla_file">Read an FLA return in Excel…</button>` : ""}
+    ${d.can_edit || d.can_write ? `<div class="d-flex gap-2 flex-wrap mb-3">${d.can_edit ? `<button type="button" class="btn btn-sm btn-outline-brand" data-do="fill">Fill blanks from the company's records</button>` : ""}
       ${d.next_id ? `<a class="btn btn-sm btn-outline-brand" href="#/fla/${d.next_id}/overview">Next year's return</a>` : d.can_write ? `<button type="button" class="btn btn-sm btn-outline-brand" data-do="next">Start next year's return</button>` : ""}${d.previous_id ? `<a class="btn btn-sm btn-outline-brand" href="#/fla/${d.previous_id}/overview">Last year's return</a>` : ""}</div>` : ""}
     ${filesHTML(d)}
     <form class="rec-section" novalidate><div class="rec-error mb-2" role="alert" hidden></div><div class="rec-grid">${P.fieldHTML({ name: "is_provisional", label: "Unaudited (provisional) figures", type: "check" }, r.is_provisional, !d.can_edit)}${P.fieldHTML({ name: "notes", label: "Internal notes (not part of the return)", type: "textarea" }, r.notes, !d.can_edit)}</div>
@@ -143,7 +148,6 @@ function overview(host, d, shape, again, hooks) {
   host.querySelectorAll("[data-doc]").forEach((b) => b.addEventListener("click", () => F.openFile(b.dataset.doc, b.textContent).catch((e) => toast(e.message))));
   host.querySelectorAll("[data-do]").forEach((b) => b.addEventListener("click", async () => {
     if (dirty) { toast("Save your changes first."); return; }
-    if (b.dataset.do === "financials" || b.dataset.do === "fla_file") { openImport(d, b.dataset.do, hooks); return; }
     b.disabled = true;
     try {
       if (b.dataset.do === "next") begin(await F.start(d.company.id, { year_end: r.year_end + 1 }));

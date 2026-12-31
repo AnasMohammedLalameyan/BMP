@@ -8,11 +8,11 @@ import * as details from "./act-placement-details.js";
 import * as allottees from "./act-placement-allottees.js";
 import * as checklist from "./act-placement-checklist.js";
 import * as documents from "./act-placement-documents.js";
-import * as official from "./act-placement-official.js";
+import * as records from "./act-record-updates.js";
 import { renderHistory } from "./act-history.js";
 import { $, esc, fmtDate, fmtNumber, toast } from "./util.js";
 
-const TABS = [["details", "Details"], ["allottees", "Allottees"], ["checklist", "Checklist"], ["documents", "Documents"], ["official", "Official records"], ["compliance", "Compliance check"], ["history", "History"]];
+const TABS = [["details", "Details"], ["allottees", "Allottees"], ["checklist", "Checklist"], ["documents", "Documents"], ["compliance", "Compliance check"], ["history", "History"]];
 const tabs = () => (ai.enabled() ? [...TABS, ["assistant", "Assistant"]] : TABS);
 const KEYS = ["identified_persons", "number_of_securities"];
 let archived = false, dirty = false, turn = 0;
@@ -41,6 +41,10 @@ export async function show(ctx) {
       if (mine !== turn) return;
       if (d.company.id !== ctx.companyId()) await ctx.selectCompany(d.company.id);        // a link to another company's issue
       drawIssue(d, tabs().some(([k]) => k === tab) ? tab : "details", ctx);
+      if (tab === "official") {                                                                // an address from before the popup
+        history.replaceState(null, "", `#/placements/${d.placement.id}/details`);
+        records.open("placement", d.placement.id);
+      }
     } else {
       const out = await P.list(ctx.companyId(), archived);
       if (mine === turn) drawList(out, ctx);
@@ -64,8 +68,9 @@ function drawList(out, ctx) {
       <td><a href="#/placements/${r.id}/checklist">${esc(r.reference)}</a></td><td>${esc(r.security_type)}</td><td class="num">${esc(fmtNumber(r.number_of_securities))}</td>
       <td class="num">${esc(fmtNumber(r.total_amount, 2))}</td><td class="num">${esc(fmtNumber(r.allottees || r.identified_persons))}</td><td>${esc(fmtDate(r.start_date))}</td>
       <td>${esc(fmtDate(r.next_due)) || '<span class="muted-dash">–</span>'}${r.overdue ? ` <span class="badge-soft bs-no">${r.overdue} overdue</span>` : ""}</td>
-      <td>${bar(r.progress)}<span class="small text-muted">${r.progress}%</span></td><td>${badge(r.status)}</td></tr>`).join("")
+      <td>${bar(r.progress)}<span class="small text-muted">${r.progress}%</span></td><td>${badge(r.status)}${r.is_archived ? "" : ` <span data-records-badge="placement:${r.id}"></span>`}</td></tr>`).join("")
       : `<tr><td colspan="9" class="text-center text-muted p-5">No private placement is recorded for this company.</td></tr>`}</tbody></table></div></div>`;
+  records.drawBadges(ctx.companyId());
   $("#ppArchived").addEventListener("change", (e) => { archived = e.target.checked; show(ctx); });
   $("#view tbody").addEventListener("click", (e) => { const tr = e.target.closest("[data-pp]"); if (tr && !e.target.closest("a")) location.hash = `#/placements/${tr.dataset.pp}/checklist`; });
   if (out.can_write) $("#ppNew").addEventListener("click", () => startNew(ctx));
@@ -94,7 +99,7 @@ function drawIssue(d, tab, ctx) {
   $("#crumb").textContent = "Activities Dashboard · Private Placement";
   $("#pageTitle").textContent = `${p.reference}: ${p.security_type}`;
   $("#pageSub").textContent = `${d.company.name}${amount}`;
-  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/placements">All private placements</a>
+  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/placements">All private placements</a>${records.button("placement", p.id)}
     ${d.can_write ? `<button class="btn btn-outline-secondary" id="ppArchive" type="button">Archive</button>` : ""}
     ${d.can_restore ? `<button class="btn btn-brand" id="ppRestore" type="button">Restore</button>` : ""}`;
   $("#view").innerHTML = `<div class="tbl-card p-3 mb-3"><div class="d-flex justify-content-between align-items-center gap-2 flex-wrap"><div>${badge(p.status)}
@@ -103,13 +108,13 @@ function drawIssue(d, tab, ctx) {
     <nav class="rec-tabs mb-3" aria-label="Sections of this private placement">${tabs().map(([k, l]) => `<a class="rec-tab${k === tab ? " active" : ""}" href="#/placements/${p.id}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
     <div id="ppBody"></div>`;
   const host = $("#ppBody");
+  records.drawBadges(d.company.id);
   const hooks = { setDirty: (on) => { dirty = on; }, onSaved: (saved) => { if (host.isConnected) keepScroll(() => drawIssue(saved, tab, ctx)); },
     reload: async () => { const y = window.scrollY; await show(ctx); window.scrollTo(0, y); } };
   if (tab === "details") details.render(host, d, hooks);
   else if (tab === "allottees") allottees.render(host, d);
   else if (tab === "checklist") checklist.render(host, d, hooks);
   else if (tab === "documents") documents.render(host, d, hooks);
-  else if (tab === "official") official.render(host, d);
   else if (tab === "assistant") ai.render(host, d);
   else if (tab === "compliance") complianceTab(host, p.id);
   else renderHistory(host, (offset) => P.history(p.id, offset));

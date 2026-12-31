@@ -145,3 +145,18 @@ def test_the_meeting_assistant_does_not_get_the_source_files(manager, ret):  # n
     db = manager.http.app.state.db
     with db.tx(1, readonly=True) as conn:
         assert d["files"][0]["document_id"] not in [x["id"] for x in _company_documents(conn, FOREIGN_OWNED)]
+
+
+def test_an_uploaded_file_is_recognised(manager, ret):  # noqa: F811
+    """One button: the kind of file and the overseas company are worked out, and the company's own figures never take an overseas company's place."""
+    assert read(manager, ret, book(), "any")["kind"] == "financials"
+    r = send(manager, ret, overseas(), "any")
+    assert r.status_code == 422 and "no overseas company yet" in r.json()["error"]["message"]
+    d = manager.ok(manager.post(url(ret, "/parties"), {"kind": "odi_10", "name": "Named Overseas Pte. Ltd.", "country": "Singapore", "pct_cur": "60"}), 201)
+    pid = next(x["id"] for x in d["parties"] if x["kind"] == "odi_10")
+    assert "do not name one" in send(manager, d, overseas(), "any").json()["error"]["message"]
+    head = ["", "Note", f"31 Dec {Y - 1}", f"31 Dec {Y - 2}"]
+    raw = xlsx({"Balance Sheet": [["Named Overseas Pte Ltd - Balance Sheet"], ["In USD thousands"], head, ["Total assets", None, 5000, 4000], ["Share capital", 1, 100, 100], ["Retained earnings", None, 30, 20]]})
+    got = read(manager, d, raw, "any")
+    assert (got["kind"], got["party_id"], got["values"]["acc.3.2.amtCur"]) == ("overseas", pid, "100000")
+    assert "not recognised" in send(manager, d, xlsx({"List": [["Name", "Town"], ["A", "B"]]}), "any").json()["error"]["message"]

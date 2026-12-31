@@ -432,6 +432,10 @@ ENTITIES: dict[str, dict] = {
         list=["return_id", "kind", "filename", "created_at"], search=["filename"], label_sql="p.filename", order="-id"),
     "fla_paper": dict(label="FLA Acknowledgements and E-mails", singular="FLA acknowledgement or e-mail", write="company",
         list=["return_id", "kind", "dated", "subject", "filename"], search=["subject", "filename"], label_sql="coalesce(p.subject, p.filename, p.kind)", order="-id"),
+
+    # ---- changes an activity makes to the records above (migration 028). Shown in the popup of the Activities Dashboard only.
+    "record_update": dict(label="Record Updates from Activities", singular="Record update", write="company",
+        list=["source_type", "source_id", "kind", "status", "posted_at"], search=["kind", "status"], label_sql="p.kind || ' (' || p.status || ')'", order="-id"),
 }
 
 # ---- who sees which rows when the table has no company_id --------------------------------

@@ -303,3 +303,34 @@
 - Checked by code: a suggested line must be in the file under that wording and serves one item; a total chosen with its parts stands alone; an answer may not bring in a figure of its own or a verdict on the return.
 - Tried with the real model, invented figures only. An instruction hidden in a file was ignored. Changed after the trial: real dates stand beside the figures and the heading of a passage counts (right answers were being dropped; the heading change also applies to Private Placement and IPO); sentences judging compliance are left out.
 - Not done: PDF financial statements, real statements, VM.
+
+### 2026-12-31  Updating the company's records from an activity, step 1
+- User: every one of the 11 activities opens a popup after a create or edit; a second person confirms (administrators too); no separate tab. "Start step 1". Branch `activity-record-updates`.
+- Database: `028_record_updates.sql` (one new table), tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 028 ran; no existing row count changed.
+- Code: `app/updates/`, `app/routers/record_updates.py`, `act-record-updates.js`, `act-after-save.js`; the "Official records" tab of a private placement is now this popup (old links still open it).
+- Tests: `tests/api/test_record_updates_api.py`; the whole suite passes. Checked by hand in the browser as two people, on a desktop and a phone width.
+- IPO and FLA open the popup but post nothing yet, and it says so.
+- Next: step 2 capital summary and filings after a placement, FLA (filing, turnover, net worth, net profit, overseas companies); step 3 IPO share history (holders have no PAN or folio).
+- To arrange: company 39 has one user with access; a second person with write access is needed before anything can be confirmed there.
+
+### 2026-12-31  Demo documents for BrightMed
+- `demo_documents_brightmed/`: invented minutes, allottee lists, IPO and FLA files, a guide, and `practice_copy.py` (the app on a fresh copy of bmp, port 8020). Every file was run through the API on a copy of bmp, as two users.
+- Fixed: a loan from a bank named "... Limited" was not suggested as a borrowing (`app/updates/kinds.py`).
+- Found: BrightMed's sample records are in bmp twice (share class, capital summary, committee, auditor and others). The practice copy archives the repeats; bmp was not changed.
+
+### 2026-12-31  Updating the company's records, steps 2 and 3: filled in from the file, one button
+- User: works with one login (admin); the popup must fill itself from the file, for all 11 activities; only review and commit. "Build all four". This replaces "administrators too" of step 1: an administrator now confirms alone, others still need a second person.
+- Built: the text under each agenda item is kept on upload and read by rules (AI for what they miss); the popup is a ticked review list with one button; FLA and IPO share history post; a placement also posts the capital summary, MGT-14 and PAS-3; an administrator approves their own checklist steps and documents.
+- Database: `029_confirm_alone.sql` (one column, one constraint). Tried on throwaway databases, then approved ("Apply it") and applied to bmp: only 029 ran; no other row count changed.
+- Tried on a practice copy with the BrightMed files and the admin login only: all ten meeting files posted with nothing typed; placement, IPO and FLA too. One IPO entry is held back rightly: the transfer of 22-08-2024 (50,000 shares) names another buyer in the workbook than in the records.
+- Meetings saved before today have no text under their items; upload their minutes again to have the details filled in.
+
+### 2026-12-31  Private placement read from the meetings; FLA upload on every section
+- User: the popup of a placement asked for terms and checklist step 9; no upload was visible on the FLA return's first section.
+- `app/placement/minutes.py`: number, face value, premium, price and the three meetings are read from the saved minutes when blank on the issue; saved with the posting. A held meeting that records the allotment is enough: open checklist steps are a warning, and are not marked complete. What was entered is never overwritten.
+- FLA: "Fill this return from your files" stands above the overview and sections 1 to 4 (it was on the overview only). No database change.
+
+### 2026-12-31  Minutes uploaded in the placement popup; one FLA upload for every file
+- User: the placement still could not be confirmed (its meetings were not saved), and the overseas accounts were refused by the FLA return's upload button.
+- `POST /placements/{id}/minutes`: several files at once; each is saved as a Board, Extraordinary or Annual General Meeting. Refused with the reason: other companies, committees, nothing on a private placement, no date. A meeting already saved for that day only gets missing wording. Read by the built-in reader, not AI.
+- FLA: one button, "Upload a file". `imports.recognise` tells a return, the company's accounts and an overseas company's accounts apart, and finds the overseas company by its name in the file. No database change.

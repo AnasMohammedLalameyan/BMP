@@ -4,6 +4,7 @@ Reading keeps nothing. Applying reads the file again, so what is saved comes fro
 showed, and a difference is refused. The file, the lines chosen and the cell behind every figure are then kept in core.fla_import."""
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -101,6 +102,28 @@ def party_for(conn, row: dict, kind: str, party_id: int | None, lock: bool = Tru
     if party is None or party["kind"] != "odi_10":
         raise bad_request("Choose the overseas company these accounts belong to.", {"party_id": "Required"})
     return party
+
+
+def recognise(conn, row: dict, raw: bytes) -> tuple[str, int | None]:
+    """What an uploaded workbook is: (kind, the overseas company it belongs to). An FLA return by its sections; accounts by the company named at the
+    top of the sheets, else by their currency."""
+    book = statements.open_book(raw)
+    if returnfile.sections(book):
+        return "fla_file", None
+    if not statements.classify(book):
+        raise bad_request("This file was not recognised. Upload an FLA return (sheets “Section 1” to “Section 4”) or accounts (sheets “Balance Sheet” and “Profit and Loss”).", {"file": "Not recognised"})
+    top = f" {norm(' '.join(statements._flat(rows, 5) for rows in book.values()))} "
+    abroad = [p for p in service.parties_of(conn, row["id"]) if p["kind"] == "odi_10"]
+    named = [p for p in abroad if p["name"] and f" {norm(p['name'])} " in top]
+    own = conn.execute("SELECT name FROM core.company WHERE id = %s", (row["company_id"],)).fetchone()["name"]
+    if len(named) == 1:
+        return "overseas", named[0]["id"]
+    money, rupees = statements.currency(book, list(book)), any(re.search(r"₹|\binr\b|\brupees?\b|\brs\.?(?=[\s\d)])", statements._flat(rows, 10)) for rows in book.values())
+    if not named and (f" {norm(own)} " in top or rupees or not money):
+        return "financials", None
+    if not abroad:
+        raise bad_request(f"These look like the accounts of an overseas company, in {money}, and the return has no overseas company yet. Upload last year's FLA return first, which adds it, or add it under 4. Foreign assets.", {"file": "No overseas company"})
+    raise bad_request(f"These look like the accounts of an overseas company, but they do not name one that is in this return ({', '.join(p['name'] or p['country'] for p in abroad[:5])}). Open that company under 4. Foreign assets and upload them there.", {"file": "Which company?"})
 
 
 def read(conn, row: dict, kind: str, party: dict | None, name: str, raw: bytes) -> dict:

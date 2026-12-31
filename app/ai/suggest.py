@@ -11,7 +11,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from ..minutes_extract import _docs_for, _forms_for, display_title  
+from ..minutes_extract import _docs_for, _forms_for, attach_recorded, display_title
 from .llm import invoke_structured
 from .masking import mask, unmask
 from .schemas import MeetingExtraction
@@ -245,4 +245,5 @@ def suggest_from_pages(s: AiSettings, pages: list[str], current: dict | None = N
         out_agenda.append({"text": it["text"], "forms": ", ".join(forms), "docs": ", ".join(docs),
                            "tier": "high" if len(it["passes"]) == 2 and it["page"] not in ocr_pages else "check",
                            "quote": it["quote"], "page": it["page"], "ocr": it["page"] in ocr_pages})
+    attach_recorded(out_agenda, [ln.strip() for p in pages for ln in p.splitlines() if ln.strip()])       # word for word, never from the model
     return {"fields": fields, "agenda": out_agenda, "ocr_pages": sorted(ocr_pages)}

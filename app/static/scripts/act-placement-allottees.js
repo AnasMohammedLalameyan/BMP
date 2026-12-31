@@ -25,7 +25,7 @@ export function render(host, d) {
   const id = d.placement.id, posted = !!d.placement.official_at, can = d.can_write && !posted;
   let page = 1, q = "", rows = [], turn = 0;
   host.innerHTML = `<div class="rec-note mb-3">${posted ? `This allotment is in the company's <a href="#/placements/${id}/official">official records</a>, so the list can no longer be changed.`
-      : "Proposed allottees. They are kept apart from the company's shareholders until the allotment is confirmed under Official records."}</div>
+      : "Proposed allottees. They are kept apart from the company's shareholders until the allotment is confirmed under Company records."}</div>
     <div class="row g-2 mb-3" id="ppFig"></div>
     <div class="list-bar"><div class="left"><input class="form-control form-control-sm" id="ppQ" type="search" placeholder="Search name, PAN, e-mail, folio" aria-label="Search allottees"></div>
       <div class="right"><button class="btn btn-sm btn-outline-brand" id="ppFile" type="button" title="The list as an Excel workbook, in the columns the import reads">Download as Excel</button>

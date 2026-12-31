@@ -27,7 +27,7 @@ function actions(s) {
   if (OPEN(s)) {
     if (s.status === "not_started") out.push(btn("in_progress", "Start"));
     if (s.requires_confirmation && !s.confirmed) {
-      if (!pending) out.push(btn("ask", "Ask for approval"));
+      if (!pending) out.push(isAdmin() ? btn("approve", "Approve", "btn-brand") : btn("ask", "Ask for approval"));
       else if (c.requested_by !== state.user.id || isAdmin()) out.push(btn("confirm", "Approve", "btn-brand"), btn("reject", "Refuse"));
     } else if (!s.blocked_by.length) out.push(btn("completed", "Complete", "btn-brand"));
     out.push(btn("skipped", "Not applicable"));
@@ -84,6 +84,7 @@ export function render(host, d, hooks) {
 
   function act(s, what) {
     if (what === "ask") return run(() => P.askApproval(s.id), "Approval requested.");
+    if (what === "approve") return run(async () => P.decideApproval((await P.askApproval(s.id)).confirmation.id, "confirm"), "Approved.");          // an administrator needs no one else
     if (what === "confirm" || what === "reject") return run(() => P.decideApproval(latest(s).id, what), what === "confirm" ? "Approved." : "Refused.");
     if (what === "completed" && s.date_label)
       return form("Complete this step", [{ name: "done_on", label: s.date_label + " on", type: "date", required: true }], { done_on: s.date },

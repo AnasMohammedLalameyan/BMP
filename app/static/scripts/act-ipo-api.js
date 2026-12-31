@@ -1,22 +1,23 @@
 /* IPO Due Diligence: the calls to /api, and the small pieces its screens share. */
 
 import * as api from "./api.js";
+import { announce, saved } from "./act-after-save.js";
 import { esc } from "./util.js";
 
 const at = (id, rest) => `/ipo/${id}${rest || ""}`;
 export const list = (companyId, archived) => api.get(`/companies/${companyId}/ipo`, { archived: archived ? "true" : "" });
-export const start = (companyId, body) => api.post(`/companies/${companyId}/ipo`, body);
+export const start = saved("ipo", (companyId, body) => api.post(`/companies/${companyId}/ipo`, body), (d) => d.engagement.id);
 export const load = (id) => api.get(at(id));
-export const save = (id, body) => api.patch(at(id), body);
+export const save = saved("ipo", (id, body) => api.patch(at(id), body));
 export const archive = (id) => api.post(at(id, "/archive"));
-export const restore = (id) => api.post(at(id, "/restore"));
-export const addItem = (id, body) => api.post(at(id, "/items"), body);
-export const saveItem = (id, item, body) => api.patch(at(id, `/items/${item}`), body);
-export const removeItem = (id, item) => api.post(at(id, `/items/${item}/archive`));
-export const restoreItem = (id, item) => api.post(at(id, `/items/${item}/restore`));
+export const restore = saved("ipo", (id) => api.post(at(id, "/restore")));
+export const addItem = saved("ipo", (id, body) => api.post(at(id, "/items"), body));
+export const saveItem = saved("ipo", (id, item, body) => api.patch(at(id, `/items/${item}`), body));
+export const removeItem = saved("ipo", (id, item) => api.post(at(id, `/items/${item}/archive`)));
+export const restoreItem = saved("ipo", (id, item) => api.post(at(id, `/items/${item}/restore`)));
 export const files = (companyId, q) => api.get("/options/document", { company_id: companyId, q });
-export const attach = (id, item, documentId) => api.post(at(id, `/items/${item}/files`), { document_id: documentId });
-export const detach = (id, item, link) => api.post(at(id, `/items/${item}/files/${link}/archive`));
+export const attach = saved("ipo", (id, item, documentId) => api.post(at(id, `/items/${item}/files`), { document_id: documentId }));
+export const detach = saved("ipo", (id, item, link) => api.post(at(id, `/items/${item}/files/${link}/archive`)));
 export async function storeFile(companyId, file) {
   const f = new FormData();
   f.append("company_id", companyId);
@@ -27,11 +28,13 @@ export const uploadFile = async (id, companyId, item, file) => attach(id, item, 
 export const openFile = (documentId, name) => api.download(`/documents/${documentId}/download`, {}, name);
 export const requestList = (id) => api.get(at(id, "/request-list"));
 export const workbook = (id) => api.download(at(id, "/workbook"), {}, "PCS Certificate DD Tracker.xlsx");
-export function readWorkbook(id, file, keys, token) {
+export async function readWorkbook(id, file, keys, token) {
   const f = new FormData();
   f.append("file", file);
   if (keys) { f.append("keys", JSON.stringify(keys)); f.append("token", token); }
-  return api.upload(at(id, "/workbook"), f);
+  const out = await api.upload(at(id, "/workbook"), f);
+  if (keys) announce("ipo", id);                                                  // without them the file is only read
+  return out;
 }
 export const history = (id, offset) => api.get(at(id, "/history"), { offset });
 
@@ -50,9 +53,9 @@ export const outstanding = (d) => d.certificates.flatMap((c) => c.items).filter(
 /* ---- share capital ---- */
 const one = (file) => { const f = new FormData(); if (file) f.append("file", file); return f; };
 export const capital = (id, related) => api.get(at(id, "/capital"), { related_only: related ? "true" : "" });
-export const capitalUpload = (id, kind, file) => api.upload(at(id, `/capital/${kind}`), one(file));
-export const capitalUse = (id, fileId, on) => api.post(at(id, `/capital/files/${fileId}/${on ? "use" : "stop"}`));
-export const capitalSave = (id, body) => api.patch(at(id, "/capital"), body);
+export const capitalUpload = saved("ipo", (id, kind, file) => api.upload(at(id, `/capital/${kind}`), one(file)));
+export const capitalUse = saved("ipo", (id, fileId, on) => api.post(at(id, `/capital/files/${fileId}/${on ? "use" : "stop"}`)));
+export const capitalSave = saved("ipo", (id, body) => api.patch(at(id, "/capital"), body));
 export function capitalCertificate(id, file, related) {
   const f = one(file);
   f.append("related_only", related ? "true" : "false");

@@ -112,6 +112,28 @@ last year's closing figures carried forward, blanks filled from the company's re
   overseas company has its own amounts; a listed company's equity is not valued at book value; an overseas company's equity is worked out from its accounts; holdings that do not
   agree with Section 2 for the current year stop the return from being marked ready; FLAIR passwords are not kept.
 
+## Updating the company's records from an activity (Activities Dashboard)
+
+After an activity is created or edited, the popup **Update company records** opens as a review list: every change read from the activity is filled in and
+ticked, with the present value, the new value and the sentence it was read from. One button writes the ticked changes, all together or not at all. An
+administrator confirms alone; for anyone else the button asks, and a second person confirms (**Document Reviewer** lists the requests). What the activity does
+not say is named under "Left out for now" and never guessed; entering it is optional. "Not now" leaves a badge that opens the popup again.
+
+* **Meetings** (eight registers): directors and KMPs appointed or leaving, designations, auditors, the registered office, committees and their members,
+  authorised capital, dividends, borrowings and forms to be filed. The details are read from the text under each agenda item (`minutes_preamble`, `resolution_text`), which an
+  upload of the minutes now keeps. A meeting saved without it needs its minutes uploaded again. With AI on, details the rules miss are looked for by the
+  model (`app/ai/details.py`), masked, and kept only if the quoted words are in the text and say the same.
+* **Private Placement** (`app/placement/official.py`): shareholders, allotments, holdings, the capital increase, the year's capital summary, MGT-14 and PAS-3. A filing date entered later is offered again. Terms left blank on the issue and
+  the allotment date are read from the saved minutes (`app/placement/minutes.py`), which can be uploaded in the popup itself: each file
+  becomes a meeting in its own register.
+* **FLA Return**: turnover, net worth and net profit of the year, overseas companies, and the FLA filing. **IPO Due Diligence**: the allotments, transfers and capital changes of the
+  share history. Holders are matched by name only, present holdings are not touched, and an entry that contradicts the records is held back. The document checklist changes no records.
+* A change is worked out again when it is confirmed. If the activity or the records changed in between, it is refused and shown again. A meeting not yet held posts nothing.
+* An administrator may also approve their own checklist steps and documents.
+* Code: `app/updates/` (`reader.py` reads the text, `kinds.py` what can change, `activities.py` FLA and IPO, `service.py` propose, ask, return, confirm, commit), router `record_updates.py`, screens
+  `act-record-updates.js` and `act-after-save.js` (every saving call of an activity is wrapped in `saved(...)`; a new one must be too). Database: migrations `028` and `029` (without `029` an
+  administrator needs a second person for meetings, FLA and IPO). Tests: `tests/api/test_record_updates_api.py`, `tests/test_minutes_recorded_text.py`.
+
 ## Private Placement (Activities Dashboard)
 
 An issue of securities under Section 42: details, proposed allottees, the firm's 13-step checklist, required documents, a compliance check

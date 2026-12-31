@@ -39,6 +39,10 @@ class UserCtx:
     def is_admin(self) -> bool:
         return self.role == "admin" or any(lvl == "admin" for lvl in self.access.values())
 
+    def may_confirm(self, asked_by: int) -> bool:
+        """A second person confirms what someone asked for; an administrator may also confirm their own."""
+        return asked_by != self.id or self.is_admin
+
     @property
     def is_staff(self) -> bool:
         """Anyone who can write to at least one company (BMP staff, as opposed to a client)."""

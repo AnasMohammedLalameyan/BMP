@@ -225,3 +225,106 @@ def test_a_read_only_user_cannot_post(manager, client, owner):
     pid = new(manager)["placement"]["id"]
     for what in ("ask", "confirm", "return"):
         assert act(client, pid, what).status_code in (403, 404)
+
+
+def test_an_administrator_posts_alone_with_the_capital_and_the_forms(manager, admin, owner, member):
+    _, pan, _ = member
+    d = ready(manager, admin, [{"name": "Old Member", "pan": pan, "number_of_securities": 50, "amount_received": "5000"}], 50)
+    pid = d["placement"]["id"]
+    cls = owner.execute("SELECT id FROM core.share_class WHERE company_id = %s ORDER BY id LIMIT 1", (CO,)).fetchone()["id"]              # an earlier test gave the company a second one
+    see = lambda who: screen(who, pid, share_class=cls)                                                                         # noqa: E731
+    s = see(admin)
+    assert s["alone"] and s["problems"] == [] and {"MGT-14", "PAS-3"} <= {c["label"] for c in s["also"]}
+    assert act(admin, pid, "commit", mark="something else", share_class_id=cls).status_code == 409
+    assert act(manager, pid, "commit", mark=see(manager)["mark"], share_class_id=cls).status_code == 200 and screen(manager, pid)["state"] == "asked"        # anyone else only asks
+    manager.ok(act(manager, pid, "return"))
+    before = counts(owner)
+    s = admin.ok(act(admin, pid, "commit", mark=see(admin)["mark"], share_class_id=cls))
+    assert s["state"] == "posted" and counts(owner)[1] == before[1] + 1 and s["also"] == []
+    rows = {r["form_name"]: r for r in owner.execute("SELECT * FROM core.government_filing WHERE company_id = %s AND description LIKE %s", (CO, f"%{d['placement']['reference']}%")).fetchall()}
+    owner.commit()
+    assert str(rows["MGT-14"]["due_date"]) == "2026-05-28" and str(rows["PAS-3"]["due_date"]) == "2026-05-23" and rows["PAS-3"]["filing_date"] is None
+    # a filing date entered later is offered, and completes the same row
+    d = load(manager, d)
+    manager.ok(edit(manager, d, pas3_filed_date="2026-05-20"))
+    assert [c["label"] for c in screen(admin, pid)["also"]] == ["PAS-3"]
+    assert act(manager, pid, "commit").status_code == 403
+    assert admin.ok(act(admin, pid, "commit"))["also"] == []
+    r = owner.execute("SELECT count(*) AS n, max(filing_date) AS d FROM core.government_filing WHERE company_id = %s AND form_name = 'PAS-3' AND description LIKE %s AND NOT is_archived", (CO, f"%{d['placement']['reference']}%")).fetchone()
+    owner.commit()
+    assert (r["n"], str(r["d"])) == (1, "2026-05-20")
+
+
+def test_the_terms_and_the_date_are_read_from_the_saved_meetings(manager, admin, owner):
+    """Nothing is typed on the issue: a list of allottees and the minutes are enough, and what was entered is never overwritten."""
+    def meet(reg, on, heading, body):
+        return admin.ok(admin.post(f"/minutes/{reg}?company_id={CO}", {"meeting_date": on, "agenda": [{"text": heading, "resolution_text": body}]}), 201)["meeting"]["meeting_id"]
+    pid = new(manager, CO)["placement"]["id"]
+    manager.ok(manager.post(f"/placements/{pid}/allottees", {"name": "From The Minutes", "pan": "MINUT1234E", "number_of_securities": 7300, "amount_received": "1825000"}), 201)
+    text = " ".join(screen(admin, pid)["problems"])
+    assert "is not saved yet" in text and "Not found in the saved meetings: number of securities, face value, premium, issue price" in text
+    ids = [meet("board", "2026-04-06", "To approve the issue of 7,300 equity shares by private placement", "RESOLVED THAT 7,300 equity shares of Rs. 10 each be offered at Rs. 250 per share, including a premium of Rs. 240."),
+           meet("egm", "2026-04-29", "To approve the issue of equity shares by private placement", "RESOLVED THAT 7,300 equity shares be offered at Rs. 250 each to the identified persons.")]
+    s = screen(admin, pid)
+    assert {r["label"]: r["value"] for r in s["read"]}["Issue price ₹"] == "250" and any("is not saved yet" in p for p in s["problems"])            # an offer is not an allotment
+    ids += [meet("board", "2026-05-09", "To allot 7,300 equity shares under the private placement", "RESOLVED THAT 7,300 equity shares of Rs. 10 each at a premium of Rs. 240 be and are hereby allotted to the persons in the list."),
+            meet("board", "2026-05-11", "To allot equity shares under another private placement", "RESOLVED THAT 900 equity shares of Rs. 10 each at a premium of Rs. 90 be and are hereby allotted.")]
+    try:
+        cls = owner.execute("SELECT id FROM core.share_class WHERE company_id = %s ORDER BY id LIMIT 1", (CO,)).fetchone()["id"]
+        owner.commit()
+        s = screen(admin, pid, share_class=cls)
+        assert s["problems"] == [] and str(s["date"]) == "2026-05-09" and float(s["total"]) == 1825000 and any("still open" in w for w in s["warnings"])
+        assert manager.ok(manager.get(f"/placements/{pid}"))["placement"]["issue_price"] is None                                         # looking saves nothing
+        s = admin.ok(act(admin, pid, "commit", share_class_id=cls, mark=s["mark"]))
+        p = manager.ok(manager.get(f"/placements/{pid}"))["placement"]
+        assert s["state"] == "posted" and (p["number_of_securities"], float(p["issue_price"]), float(p["premium"]), p["board_meeting_id"], p["general_meeting_id"], p["allotment_meeting_id"]) == (7300, 250, 240, *ids[:3])
+        other = new(manager, CO, issue_price="300", face_value="10", premium="290")["placement"]["id"]                                       # those meetings are taken; what is entered stays
+        assert not any(r["label"] == "Issue price ₹" for r in screen(admin, other)["read"])
+    finally:
+        for i in ids:
+            admin.post(f"/entities/meeting/{i}/archive")
+
+
+def test_minutes_uploaded_in_the_popup_become_meetings_and_fill_the_issue(manager, admin, owner):
+    """The three sets of minutes at once: each goes to its register; a file that does not belong is refused with the reason and stops nothing."""
+    import io
+
+    from docx import Document
+    company = owner.execute("SELECT name FROM core.company WHERE id = %s", (CO,)).fetchone()["name"]
+    cls = owner.execute("SELECT id FROM core.share_class WHERE company_id = %s ORDER BY id LIMIT 1", (CO,)).fetchone()["id"]
+    owner.commit()
+
+    def file(title, on, heading, body, who=company):
+        d = Document()
+        for t in (who.upper(), f"Minutes of the {title} of {who} held on {on} at Mumbai", "Directors present:", "Nobody Known", f"1. {heading}", body):
+            d.add_paragraph(t)
+        out = io.BytesIO()
+        d.save(out)
+        return (f"{title} {on}.docx", out.getvalue())
+    good = [file("Meeting of the Board of Directors", "07-04-2026", "To approve the issue of 6,100 equity shares by private placement", "“RESOLVED THAT 6,100 equity shares of Rs. 10 each be offered at Rs. 250 per share, including a premium of Rs. 240.”"),
+            file("Extraordinary General Meeting", "28-04-2026", "To approve the issue of equity shares by private placement", "“RESOLVED THAT 6,100 equity shares be offered at Rs. 250 each to the identified persons.”"),
+            file("Meeting of the Board of Directors", "08-05-2026", "To allot 6,100 equity shares under the private placement", "“RESOLVED THAT 6,100 equity shares of Rs. 10 each at a premium of Rs. 240 be and are hereby allotted to the persons in the list.”")]
+    bad = [file("Meeting of the Board of Directors", "09-05-2026", "To allot equity shares under the private placement", "“RESOLVED THAT the shares be allotted.”", "Somebody Else Limited"),
+           file("Meeting of the Audit Committee", "09-05-2026", "To review the private placement", "Noted."), ("notes.exe", b"x")]
+    pid = new(manager, CO)["placement"]["id"]
+    manager.ok(manager.post(f"/placements/{pid}/allottees", {"name": "From The Upload", "pan": "UPLOA1234E", "number_of_securities": 6100, "amount_received": "1525000"}), 201)
+    assert screen(admin, pid)["needs_minutes"]
+
+    def send(files):
+        return admin.ok(admin.http.post(f"/api/placements/{pid}/minutes", files=[("files", f) for f in files]), 201)
+    ids = []
+    try:
+        out = send(good + bad)
+        ids = [s["meeting_id"] for s in out["saved"]]
+        assert [(s["register"], s["date"], s["new"]) for s in out["saved"]] == [("board", "2026-04-07", True), ("egm", "2026-04-28", True), ("board", "2026-05-08", True)]
+        assert [("do not name" in r["why"], "does not look like the minutes" in r["why"], "upload" in r["why"]) for r in out["refused"]] == [(True, False, False), (False, True, False), (False, False, True)]
+        assert str(out["screen"]["date"]) == "2026-05-08" and not out["screen"]["needs_minutes"]
+        again = send(good)                                                                                                                  # twice: nothing is doubled
+        assert [(s["meeting_id"], s["new"], s["changed"]) for s in again["saved"]] == [(i, False, 0) for i in ids]
+        s = screen(admin, pid, share_class=cls)
+        assert s["problems"] == [] and float(s["total"]) == 1525000
+        assert admin.ok(act(admin, pid, "commit", share_class_id=cls, mark=s["mark"]))["state"] == "posted"
+        assert admin.http.post(f"/api/placements/{pid}/minutes", files=[("files", good[0])]).status_code == 409                              # locked once posted
+    finally:
+        for i in ids:
+            admin.post(f"/entities/meeting/{i}/archive")

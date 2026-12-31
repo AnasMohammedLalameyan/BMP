@@ -5,8 +5,9 @@ import * as ai from "./act-fla-ai.js";
 import { modal } from "./act-drafting-api.js";
 import { esc, fmtDate, toast } from "./util.js";
 
-const TITLE = { financials: "Read the financial statements", overseas: "Read the overseas company's accounts", fla_file: "Read an FLA return in Excel" };
+const TITLE = { any: "Upload a file", financials: "Read the financial statements", overseas: "Read the overseas company's accounts", fla_file: "Read an FLA return in Excel" };
 const HELP = {
+  any: "Last year's FLA return, the company's financial statements, or the accounts of an overseas company, in Excel (.xlsx). The file is recognised, and you see what was read before anything is saved.",
   financials: "The company's own balance sheet, profit and loss account and notes, in Excel (.xlsx). You see every figure and where it is in the file before anything is saved.",
   overseas: "The balance sheet and profit and loss account of this overseas company, in Excel (.xlsx). Amounts stay in its own currency.",
   fla_file: "The firm's Excel of an earlier FLA return, or one downloaded from here (.xlsx). Last year's closing figures go to the previous-year column.",
@@ -20,7 +21,7 @@ export function openImport(d, kind, hooks, party) {
       const box = m.body.querySelector(".rec-error"), file = m.body.querySelector("input").files[0];
       if (!file) { box.textContent = "Choose a file."; box.hidden = false; return; }
       box.hidden = true;
-      try { const got = await F.readFile(d.return.id, kind, file, party && party.id); m.close(); (kind === "fla_file" ? reviewReturn : reviewStatements)(d, got, file, hooks, party); }
+      try { const got = await F.readFile(d.return.id, kind, file, party && party.id); m.close(); (got.kind === "fla_file" ? reviewReturn : reviewStatements)(d, got, file, hooks, party || d.parties.find((p) => p.id === got.party_id)); }
       catch (e) { box.textContent = e.message; box.hidden = false; }
     } }], { size: "" });
 }

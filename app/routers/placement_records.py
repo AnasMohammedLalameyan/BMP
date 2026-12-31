@@ -10,8 +10,9 @@ from starlette.responses import Response
 from ..access import UserCtx
 from ..deps import current_user, session
 from ..drafting import render
-from ..errors import bad_request, conflict
-from ..placement import importer, mca, official, service
+from .. import doc_formats
+from ..errors import ApiError, bad_request, conflict
+from ..placement import importer, mca, minutes, official, service
 from ..responses import ok
 from .drafting import _read_upload
 
@@ -134,16 +135,42 @@ def official_state(placement_id: int, request: Request, share_class: str | None 
         return ok(_screen(conn, request, ctx, placement_id, int(share_class) if share_class and share_class.isdigit() else share_class))
 
 
+@router.post("/placements/{placement_id}/minutes")
+def upload_minutes(placement_id: int, request: Request, files: list[UploadFile] = File(...), ctx: UserCtx = Depends(current_user)):
+    """The minutes of the meetings of this issue, uploaded in the popup: each file becomes a meeting in its own register, and the popup reads the
+    terms and the date from it. A file that cannot be used is reported and does not stop the others."""
+    if len(files) > 10:
+        raise bad_request("Choose up to 10 files at a time.", {"files": "Too many"})
+    saved, refused = [], []
+    with session(request, ctx) as conn:
+        row = _open(_load(conn, request, ctx, placement_id, True))
+        official.installed(row)
+        if official.pending(conn, row):
+            raise conflict("This is waiting to be confirmed. Return it first.", "asked")
+        company = conn.execute("SELECT id, name FROM core.company WHERE id = %s", (row["company_id"],)).fetchone()
+        for f in files:
+            try:
+                name, raw = _read_upload(f, 10 * 1024 * 1024, doc_formats.UPLOAD_TYPES)
+                with conn.transaction():
+                    saved.append(minutes.save(conn, request.app.state.engine, ctx, company, name, raw))
+            except ApiError as e:
+                refused.append({"name": f.filename or "File", "why": " ".join([e.message, *(e.fields or {}).values()]) if e.message.startswith("Some fields") else e.message})
+        return ok({"saved": saved, "refused": refused, "screen": _screen(conn, request, ctx, placement_id)}, 201)
+
+
 @router.post("/placements/{placement_id}/official/{action}")
 def official_act(placement_id: int, action: str, request: Request, payload: dict = Body(default={}), ctx: UserCtx = Depends(current_user)):
-    """action: ask {share_class_id?: id or "new"}, return {note}, or confirm (by someone else: this writes the records)."""
-    if action not in ("ask", "return", "confirm"):
+    """action: commit {share_class_id?: id or "new", mark} - the popup's one button; ask {share_class_id?}, return {note}, or confirm (by someone
+    else, or an administrator: this writes the records)."""
+    if action not in ("commit", "ask", "return", "confirm"):
         raise bad_request("There is no such action.")
     with session(request, ctx) as conn:
         row = _load(conn, request, ctx, placement_id, True)
         official.installed(row)
-        if action == "ask":
-            official.ask(conn, ctx, row, payload.get("share_class_id"))
+        if action == "commit":
+            official.commit(conn, request.app.state.engine, ctx, row, payload.get("share_class_id"), payload.get("mark"))
+        elif action == "ask":
+            official.ask(conn, request.app.state.engine, ctx, row, payload.get("share_class_id"))
         elif action == "return":
             official.give_back(conn, ctx, row, payload.get("note"))
         else:

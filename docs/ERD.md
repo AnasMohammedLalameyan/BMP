@@ -1076,3 +1076,15 @@ erDiagram
 ```
 
 `fla_party` also carries `company_id`, for row-level security. One live return per company and year. Totals and values at book value are worked out, not stored.
+
+## Record updates from activities (migrations 028, 029)
+
+```mermaid
+erDiagram
+    company ||--o{ record_update : "company_id"
+    meeting_agenda_item ||--o{ record_update : "agenda_item_id"
+    confirmation ||--o{ record_update : "confirmation_id"
+    app_user ||--o{ record_update : "created_by, asked_by, returned_by, posted_by"
+```
+
+`source_type` and `source_id` name the activity (a meeting, an IPO engagement or an FLA return). What was written is listed in `result`; the records themselves carry no link back.

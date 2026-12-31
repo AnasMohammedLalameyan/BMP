@@ -380,9 +380,11 @@ def test_reviewer_and_maker_checker(admin, manager):
     titles = {f["title"] for f in rv["findings"]}
     assert "Minutes signing window" in titles and rv["summary"]["fail"] == 0
     assert all(f["level"] in ("fail", "warning", "note") and f["ref"] for f in rv["findings"])
-    sent = admin.ok(admin.post(f"/meeting-documents/{doc['id']}/send-for-review"))
+    sent = manager.ok(manager.post(f"/meeting-documents/{doc['id']}/send-for-review"))
     assert sent["document"]["status"] == "Under review" and sent["confirmation"]["status"] == "pending"
-    assert admin.post(f"/meeting-documents/{doc['id']}/decision", {"decision": "approve"}).status_code == 403
+    assert manager.post(f"/meeting-documents/{doc['id']}/decision", {"decision": "approve"}).status_code == 403
+    admin.ok(admin.post(f"/meeting-documents/{doc['id']}/decision", {"decision": "return", "note": "Once more."}))
+    admin.ok(admin.post(f"/meeting-documents/{doc['id']}/send-for-review"))
     assert manager.post(f"/meeting-documents/{doc['id']}/decision", {"decision": "return"}).status_code == 422
     queue = manager.ok(manager.get("/drafting/reviews"))["reviews"]
     assert any(r["id"] == doc["id"] for r in queue)

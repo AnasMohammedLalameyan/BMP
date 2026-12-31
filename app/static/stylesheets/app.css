@@ -266,3 +266,10 @@ a.rec-tab{text-decoration:none}
 .fla-lines{min-width:17rem;width:50%}.fla-from{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.4rem;align-items:start;margin-bottom:.25rem}.fla-was{color:#92400e}
 .fla-change{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.4rem;margin-bottom:.4rem}
 @media (max-width:700px){.fla-change{grid-template-columns:1fr}.fla-from{grid-template-columns:1fr;gap:.1rem}}
+/* ===== Update company records: the popup after a save (Activities Dashboard) ===== */
+.ru-line{border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem;margin-bottom:.5rem;background:var(--surface)}
+.ru-changes{font-size:.82rem;margin-top:.3rem}.ru-changes thead th{font-size:.72rem;color:var(--muted);font-weight:600}.ru-changes tbody th{font-weight:500;width:28%}.ru-changes td{width:36%}
+.ru-tick{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}.ru-tick .form-check-input{flex:none;margin-top:.2rem}
+.ru-quote{border-left:3px solid var(--line);padding-left:.6rem;margin-top:.5rem;color:var(--muted)}.ru-quote div+div{margin-top:.2rem}
+.ru-warn{color:#92400e}.ru-kind{max-width:22rem}.ru-label{font-size:.78rem;font-weight:600}
+.ru-body .pp-savebar{position:static;flex-wrap:wrap;background:none}.ru-body .pp-savebar form{flex-basis:100%}

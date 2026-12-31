@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from ..access import UserCtx
 from .. import doc_formats, ocr
-from ..ai import graph, index, intake, notice, qa
+from ..ai import details, graph, index, intake, notice, qa
 from ..ai.reader import read_document, read_document_from_bytes, read_pages
 from ..ai.settings import AiSettings
 from ..ai.suggest import suggest_from_pages
@@ -22,6 +22,7 @@ from ..errors import ApiError, bad_request, conflict, not_found
 from ..minutes_compliance import BY_KEY
 from ..minutes_service import one
 from ..responses import ok
+from ..updates import service as record_updates
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
@@ -112,6 +113,26 @@ def suggest(request: Request, body: dict = Body(...), ctx: UserCtx = Depends(cur
     result = graph.run(s, "suggest", {"suggest": lambda: suggest_from_pages(
         s, read.pages, current, meta=meta, ocr_pages=read.ocr_pages)})["result"]
     return ok({"document": doc["filename"], **result})
+
+
+@router.post("/record-updates/{meeting_id}")
+def record_details(meeting_id: int, request: Request, ctx: UserCtx = Depends(current_user)):
+    """For the popup "Update company records": the details the rules did not find in the minutes. Nothing is saved; the popup shows them to be checked."""
+    s = require_ai(request)
+    engine = request.app.state.engine
+    with session(request, ctx, readonly=True) as conn:
+        record_updates.installed(conn)
+        m = record_updates.load(conn, engine, ctx, "meeting", meeting_id, write=True)
+        wanted = record_updates.wanted(conn, ctx, m)
+    # the database transaction is closed before the (slow) model call
+    found = details.find(s, wanted, meta={"company": m["company_id"], "fields": "records"}) if wanted else {}
+    have = {w["key"]: w["content"] for w in wanted}
+    values = {k: {**have[k], **f["values"]} for k, f in found.items()}
+    with session(request, ctx, readonly=True) as conn:
+        out = record_updates.screen(conn, ctx, record_updates.load(conn, engine, ctx, "meeting", meeting_id), values)
+    for x in out["proposed"] + out["incomplete"]:
+        x["quotes"] = list(dict.fromkeys(x["quotes"] + found.get(x["key"], {}).get("quotes", [])))
+    return ok({"values": values, "screen": out})
 
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024

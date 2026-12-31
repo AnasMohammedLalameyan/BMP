@@ -479,6 +479,47 @@ def _particulars(lines: list[str], meeting_date: str | None) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- what is recorded under each item
+
+CLOSING = _f(r"^\W*(?:place|date|dated|signature|chair(?:man|person|woman)?|company secretary|initials?)\b\s*(?:[:\-_.].{0,60})?$|^\W*(?:sd/-|for and on behalf of)|vote of thanks|"
+             r"^\W*(?:there being no other business|the meeting (?:concluded|ended|was (?:concluded|closed)))|^\W*page \d+")
+RESOLUTION = _f(r"\bRESOLVED\b")
+
+
+def recorded(title: str, lines: list[str]) -> dict:
+    """The text under a heading, as the minutes give it: the narration, and the resolution from the first "RESOLVED" on. `lines` begins with the heading."""
+    head, rest, k = re.sub(r"\W+", "", title).lower(), [], 0
+    while k < len(lines) and k < 6:                                    # the heading can run over several lines
+        line = re.sub(r"\W+", "", re.sub(r"^\W*(?:item\s*(?:no\.?)?\s*)?\d+\s*[.):\-]*\s*", "", lines[k], flags=I)).lower()
+        if line and line not in head:
+            break
+        k += 1
+    for ln in lines[k:]:
+        if CLOSING.search(ln):
+            break
+        if rest and len(rest[-1]) > 45 and not re.search(r"[.;:”\"]$", rest[-1]) and not re.match(r"\W*(?:\(?\w{1,3}[.)]\s|[-•])", ln):
+            rest[-1] += " " + ln                                       # a PDF breaks a sentence over several lines
+        else:
+            rest.append(ln)
+    at = next((i for i, ln in enumerate(rest) if RESOLUTION.search(ln)), len(rest))
+    return {"minutes_preamble": "\n".join(rest[:at])[:20000], "resolution_text": "\n".join(rest[at:])[:20000]}
+
+
+def attach_recorded(items: list[dict], lines: list[str]) -> None:
+    """The same for headings another reader (AI) found in the same document. A heading that cannot be located gets no text."""
+    squash = lambda s: re.sub(r"\W+", "", s or "").lower()                                      # noqa: E731
+    flat, at, upto = [squash(ln) for ln in lines], [], 0
+    for it in items:
+        want = squash(it["text"])
+        k = next((k for k in range(upto, len(lines)) if len(flat[k]) >= 8 and (want in flat[k] or flat[k].lstrip("0123456789") in want)), None) if len(want) >= 8 else None
+        at.append(k)
+        upto = upto if k is None else k + 1
+    for n, it in enumerate(items):
+        if at[n] is not None:
+            end = next((k for k in at[n + 1:] if k is not None), len(lines))
+            it.update(recorded(it["text"], lines[at[n]:end]))
+
+
 # ---------------------------------------------------------------- public entry
 
 def parse_minutes(filename: str, raw: bytes) -> dict:
@@ -498,10 +539,11 @@ def parse_minutes(filename: str, raw: bytes) -> dict:
         seen.add(key)
         end = cands[k + 1][1] if k + 1 < len(cands) else len(lines)
         body = " ".join(lines[idx + 1:end])
+        said = recorded(title, lines[idx:end])
         forms, fwhy = _forms_for(title)
         docs, dwhy = _docs_for(title, body)
         agenda.append({"text": display_title(title), "reg30": "NA", "forms": forms, "docs": docs,
-                       "_why": fwhy + dwhy})
+                       **said, "_why": fwhy + dwhy})
 
     roc, seen_f = [], set()
     for it in agenda:

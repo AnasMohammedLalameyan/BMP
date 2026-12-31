@@ -21,6 +21,7 @@ from ..drafting import agenda_rules as rules
 from ..drafting import context as ctxmod
 from ..drafting import dispatch, docx_replace, render, reviewer, template_apply, versions
 from ..placement.documents import KINDS as PLACEMENT_KINDS
+from ..updates import service as record_updates
 from ..drafting.resolutions import get as get_resolution, to_agenda_item
 
 router = APIRouter(tags=["drafting"])
@@ -321,7 +322,7 @@ def send_for_review(mdoc_id: int, request: Request, ctx: UserCtx = Depends(curre
 
 @router.post("/meeting-documents/{mdoc_id}/decision")
 def decision(mdoc_id: int, request: Request, body: dict = Body(...), ctx: UserCtx = Depends(current_user)):
-    """The checker approves the document or returns it to the maker with a note. The checker cannot be the maker."""
+    """The checker approves the document or returns it to the maker with a note. The checker cannot be the maker, unless an administrator."""
     choice = body.get("decision")
     if choice not in ("approve", "return"):
         raise bad_request("decision must be approve or return", {"decision": "approve or return"})
@@ -334,7 +335,7 @@ def decision(mdoc_id: int, request: Request, body: dict = Body(...), ctx: UserCt
                             "AND status = 'pending' AND NOT is_archived ORDER BY id DESC LIMIT 1", (mdoc_id,)).fetchone()
         if row["status"] != "Under review" or conf is None:
             raise conflict("This document is not waiting for review.", "not_under_review")
-        if conf["requested_by"] == ctx.id:
+        if not ctx.may_confirm(conf["requested_by"]):
             raise forbidden("A document must be checked by someone other than the person who sent it for review.")
         conn.execute("UPDATE ops.confirmation SET status = %s, confirmed_by = %s, confirmed_at = now() WHERE id = %s",
                      ("confirmed" if choice == "approve" else "rejected", ctx.id, conf["id"]))
@@ -373,7 +374,8 @@ def review_queue(request: Request, ctx: UserCtx = Depends(current_user)):
                JOIN core.company c ON c.id = p.company_id LEFT JOIN core.app_user u ON u.id = conf.requested_by
                WHERE conf.subject_type = 'placement_allotment' AND conf.status = 'pending' AND NOT conf.is_archived AND p.company_id = ANY(%s::bigint[])
                ORDER BY conf.created_at""", (ctx.writable,)).fetchall()
-    return ok({"postings": [dict(r, mine=r["requested_by"] == ctx.id) for r in posting],
+        updates = record_updates.queue(conn, request.app.state.engine, ctx)
+    return ok({"updates": updates, "postings": [dict(r, mine=r["requested_by"] == ctx.id) for r in posting],
                "placements": [dict(r, label=PLACEMENT_KINDS[r["doc_kind"]], mine=r["requested_by"] == ctx.id) for r in placed],
                "reviews": [dict(r, label=render.LABELS[r["doc_kind"]], mine=r["requested_by"] == ctx.id) for r in rows]})
 

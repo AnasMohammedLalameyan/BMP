@@ -57,6 +57,23 @@ Sign in as an administrator; repeat the starred (★) lines as the manager (writ
 | D28 | Proof of dispatch | Send; open **Documents** | Notice row shows "Sent <date>: v<n>, x of y" (and who was not reached); Date of notice filled in if it was empty | | |
 | D29 | AI off | Switch AI off; Draft notice | Still available, with the standard covering message; with AI on the covering paragraph is written by AI (editable) | | |
 
+## Update company records (popup after a save)
+
+| # | What | Steps | Expected | Result | Notes |
+|---|---|---|---|---|---|
+| R1 | Opens by itself | Save a new meeting, then edit one; do the same for a placement, an IPO engagement and an FLA return | The popup opens each time, after any other dialog is closed | | |
+| R2 | Filled in | Upload the minutes of a Board meeting that appoints a director (demo file 1.2) and save | Every change ticked, with name, DIN, date and amounts, and the sentence each came from; nothing to type | | |
+| R3 | Not now | Close it | The meeting shows "Not yet posted"; the badge opens it again | | |
+| R4 | Administrator | Clear one tick; **Confirm and update records** | The ticked ones are posted at once and are in the Database Dashboard; the other stays ★ | | |
+| R4a | Anyone else | **Ask for confirmation**; try to confirm it yourself; confirm as another person from Document Reviewer | Own request refused; posted when the other person confirms ★ | | |
+| R4b | Missing details | A meeting typed in without the text of its minutes | "Not known: …" under Left out for now; the others can be confirmed without it | | |
+| R4c | FLA and IPO | **Company records** on a return with figures, and on an engagement with a share history workbook | Figures, overseas companies and the filing; allotments and transfers. An entry that contradicts the records is held back ★ | | |
+| R5 | Return | Return with a note | A note is required; the first person sees who returned it and why | | |
+| R6 | Changed meanwhile | Ask; then edit the meeting or the record; try to confirm | Refused until it is asked for again | | |
+| R7 | Not held | A meeting with a future date | Changes can be prepared but not asked for | | |
+| R8 | Edited afterwards | Change the date or agenda item of a posted meeting | "Edited since posting"; the popup says what is different | | |
+| R9 | Nothing to record | Mark a suggestion | It no longer counts; it can be brought back | | |
+
 ## Private Placement (stage 1)
 
 | # | What | Steps | Expected | Result | Notes |
@@ -80,7 +97,7 @@ Sign in as an administrator; repeat the starred (★) lines as the manager (writ
 | P17 | Import a list | Allottees > **Import a list**: Excel, CSV or Word | Columns matched and correctable; unreadable values listed by row, never guessed; nothing saved before **Import** | | |
 | P18 | Import again | The same file; then with a changed amount, **Update**; then **Make the list match** | Nobody added twice; blank cells change nothing; removals counted and asked about | | |
 | P19 | MCA data | Details > **Check the company against MCA data** | Record and page side by side; only ticked values are saved; another company's page refused | | |
-| P20 | Ask to post | **Official records** after step 9 | Problems listed first; shows new and present shareholders, held before and after; the asker cannot confirm | | |
+| P20 | Ask to post | **Company records** after step 9 | Problems listed first; shows new and present shareholders, held before and after; the capital summary, MGT-14 and PAS-3 too; an administrator confirms alone, anyone else cannot confirm their own | | |
 | P21 | Confirm | Another person: return with a note; then **Confirm and post** | Shareholders, allotments and holdings appear in the Database Dashboard; terms and allottees are locked | | |
 | P22 | Describe it | New private placement, or Details: **Describe it instead** | Only what was said is filled in; nothing saved until Create / Save details | | |
 | P23 | Suggest from a document | Details > **Suggest from a document**: a valuation report, then a scan | Each value with its words and page; differences and uncertain values not ticked; pages not read are named | | |
@@ -132,7 +149,7 @@ Sign in as an administrator; repeat the starred (★) lines as the manager (writ
 | F14 | Figures already entered | Read a file into a return with figures | They are not ticked, and the present figure is shown | | |
 | F15 | Source | Click the blue dot beside a figure, then type over the figure | The dot shows the cell and file; it goes once the figure is changed | | |
 | F16 | Overseas company | Section 4, open the company, **Read its accounts** | Amounts in its own currency, in full | | |
-| F17 | Last year's Excel | Overview: **Read an FLA return in Excel**, with the firm's own file | Closing figures go to the previous-year column; another company's file is pointed out | | |
+| F17 | Last year's Excel | **Upload a file**, with the firm's own file | Closing figures go to the previous-year column; another company's file is pointed out | | |
 | F18 | Next file | Read the company's next statements | The lines chosen by hand last time are found again | | |
 | F19 | FLAIR letters | **Letters and papers**: fill in the details, save, open each letter as Word and PDF | RBI's wording and layout; the company's letterhead is on when it is stored; what is missing is listed | | |
 | F20 | Change request | Add a detail to change, open the letter | Each change is listed, old and new | | |

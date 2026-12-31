@@ -168,7 +168,7 @@ def letters(conn, ctx: UserCtx, row: dict, q: str | None, page: int, size: int) 
         c = counts[r["doc_kind"]]
         c["drafted"] += 1
         c[{"Draft": "draft", "Under review": "under_review"}.get(r["status"], "approved")] += 1
-        c["to_check"] += r["status"] == "Under review" and r["requested_by"] != ctx.id      # nobody approves their own
+        c["to_check"] += r["status"] == "Under review" and ctx.may_confirm(r["requested_by"])      # only an administrator approves their own
     return {"total": len(people), "listed": len(src.allottees), "ids": [a["id"] for a in src.allottees], "counts": counts,
             "rows": [{"allottee_id": a["id"], "name": a["name"], **{k: slot(src, k, a, have.get((k, a["id"]), [])) for k in LETTERS}} for a in shown]}
 
@@ -334,7 +334,7 @@ def decide(conn, ctx: UserCtx, doc: dict, choice, note) -> None:
                          "AND NOT is_archived ORDER BY id DESC LIMIT 1", (SUBJECT, doc["id"])).fetchone()
     if doc["status"] != "Under review" or asked is None:
         raise conflict("This document is not waiting for review.", "not_under_review")
-    if asked["requested_by"] == ctx.id:
+    if not ctx.may_confirm(asked["requested_by"]):
         raise forbidden("A document must be checked by someone other than the person who sent it for review.")
     conn.execute("UPDATE ops.confirmation SET status = %s, confirmed_by = %s, confirmed_at = now() WHERE id = %s",
                  ("confirmed" if choice == "approve" else "rejected", ctx.id, asked["id"]))

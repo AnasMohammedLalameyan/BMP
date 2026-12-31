@@ -279,7 +279,7 @@ class Factory:
 WORKFLOW_CREATED = {"company", "activity_instance", "task_instance",
                     "doc_settings",          # one firm row, created by migration 017
                     "private_placement", "placement_document",
-                    "ipo_engagement", "ipo_requirement", "ipo_requirement_document", "ipo_capital", "ipo_capital_file", "fla_return", "fla_party", "fla_import", "fla_paper"}     # started with its checklist (tests/api/test_placements_api.py)
+                    "ipo_engagement", "ipo_requirement", "ipo_requirement_document", "ipo_capital", "ipo_capital_file", "fla_return", "fla_party", "fla_import", "fla_paper", "record_update"}     # started with its checklist (tests/api/test_placements_api.py)
 READ_ONLY = {"entity_field_registry"}
 # columns of creatable tables that only a workflow action may set (proved in the workflow tests instead)
 WORKFLOW_COLUMNS = {"confirmation": {"requested_by", "confirmed_by", "confirmed_at", "status"}, "placement_allottee": {"allotment_id"}}

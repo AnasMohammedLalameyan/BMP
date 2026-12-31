@@ -64,7 +64,8 @@ export async function onMinutesUpload(file) {
   const agenda = res.agenda || [];
   if (agenda.length) {                                       // replaced, not merged; none found = untouched
     draft.agenda = agenda.map((a) => ({ id: null, text: a.text, reg30: a.reg30 || "NA",
-      forms: (a.forms || []).join(", "), docs: (a.docs || []).join(", "), comments: "" }));
+      forms: (a.forms || []).join(", "), docs: (a.docs || []).join(", "), comments: "",
+      minutes_preamble: a.minutes_preamble || "", resolution_text: a.resolution_text || "" }));              // what is recorded under it: the popup reads its details from this
   }
   const p = res.particulars || {};
   if (res.meeting_date) draft.meeting_date = res.meeting_date;

@@ -14,6 +14,7 @@ import { openLetterhead } from "./act-letterhead.js";
 import { openNoticeSend } from "./act-notice-send.js";
 import { openUploadModal } from "./act-upload.js";
 import * as ai from "./act-ai.js";
+import * as records from "./act-record-updates.js";
 
 let reg = null;            // the register config {key, name, ref, min, committee, standard}
 let data = null;           // last list response
@@ -62,7 +63,7 @@ function card(m) {
     <div class="meet-head"><div><span class="meet-date">${esc(fmtDate(m.meeting_date))}</span>
       <span class="meet-meta">${esc(meta)}</span></div>
       <div class="meet-actions no-print">${docs.button(m)}${canEdit ? `${ai.noticeButton(reg.key)}<button class="btn btn-sm btn-link" type="button" data-meet-action="edit">Edit</button>
-        <button class="btn btn-sm btn-link text-danger" type="button" data-meet-action="archive">Archive</button>` : ""}</div></div>
+        <button class="btn btn-sm btn-link text-danger" type="button" data-meet-action="archive">Archive</button>` : ""}${records.button("meeting", m.meeting_id)}</div></div>
     ${particulars(m)}${agendaTable(m)}
     ${m.comments ? `<div class="meet-note">${esc(m.comments)}</div>` : ""}${docs.slot(m)}</div>`;
 }
@@ -91,6 +92,7 @@ function drawList() {
     ${ms.length ? ms.map(card).join("") : `<div class="tbl-card p-5 text-center text-muted">No ${esc(reg.name)} recorded for FY ${esc(state.fy)} yet.</div>`}`;
   ai.mountAsk(reg.key);
   docs.reopen();
+  records.drawBadges(state.companyId);
 }
 
 /* ---------------------------------------------------------------- panel ---- */

@@ -1,6 +1,7 @@
 /* FLA Return: the calls to /api, and the small pieces its screens share. */
 
 import * as api from "./api.js";
+import { saved } from "./act-after-save.js";
 import { modal } from "./act-drafting-api.js";
 import { esc } from "./util.js";
 
@@ -9,27 +10,27 @@ let shape = null;
 /** The fields, the rows and the guidance: the same for every return, so asked for once. */
 export const form = async () => { shape = shape || await api.get("/fla/form"); return shape; };
 export const list = (companyId, archived) => api.get(`/companies/${companyId}/fla`, { archived: archived ? "true" : "" });
-export const start = (companyId, body) => api.post(`/companies/${companyId}/fla`, body);
+export const start = saved("fla", (companyId, body) => api.post(`/companies/${companyId}/fla`, body), (d) => d.return.id);
 export const load = (id) => api.get(at(id));
-export const save = (id, body) => api.patch(at(id), body);
+export const save = saved("fla", (id, body) => api.patch(at(id), body));
 export const workOut = (id, body) => api.post(at(id, "/work-out"), body);
-export const fill = (id) => api.post(at(id, "/fill"));
-export const setStatus = (id, body) => api.post(at(id, "/status"), body);
+export const fill = saved("fla", (id) => api.post(at(id, "/fill")));
+export const setStatus = saved("fla", (id, body) => api.post(at(id, "/status"), body));
 export const archive = (id) => api.post(at(id, "/archive"));
-export const restore = (id) => api.post(at(id, "/restore"));
-export const addParty = (id, body) => api.post(at(id, "/parties"), body);
-export const saveParty = (id, party, body) => api.patch(at(id, `/parties/${party}`), body);
-export const removeParty = (id, party) => api.post(at(id, `/parties/${party}/archive`));
+export const restore = saved("fla", (id) => api.post(at(id, "/restore")));
+export const addParty = saved("fla", (id, body) => api.post(at(id, "/parties"), body));
+export const saveParty = saved("fla", (id, party, body) => api.patch(at(id, `/parties/${party}`), body));
+export const removeParty = saved("fla", (id, party) => api.post(at(id, `/parties/${party}/archive`)));
 export const workbook = (id) => api.download(at(id, "/workbook"), {}, "FLA information.xlsx");
 const form_ = (kind, file, party, more) => { const f = new FormData(); Object.entries({ kind, ...(party ? { party_id: party } : {}), ...more }).forEach(([k, v]) => f.append(k, v)); f.append("file", file); return f; };
 export const readFile = (id, kind, file, party) => api.upload(at(id, "/import/read"), form_(kind, file, party));
-export const applyFile = (id, kind, file, party, choices) => api.upload(at(id, "/import"), form_(kind, file, party, { choices: JSON.stringify(choices) }));
-export const saveLetters = (id, body) => api.patch(at(id, "/letters"), body);
+export const applyFile = saved("fla", (id, kind, file, party, choices) => api.upload(at(id, "/import"), form_(kind, file, party, { choices: JSON.stringify(choices) })));
+export const saveLetters = saved("fla", (id, body) => api.patch(at(id, "/letters"), body));
 export const letter = (id, kind, as) => api.download(at(id, `/letters/${kind}`), as === "blank" ? { blank: "true" } : { format: as }, `FLAIR letter.${as === "pdf" ? "pdf" : "docx"}`);
-export const addAcknowledgement = (id, file) => { const f = new FormData(); f.append("file", file); return api.upload(at(id, "/acknowledgement"), f); };
-export const addEmail = (id, body) => api.post(at(id, "/emails"), body);
-export const savePaper = (id, paper, body) => api.patch(at(id, `/papers/${paper}`), body);
-export const removePaper = (id, paper) => api.post(at(id, `/papers/${paper}/archive`));
+export const addAcknowledgement = saved("fla", (id, file) => { const f = new FormData(); f.append("file", file); return api.upload(at(id, "/acknowledgement"), f); });
+export const addEmail = saved("fla", (id, body) => api.post(at(id, "/emails"), body));
+export const savePaper = saved("fla", (id, paper, body) => api.patch(at(id, `/papers/${paper}`), body));
+export const removePaper = saved("fla", (id, paper) => api.post(at(id, `/papers/${paper}/archive`)));
 export const openFile = (documentId, name) => api.download(`/documents/${documentId}/download`, {}, name);
 export const history = (id, offset) => api.get(at(id, "/history"), { offset });
 

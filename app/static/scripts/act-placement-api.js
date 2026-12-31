@@ -1,40 +1,48 @@
 /* Private Placement: the calls to /api, and the small pieces its screens share. */
 
 import * as api from "./api.js";
+import { announce, saved } from "./act-after-save.js";
 import { esc, toast } from "./util.js";
 
 const at = (id, rest) => `/placements/${id}${rest || ""}`;
 export const list = (companyId, archived) => api.get(`/companies/${companyId}/placements`, { archived: archived ? "true" : "" });
-export const start = (companyId, body) => api.post(`/companies/${companyId}/placements`, body);
+export const start = saved("placement", (companyId, body) => api.post(`/companies/${companyId}/placements`, body), (d) => d.placement.id);
 export const load = (id) => api.get(at(id));
-export const save = (id, body) => api.patch(at(id), body);
+export const save = saved("placement", (id, body) => api.patch(at(id), body));
 export const archive = (id) => api.post(at(id, "/archive"));
-export const restore = (id) => api.post(at(id, "/restore"));
-export const editStep = (id, task, body) => api.patch(at(id, `/steps/${task}`), body);
-export const moveStep = (id, task, body) => api.post(at(id, `/steps/${task}/status`), body);
+export const restore = saved("placement", (id) => api.post(at(id, "/restore")));
+export const editStep = saved("placement", (id, task, body) => api.patch(at(id, `/steps/${task}`), body));
+export const moveStep = saved("placement", (id, task, body) => api.post(at(id, `/steps/${task}/status`), body));
 export const askApproval = (task) => api.post(`/activities/tasks/${task}/confirmations`);
 export const decideApproval = (confirmation, decision) => api.post(`/confirmations/${confirmation}/${decision}`);
-export const saveRequired = (id, doc, body) => api.patch(at(id, `/required-documents/${doc}`), body);
+export const saveRequired = saved("placement", (id, doc, body) => api.patch(at(id, `/required-documents/${doc}`), body));
 export const files = (companyId, q) => api.get("/options/document", { company_id: companyId, q });
 export const allottees = (id, params) => api.get(at(id, "/allottees"), params);
-export const addAllottee = (id, body) => api.post(at(id, "/allottees"), body);
-export const saveAllottee = (id, a, body) => api.patch(at(id, `/allottees/${a}`), body);
-export const removeAllottee = (id, a) => api.post(at(id, `/allottees/${a}/archive`));
+export const addAllottee = saved("placement", (id, body) => api.post(at(id, "/allottees"), body));
+export const saveAllottee = saved("placement", (id, a, body) => api.patch(at(id, `/allottees/${a}`), body));
+export const removeAllottee = saved("placement", (id, a) => api.post(at(id, `/allottees/${a}/archive`)));
 export const allotteeFile = (id, name) => api.download(at(id, "/allottees/file"), {}, name);
-export function importAllottees(id, file, options) {
+export async function importAllottees(id, file, options) {
   const f = new FormData();
   f.append("file", file);
   Object.entries(options || {}).forEach(([k, v]) => { if (v != null) f.append(k, Array.isArray(v) ? JSON.stringify(v) : String(v)); });
-  return api.upload(at(id, "/allottees/import"), f);
+  const out = await api.upload(at(id, "/allottees/import"), f);
+  if (options && options.mode) announce("placement", id);                         // without a mode the file is only read
+  return out;
 }
 export function readMca(id, file) {
   const f = new FormData();
   f.append("file", file);
   return api.upload(at(id, "/mca"), f);
 }
-export const applyMca = (id, body) => api.put(at(id, "/mca"), body);
+export const applyMca = saved("placement", (id, body) => api.put(at(id, "/mca"), body));
 export const official = (id, shareClass) => api.get(at(id, "/official"), { share_class: shareClass });
 export const officialAct = (id, action, body) => api.post(at(id, `/official/${action}`), body);
+export function uploadMinutes(id, files) {
+  const f = new FormData();
+  [...files].forEach((x) => f.append("files", x));
+  return api.upload(at(id, "/minutes"), f);
+}
 export const compliance = (id) => api.get(at(id, "/compliance"));
 export const history = (id, offset) => api.get(at(id, "/history"), { offset });
 

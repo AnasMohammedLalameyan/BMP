@@ -83,6 +83,7 @@ async function boot() {
     if (!canLeave()) { history.replaceState(null, "", openHash); return; }
     route();
   });
+  window.addEventListener("bmp:records-changed", () => { if (!register.isEditing() && canLeave()) route(); });      // badges, locks and the Reviewer's list
   wireTopbar();
   $("#appShell").classList.remove("d-none");
   if (state.companyId == null) {

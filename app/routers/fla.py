@@ -139,11 +139,13 @@ LIMIT = 15 * 1024 * 1024
 
 @router.post("/fla/{return_id}/import/read")
 def read_file(return_id: int, request: Request, file: UploadFile = File(...), kind: str = Form(...), party_id: int | None = Form(None), ctx: UserCtx = Depends(current_user)):
-    """kind: financials, overseas (with party_id) or fla_file. Answers with what was found, for review. Nothing is kept."""
+    """kind: financials, overseas (with party_id), fla_file, or any to have it recognised. Answers with what was found, for review. Nothing is kept."""
     name, raw = _read_upload(file, LIMIT, statements.TYPES)
     with session(request, ctx, readonly=True) as conn:
         row = service.load(conn, request.app.state.engine, ctx, return_id)
-        return ok(imports.read(conn, row, kind, imports.party_for(conn, row, kind, party_id, lock=False), name, raw))
+        if kind == "any":
+            kind, party_id = imports.recognise(conn, row, raw)
+        return ok({**imports.read(conn, row, kind, imports.party_for(conn, row, kind, party_id, lock=False), name, raw), "party_id": party_id})
 
 
 @router.post("/fla/{return_id}/import")

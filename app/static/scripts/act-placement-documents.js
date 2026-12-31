@@ -2,7 +2,7 @@
    each allottee. Generate, preview, Word / PDF, upload an edited version, versions and changes, and maker-checker. */
 
 import * as api from "./api.js";
-import { modal, diffHTML } from "./act-drafting-api.js";
+import { modal, diffHTML, isAdmin } from "./act-drafting-api.js";
 import { showErrors } from "./act-placement-api.js";
 import { state } from "./state.js";
 import { debounce, esc, fmtDateTime, fmtNumber, toast } from "./util.js";
@@ -29,7 +29,7 @@ function actionsHTML(s, can) {
   if (can && v.status !== "Under review") out.push(link("upload", "Upload edited version"));
   if (s.versions.length > 1) out.push(link("versions", `Versions (${s.versions.length})`));
   if (can && v.status === "Draft") out.push(link("send", "Send for review"));
-  if (can && v.status === "Under review" && v.requested_by !== state.user.id) out.push(link("decide", "Approve / return"));
+  if (can && v.status === "Under review" && (v.requested_by !== state.user.id || isAdmin())) out.push(link("decide", "Approve / return"));
   if (can && v.status === "Approved") out.push(link("signed", "Mark signed"));
   return out.join(" ");
 }

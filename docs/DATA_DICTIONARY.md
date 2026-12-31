@@ -2305,3 +2305,26 @@ Kept with an FLA return: RBI's acknowledgement, or a client's e-mail confirming 
 | `subject`, `body` | text | yes | the e-mail; `body` and `dated` required for one |
 | `created_by` | bigint | yes | FK -> `core.app_user` |
 | `created_at`, `updated_at`, `is_archived`, `archived_at`, `archived_by` | | | as in the other tables |
+
+### `core.record_update` (migrations 028, 029)
+
+A change to the company's records proposed by an activity: asked for by one person and confirmed by another, or by an administrator alone, then written. A posted row cannot be changed.
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| `id` | bigint | NO | PK |
+| `company_id` | bigint | NO | FK -> `core.company`; row-level security |
+| `source_type`, `source_id` | text, bigint | NO | the activity: `meeting` `ipo` or `fla` (`placement` is allowed but keeps its own posting) |
+| `agenda_item_id` | bigint | yes | FK -> `core.meeting_agenda_item` |
+| `kind` | text | NO | what changes; the list is in `app/updates/kinds.py` |
+| `content` | jsonb | NO | what was entered |
+| `status` | text | NO | `draft`, `asked`, `posted`, `set_aside` (nothing to record) |
+| `basis` | jsonb | yes | the meeting date and agenda text when it was asked for |
+| `fingerprint` | text | yes | of exactly what was asked for |
+| `result` | jsonb | yes | `{changes: [{label, before, after}], records: [{table, id, done}]}` |
+| `review_note` | text | yes | the note when it was returned |
+| `confirmation_id` | bigint | yes | FK -> `ops.confirmation` |
+| `created_by`, `asked_by`, `returned_by`, `posted_by` | bigint | yes | FK -> `core.app_user`; `posted_by` may equal `asked_by` only when `confirmed_alone` |
+| `confirmed_alone` | boolean | NO | an administrator confirmed their own request (migration 029) |
+| `posted_at` | timestamptz | yes | |
+| `created_at`, `updated_at`, `is_archived`, `archived_at`, `archived_by` | | | as in the other tables |

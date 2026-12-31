@@ -213,7 +213,8 @@ function renderSuggestions(host, res, out, opts = {}) {
     const ag = $("#sfAgenda");
     const replaced = !!(ag && ag.checked);
     if (replaced) {
-      d.agenda = res.agenda.map((a) => ({ id: null, text: a.text, reg30: "NA", forms: a.forms, docs: a.docs, comments: "" }));
+      d.agenda = res.agenda.map((a) => ({ id: null, text: a.text, reg30: "NA", forms: a.forms, docs: a.docs, comments: "",
+        minutes_preamble: a.minutes_preamble || "", resolution_text: a.resolution_text || "" }));
     }
     closeDialog();
     host.redraw();

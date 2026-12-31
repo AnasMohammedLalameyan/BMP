@@ -33,6 +33,7 @@ BLOCK_CREATE = {
     "fla_party": "Investors and overseas companies are added in the FLA return.",
     "fla_import": "Files are read in the FLA return.",
     "fla_paper": "Acknowledgements and e-mails are kept in the FLA return.",
+    "record_update": "Changes to the records are proposed from the activity they come from.",
 }
 # Fields that only the workflow endpoints may change.
 LOCKED_FIELDS = {
@@ -54,6 +55,8 @@ LOCKED_FIELDS = {
     "fla_party": {"return_id", "company_id", "kind", "name", "country", "pct_prev", "pct_cur", "figures"},
     "fla_import": {"return_id", "company_id", "party_id", "kind", "document_id", "filename", "picks", "applied", "created_by"},
     "fla_paper": {"return_id", "company_id", "kind", "document_id", "filename", "year_end", "dated", "subject", "body", "created_by"},
+    "record_update": {"company_id", "source_type", "source_id", "agenda_item_id", "kind", "content", "status", "basis", "fingerprint", "result", "review_note", "confirmation_id",
+                      "created_by", "asked_by", "returned_by", "posted_by", "posted_at"},                    # asked by one person, confirmed by another
 }
 
 

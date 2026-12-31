@@ -78,6 +78,18 @@ class FileMatches(BaseModel):
     matches: list[FileMatch] = Field(default_factory=list)
 
 
+class DetailFound(BaseModel):
+    """One detail of a change to the company's records, read from the minutes."""
+    change: int
+    field: str
+    value: str
+    source_quote: str
+
+
+class DetailsFound(BaseModel):
+    details: list[DetailFound] = Field(default_factory=list)
+
+
 class LinePick(BaseModel):
     """A line of the financial statements that gives an item of the FLA return."""
     item: str

@@ -81,9 +81,8 @@ def _month(v) -> str | None:
     return f"{p[0]}-{p[1]:02d}" if p and p[1] else None
 
 
-def read(raw: bytes, year_end: int) -> dict:
-    """{"year", "particulars": {id: (value, cell)}, "cells": {cell: (value, where)}, "parties": [{kind, name, country, pct_prev, pct_cur, figures, where}], "notes"}"""
-    book, notes = open_book(raw), []
+def sections(book: dict[str, list[list]]) -> dict[int, tuple[str, list[list]]]:
+    """{1 to 4: (sheet, rows)}: empty when the workbook is not an FLA return."""
     sheets = {}
     for title, rows in book.items():
         m = re.search(r"sec(?:tion|\.)?\s*[-_]?\s*([1-4])\b", title, I) or re.search(r"\bsection\s*([1-4])\b", " ".join(words(r) for r in rows[:4]), I)
@@ -93,6 +92,13 @@ def read(raw: bytes, year_end: int) -> dict:
             t = " ".join(words(r, 10) for r in rows[:30]).lower()
             if re.search(r"name of the .*compan", t) and re.search(r"\bcin\b", t) and re.search(r"\bpan\b", t):
                 sheets[1] = (title, rows)
+    return sheets
+
+
+def read(raw: bytes, year_end: int) -> dict:
+    """{"year", "particulars": {id: (value, cell)}, "cells": {cell: (value, where)}, "parties": [{kind, name, country, pct_prev, pct_cur, figures, where}], "notes"}"""
+    book, notes = open_book(raw), []
+    sheets = sections(book)
     if not sheets:
         raise bad_request("This does not look like an FLA return. It needs sheets named Section 1 to Section 4.", {"file": "Not an FLA return"})
     seen_years = set()

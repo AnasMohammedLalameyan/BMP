@@ -1,6 +1,7 @@
-"""Posting an allotment to the company's official records: shareholders, share allotments, holdings and the capital event.
+"""Posting an allotment to the company's official records: shareholders, share allotments, holdings, the capital event, the capital summary of
+the year, and the forms MGT-14 and PAS-3.
 
-One person asks and another confirms (ops.confirmation, subject_type 'placement_allotment'). What will be written is worked out the
+One person asks and another confirms (ops.confirmation, subject_type 'placement_allotment'); an administrator may do both. What will be written is worked out the
 same way both times and compared, so a change made in between has to be asked for again. Nothing is written before that.
 Shares only: debentures and warrants do not make a member, and the system has no register for them yet."""
 from __future__ import annotations
@@ -17,7 +18,8 @@ from psycopg.types.json import Jsonb
 from ..access import UserCtx
 from ..drafting.fmt import fmt_date, fy_of
 from ..errors import ApiError, bad_request, conflict, forbidden
-from . import service
+from ..updates.kinds import Plan, form_filed, write
+from . import minutes, service
 from .compliance import SHARE_CLASS, inr
 from .steps import STEPS
 
@@ -43,12 +45,15 @@ def _share_class(conn, row: dict, choice) -> tuple[list[dict], dict | None, str 
     have = conn.execute(
         """SELECT sc.id, sc.nominal_value, sc.description, lv.label FROM core.share_class sc JOIN core.lookup_value lv ON lv.id = sc.class_id
            WHERE sc.company_id = %s AND lv.code = %s AND NOT sc.is_archived ORDER BY sc.id""", (row["company_id"], code)).fetchall()
-    fits = [c for c in have if c["nominal_value"] == row["face_value"]]
+    fits = [c for c in have if row["face_value"] is None or c["nominal_value"] == row["face_value"]]
     if choice == "new":
         return have, None, None
     if choice:
         one = next((c for c in fits if c["id"] == choice), None)
         return have, one, None if one else "Choose a share class with the face value of this issue."
+    held = {r["id"] for r in conn.execute("SELECT DISTINCT share_class_id AS id FROM core.shareholding WHERE share_class_id = ANY(%s::bigint[]) AND valid_to IS NULL AND NOT is_archived", ([c["id"] for c in fits],))} if len(fits) > 1 else set()
+    if len(held) == 1:                                                  # only one of them has shares in issue
+        return have, next(c for c in fits if c["id"] in held), None
     if len(fits) > 1:
         return have, None, "The company has several share classes of this kind. Choose the one these shares belong to."
     return have, fits[0] if fits else None, None
@@ -59,17 +64,30 @@ def plan(conn, row: dict, choice=None) -> dict:
     if row["security_type"] not in SHARE_CLASS:
         return {"supported": False, "problems": ["Only equity and preference shares are posted to the official records. "
                 f"There is no register for {row['security_type']} yet."], "warnings": [], "people": []}
-    on = service.event_of(row, STEPS["ALLOTMENT_MEETING"], service._linked_meetings(conn, row), None).actual
+    filled, read, unsure = minutes.fill(conn, row)                                       # what is blank and the saved meetings say
+    row = {**row, **filled}
+    warnings += unsure
+    linked = service._linked_meetings(conn, row)
+    on = service.event_of(row, STEPS["ALLOTMENT_MEETING"], linked, None).actual
     step = conn.execute("SELECT t.status FROM ops.task_instance t JOIN activity.step_template s ON s.id = t.step_id WHERE t.instance_id = %s "
                         "AND s.step_key = 'ALLOTMENT_MEETING' AND NOT t.is_archived", (row["activity_instance_id"],)).fetchone()
     if row["status"] == "Cancelled":
         problems.append("This issue is cancelled.")
-    if not step or step["status"] != "completed" or not on:
+    minuted = on and linked.get("allotment_meeting_id", {}).get("status") == "held"       # the saved minutes record the allotment: the checklist can follow
+    if not on:
+        problems.append("The Board Meeting that allotted these shares is not saved yet. Upload its minutes above: the date and terms are read from them. "
+                        "Or complete checklist step 9 with the date of allotment.")
+    elif not minuted and (not step or step["status"] != "completed"):
         problems.append("Complete checklist step 9 (Board Meeting for allotment) first, with the date of allotment.")
+    elif minuted:
+        left = conn.execute("SELECT count(*) AS n FROM ops.task_instance t JOIN activity.step_template s ON s.id = t.step_id WHERE t.instance_id = %s AND NOT t.is_archived AND t.status NOT IN ('completed', 'skipped') "
+                            "AND s.seq <= (SELECT seq FROM activity.step_template WHERE step_key = 'ALLOTMENT_MEETING' AND template_id = s.template_id LIMIT 1)", (row["activity_instance_id"],)).fetchone()["n"]
+        if left:
+            warnings.append(f"{left} checklist step(s) up to the allotment are still open. Posting does not mark them complete.")
     missing = [label for k, label in (("number_of_securities", "number of securities"), ("face_value", "face value"), ("premium", "premium"),
                                       ("issue_price", "issue price")) if row[k] is None]
     if missing:
-        problems.append(f"Enter under Details: {', '.join(missing)}.")
+        problems.append(f"Not found in the saved meetings: {', '.join(missing)}. Upload the minutes of the meeting that approved or allotted the issue above, or enter them under Details.")
     elif row["issue_price"] != row["face_value"] + row["premium"]:
         problems.append(f"The issue price {inr(row['issue_price'])} is not the face value and premium together ({inr(row['face_value'] + row['premium'])}).")
     people = conn.execute("SELECT * FROM core.placement_allottee WHERE placement_id = %s AND NOT is_archived ORDER BY id", (row["id"],)).fetchall()
@@ -169,13 +187,63 @@ def plan(conn, row: dict, choice=None) -> dict:
     failed = [f["title"] for f in service.findings(conn, row) if f["level"] == "fail"]
     if failed:
         warnings.append(f"The compliance check fails: {'; '.join(failed)}.")
+    more = forms(conn, row)
+    if on and cls and out and row["face_value"] is not None:
+        _capital(conn, row, cls["id"], on, sum(e["securities"] for e in out), more)
+    warnings += more.warnings
     facts = [on, cls["id"] if cls else "new", [row[k] for k in ("security_type", "face_value", "premium", "issue_price", "allotment_meeting_id")], out,
-             [[a[k] for k in ("id", "father_or_spouse_name", "email", "address", "category", "is_non_resident")] for a in people]]
-    return {"supported": True, "date": on, "problems": problems, "warnings": warnings, "people": out, "classes": classes,
+             [[a[k] for k in ("id", "father_or_spouse_name", "email", "address", "category", "is_non_resident")] for a in people],
+             more.changes, [{k: v for k, v in x.items() if k != "version"} for x in more.steps]]
+    return {"supported": True, "date": on, "problems": problems, "warnings": warnings, "people": out, "classes": classes, "also": more.changes, "more": more, "read": read, "filled": filled, "needs_minutes": bool(missing or not on or (minuted and not (row["board_meeting_id"] and row["general_meeting_id"]))),
             "share_class_id": cls["id"] if cls else None, "new_class": cls is None and not unsettled, "choice": choice,
             "new_shareholders": len({e["key"] for e in out if e["shareholder_id"] is None}), "securities": sum(e["securities"] for e in out),
             "total": sum((e["total"] or Decimal(0) for e in out), Decimal(0)),
             "hash": hashlib.sha256(json.dumps(facts, default=str).encode()).hexdigest()}
+
+
+def _capital(conn, row: dict, cls: int, on, n: int, p: Plan) -> None:
+    """The capital summary of the year of allotment, with these shares added to the issued, subscribed and paid-up capital."""
+    face, fy = Decimal(row["face_value"]), fy_of(on)
+    rows = conn.execute("SELECT * FROM core.capital_snapshot WHERE company_id = %s AND share_class_id = %s AND NOT is_archived ORDER BY as_of_date DESC, id DESC", (row["company_id"], cls)).fetchall()
+    year = [r for r in rows if r["financial_year"] == fy and r["snapshot_type"] == "closing"]
+    last = year[0] if year else rows[0] if rows else None
+    label = f"Capital summary {fy}"
+    if last is None:
+        p.warnings.append("The company has no capital summary to add these shares to. Enter one in Master Data.")
+    elif len(year) > 1:
+        p.warnings.append(f"The capital summary for {fy} is recorded {len(year)} times, so it is not changed. Correct that in Master Data.")
+    elif last["as_of_date"] >= on:
+        p.warnings.append(f"The capital summary is already recorded as on {fmt_date(last['as_of_date'])}, on or after the allotment, so it is not changed. Check that it includes these shares.")
+    else:
+        since = conn.execute("SELECT coalesce(sum(number_of_shares), 0)::bigint AS n FROM core.allotment WHERE share_class_id = %s AND allotment_date > %s AND allotment_date <= %s AND NOT is_archived",
+                             (cls, last["as_of_date"], on)).fetchone()["n"]
+        values = {"as_of_date": on.isoformat()}
+        for k in ("issued", "subscribed", "paid_up"):
+            if last[f"{k}_shares"] is not None:
+                values[f"{k}_shares"] = last[f"{k}_shares"] + since + n
+            if last[f"{k}_amount"] is not None:
+                values[f"{k}_amount"] = str(_money(last[f"{k}_amount"] + (since + n) * face))
+        if values.get("paid_up_shares") is not None:
+            p.show(f"{label}: paid-up shares", last["paid_up_shares"], values["paid_up_shares"])
+        if last["authorised_shares"] is not None and (values.get("issued_shares") or 0) > last["authorised_shares"]:
+            p.warnings.append(f"The issued capital ({values['issued_shares']:,} shares) is more than the authorised capital in the records ({last['authorised_shares']:,}). Post the general meeting that increased it first.")
+        if year:
+            p.update("capital_snapshot", last, values)
+        else:
+            p.create("capital_snapshot", {"company_id": row["company_id"], "share_class_id": cls, "financial_year": fy, "snapshot_type": "closing",
+                                          **{k: last[k] if k == "authorised_shares" or last[k] is None else str(last[k]) for k in ("authorised_shares", "authorised_amount")}, **values})
+
+
+def forms(conn, row: dict) -> Plan:
+    """MGT-14 and PAS-3, as the checklist has them: due, and filed once their dates are in."""
+    p, linked = Plan(), service._linked_meetings(conn, row)
+    passed = service.event_of(row, STEPS["EGM"], linked, None).actual
+    allotted = row["allotment_date"] or service.event_of(row, STEPS["ALLOTMENT_MEETING"], linked, None).actual
+    for form, base, days, filed, what in (("MGT-14", passed, 30, row["mgt14_filed_date"], "Special resolution for the private placement"), ("PAS-3", allotted, 15, row["pas3_filed_date"], "Return of allotment")):
+        if base:
+            form_filed(conn, {"company_id": row["company_id"]}, {"form_name": form, "issue": row["reference"], "description": f"{what}, {row['reference']}", "financial_year": fy_of(base),
+                                                                 "due_date": (base + timedelta(days=days)).isoformat(), "filing_date": filed.isoformat() if filed else None}, p)
+    return p
 
 
 def _money(v) -> Decimal:
@@ -210,13 +278,15 @@ def screen(conn, ctx: UserCtx, row: dict, choice=None) -> dict:
         people = conn.execute(
             """SELECT a.name, a.pan, a.folio_no AS folio, t.id AS allotment_id, t.number_of_shares AS securities, t.total_amount AS total, t.shareholder_id
                FROM core.placement_allottee a JOIN core.allotment t ON t.id = a.allotment_id WHERE a.placement_id = %s ORDER BY a.id""", (row["id"],)).fetchall()
-        return {"state": "posted", "posted_by": name, "posted_at": row["official_at"], "date": row["allotment_date"], "people": people, "can_write": can}
+        return {"state": "posted", "posted_by": name, "posted_at": row["official_at"], "date": row["allotment_date"], "people": people, "can_write": can,
+                "also": forms(conn, row).changes, "alone": ctx.is_admin}
     ask, last = pending(conn, row), row["official_request"] or {}
     p = plan(conn, row, last.get("choice") if ask else choice)
     changed = bool(ask) and p.get("hash") != last.get("hash")
-    p.pop("hash", None)
-    return {**p, "state": "asked" if ask else "open", "asked": ask, "changed": changed, "returned": None if ask else last.get("returned"), "can_write": can,
-            "can_confirm": can and bool(ask) and ask["requested_by"] != ctx.id and not changed and not p["problems"]}
+    p.pop("more", None)
+    p.pop("filled", None)
+    return {**p, "mark": p.pop("hash", None), "alone": ctx.is_admin, "state": "asked" if ask else "open", "asked": ask, "changed": changed, "returned": None if ask else last.get("returned"), "can_write": can,
+            "can_confirm": can and bool(ask) and ctx.may_confirm(ask["requested_by"]) and not changed and not p["problems"]}
 
 
 # ---- ask, return, confirm ----------------------------------------------------------------------------------
@@ -229,7 +299,7 @@ def _locked(conn, row: dict) -> None:
     row.update(fresh)
 
 
-def ask(conn, ctx: UserCtx, row: dict, choice) -> None:
+def ask(conn, engine, ctx: UserCtx, row: dict, choice) -> None:
     if choice not in (None, "new") and type(choice) is not int:
         raise bad_request("Choose a share class.", {"share_class_id": "Choose a share class"})
     _locked(conn, row)
@@ -238,8 +308,32 @@ def ask(conn, ctx: UserCtx, row: dict, choice) -> None:
     p = plan(conn, row, choice)
     if p["problems"]:
         raise conflict(p["problems"][0] + (f" ({len(p['problems']) - 1} more)" if len(p["problems"]) > 1 else ""), "not_ready")
+    if p["filled"]:                                                                    # the terms read from the meetings are saved on the issue, as if entered
+        service.update(conn, engine, ctx, row, {**{k: v if isinstance(v, int) else str(v) for k, v in p["filled"].items()}, "updated_at": row["updated_at"].isoformat()})
+        row.update(conn.execute("SELECT * FROM core.private_placement WHERE id = %s", (row["id"],)).fetchone())
+        p = plan(conn, row, choice)
     made = conn.execute("INSERT INTO ops.confirmation (subject_type, subject_id, requested_by) VALUES (%s, %s, %s) RETURNING id", (SUBJECT, row["id"], ctx.id)).fetchone()["id"]
     conn.execute("UPDATE core.private_placement SET official_request = %s WHERE id = %s", (Jsonb({"choice": choice, "hash": p["hash"], "confirmation": made}), row["id"]))
+
+
+def commit(conn, engine, ctx: UserCtx, row: dict, choice, mark) -> None:
+    """The one button of the popup: an administrator's posting is written at once, anyone else's is asked for."""
+    if row["official_at"]:
+        return post_forms(conn, engine, ctx, row)
+    if plan(conn, row, choice).get("hash") != mark:
+        raise conflict("The issue, its allottees or the company's shareholders have changed since this was shown. Check the list again.", "changed")
+    ask(conn, engine, ctx, row, choice)
+    if ctx.is_admin:
+        confirm(conn, engine, ctx, row)
+    return None
+
+
+def post_forms(conn, engine, ctx: UserCtx, row: dict) -> None:
+    """After the allotment is posted: the filing date of a form entered later on the checklist."""
+    if not ctx.is_admin:
+        raise forbidden("An administrator confirms the filing dates of a posted placement.")
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('official_records'), %s::int)", (row["company_id"],))
+    write(conn, engine, ctx, forms(conn, row))
 
 
 def _asked(conn, row: dict) -> dict:
@@ -262,7 +356,7 @@ def give_back(conn, ctx: UserCtx, row: dict, note) -> None:
 
 def confirm(conn, engine, ctx: UserCtx, row: dict) -> None:
     c = _asked(conn, row)
-    if c["requested_by"] == ctx.id:
+    if not ctx.may_confirm(c["requested_by"]):
         raise forbidden("Someone other than the person who asked must confirm this.")
     asked_for = row["official_request"] or {}
     p = plan(conn, row, asked_for.get("choice"))
@@ -306,6 +400,7 @@ def _write(conn, engine, ctx: UserCtx, row: dict, p: dict) -> None:
     engine.create(conn, "capital_event", ctx, {
         "company_id": cid, "financial_year": fy_of(on), "event_type": "increase", "reason_id": reason and reason["id"], "event_date": on.isoformat(),
         "details": f"{row['reference']}: {p['securities']:,} {row['security_type']} of {inr(face)} each allotted by private placement at {inr(row['issue_price'])}"})
+    write(conn, engine, ctx, p["more"])
     conn.execute("UPDATE core.private_placement SET allotment_date = %s, official_by = %s, official_at = now() WHERE id = %s", (on, ctx.id, row["id"]))
 
 

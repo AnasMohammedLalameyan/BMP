@@ -8,6 +8,7 @@ import * as capital from "./act-ipo-capital.js";
 import * as tracker from "./act-ipo-tracker.js";
 import { modal } from "./act-drafting-api.js";
 import { renderHistory } from "./act-history.js";
+import * as records from "./act-record-updates.js";
 import { $, esc, fmtDate, toast } from "./util.js";
 
 const TABS = [["overview", "Overview"], ["tracker", "Tracker"], ["followups", "Follow-ups"], ["capital", "Share capital"], ["history", "History"]];
@@ -80,10 +81,11 @@ function drawOne(d, tab, ctx) {
   $("#crumb").textContent = "Activities Dashboard · IPO Due Diligence";
   $("#pageTitle").textContent = e.reference;
   $("#pageSub").textContent = `${d.company.name} · ${d.company.cin}`;
-  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/ipo">All IPO engagements</a>${d.can_write ? `<button class="btn btn-outline-brand" id="ipoEdit" type="button">Edit details</button>
+  $("#regActions").innerHTML = `<a class="btn btn-outline-brand" href="#/ipo">All IPO engagements</a>${records.button("ipo", e.id)}${d.can_write ? `<button class="btn btn-outline-brand" id="ipoEdit" type="button">Edit details</button>
     <button class="btn btn-outline-secondary" id="ipoArchive" type="button">Archive</button>` : ""}${d.can_restore ? `<button class="btn btn-brand" id="ipoRestore" type="button">Restore</button>` : ""}`;
   $("#view").innerHTML = `<div class="tbl-card p-3 mb-3" id="ipoSummary">${summary(d)}</div>
     <nav class="rec-tabs mb-3" aria-label="Sections of this engagement">${tabs().map(([k, l]) => `<a class="rec-tab${k === tab ? " active" : ""}" href="#/ipo/${e.id}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div id="ipoBody"></div>`;
+  records.drawBadges(d.company.id);
   const host = $("#ipoBody"), top = $("#ipoSummary");
   let cur = d;
   if (tab === "tracker") tracker.render(host, d, (saved) => { cur = saved; top.innerHTML = summary(saved); });

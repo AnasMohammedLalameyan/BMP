@@ -6,6 +6,7 @@
 
 import * as api from "./api.js";
 import * as D from "./act-drafting-api.js";
+import { announce } from "./act-after-save.js";
 import { esc, fmtDate, fmtDateTime, toast } from "./util.js";
 
 const prepare = (mid, body) => api.post(`/meetings/${mid}/notice/prepare`, body);
@@ -97,6 +98,7 @@ export function openNoticeSend(meetingId, afterSend) {
         <ul class="mb-0">${r.results.map((x) => `<li>${esc(x.name)}: ${esc(LABEL[x.status] || x.status)}</li>`).join("")}</ul>`;
       sendBtn().remove();                                            // one send per review; reopen to send again
       if (afterSend) afterSend();
+      if (r.notice_date_set) announce("meeting", meetingId);          // sending set the date of notice: the meeting was edited
     } catch (e) {
       out.innerHTML = `<div class="text-danger">${esc(e.message)}</div>`;
       if (e.code === "changed") load(true);
